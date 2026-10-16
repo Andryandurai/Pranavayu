@@ -1,0 +1,113 @@
+{
+  "task": "Pranavayu professional minimalist presentation",
+  "artifact_files": {
+    "docs/results/PRANAVAYU_PROFESSIONAL_CHECKS.json": {
+      "sha256": "ce591bad5d9ad71a3e067b34eeb96a0c78f267bdce246e64b20b09b1a45e8e7b",
+      "bytes": 17574
+    },
+    "data/results/pranavayu-professional/2026-10-16T11-36-13-453Z/browser.json": {
+      "sha256": "468db83f6834bac95f7e1a47175fc15f05a09913140ef28974263e98eb989809",
+      "bytes": 11888
+    },
+    "data/results/pranavayu-professional/2026-10-16T11-37-41-651Z/browser.json": {
+      "sha256": "b4d34e7375663854d3d155006964f8c0ab28255a1f39d0b8fe79025fae8ea1ea",
+      "bytes": 10743
+    },
+    "data/results/pranavayu-professional/2026-10-16T11-39-02-033Z/browser.json": {
+      "sha256": "27b3a63be5074df49360cfd40abc58b349b303b0123a35d9a4a94e3049a01ebc",
+      "bytes": 10743
+    },
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-home-1440.png": {
+      "sha256": "8ab8e004620e7abaf7c0971f8c5bafe68a6b4c2e48b25d9bbcc3c84f173aae72",
+      "bytes": 434601
+    },
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-dashboard-1440.png": {
+      "sha256": "ac022a2e0dcafae85b9f85a2267044352b94592386c8fb62181cc9b187ae270a",
+      "bytes": 745181
+    },
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-forecasts-1440.png": {
+      "sha256": "55d936bac34cdc2b64c60219850ac3b99eff113359eddca85c2db2de197b1d50",
+      "bytes": 162772
+    },
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-research-1440.png": {
+      "sha256": "b33abda9512126bca743b4b9ebd52520609d7f92f8a097dca71f307272d3e560",
+      "bytes": 139963
+    },
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-library-1440.png": {
+      "sha256": "26ede94b3b80966b5b3fd9a2ed71a3fc6dc3ad2613a372ae6c503a5b2b1534f6",
+      "bytes": 372028
+    },
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-ask-1440.png": {
+      "sha256": "1bdef79eed3bcfdc735fc5e6136305e8a6103cc7abb1c05eb60e399a42f55123",
+      "bytes": 73076
+    },
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-simulator-1440.png": {
+      "sha256": "24f0fddf50ae3844c569b639d0b98b70d6b8745b61da0656e721de27e85c0f68",
+      "bytes": 372004
+    },
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-home-390.png": {
+      "sha256": "f2760a9e32114c232c52e00a5fd8d8444c6103aa7f8da70b19cfea63a0a0cde1",
+      "bytes": 252144
+    },
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-dashboard-390.png": {
+      "sha256": "06f045c630f027928715e6e4479fe49ca6f1c23a46d2e35b923c54608c3980af",
+      "bytes": 1026840
+    },
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-forecasts-390.png": {
+      "sha256": "31e95d79572e2d97b55c8992d059f454e54c8cb4fed1a9b885409693a2abcd05",
+      "bytes": 163721
+    },
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-research-390.png": {
+      "sha256": "37f685b030d03e4ea8be4b861ce8e3967d629e5f1f7b45b4f507feebfd592bf2",
+      "bytes": 177219
+    },
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-library-390.png": {
+      "sha256": "e49b5411d67e6cbf276ac6a050b8b13bcdfb79ee473c4f2b3d8644fe7ff909ab",
+      "bytes": 473573
+    },
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-ask-390.png": {
+      "sha256": "59a33de8049234dc2c963750f9e328e2504b55bd37407097f16fd977ea854b63",
+      "bytes": 56328
+    },
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-simulator-390.png": {
+      "sha256": "1fc3ff53969d0e34771dd37f3ee91fbbbc4f260ae9ac4dd6b2f9982fc74a2da4",
+      "bytes": 264120
+    },
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-simulator-light.png": {
+      "sha256": "29a8e4b451b8ec41e6265276533ae788db8217b27d5233e5873cf433048cecaf",
+      "bytes": 374260
+    },
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-phone-run-scenario.png": {
+      "sha256": "12a03564fe141fcda0f3aa082db6b594856f08cf77ef875adc574673643e0ae9",
+      "bytes": 308749
+    },
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-source-phone.png": {
+      "sha256": "eb8295a009c21e3c86722808a66db1e1a53f9565b57833ba6523d3defc03e77b",
+      "bytes": 43273
+    },
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-dashboard-dark-phone.png": {
+      "sha256": "f6b65ea05f6cc1d9625207d9f608a2aaae4621794bfd7df654e58686cfaa1274",
+      "bytes": 1073401
+    }
+  },
+  "final_screenshots": [
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-home-1440.png",
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-dashboard-1440.png",
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-forecasts-1440.png",
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-research-1440.png",
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-library-1440.png",
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-ask-1440.png",
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-simulator-1440.png",
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-home-390.png",
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-dashboard-390.png",
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-forecasts-390.png",
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-research-390.png",
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-library-390.png",
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-ask-390.png",
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-simulator-390.png",
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-simulator-light.png",
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-phone-run-scenario.png",
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-source-phone.png",
+    "docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-dashboard-dark-phone.png"
+  ]
+}

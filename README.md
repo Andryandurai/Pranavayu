@@ -44,10 +44,11 @@ saved scenarios require the retained data/database. [Restoration](docs/DEPLOYMEN
 
 ## Visual design
 
-Pranavayu uses a maximalist environmental field-journal theme: oversized poster
-type, layered leaf and airflow illustration, patterned paper, bold borders and
-forest, lime, cobalt, marigold and coral blocks. The shared theme covers the
-overview, dashboard, forecasts, research, library, Ask and VayuSim, including
+Pranavayu uses a professional minimalist theme: forest green, muted sage and
+warm ivory, editorial typography, generous spacing, fine dividers and subtle
+surface depth. A restrained botanical airflow study carries the brand identity.
+The shared theme covers the overview, dashboard, forecasts, research, library,
+Ask and VayuSim, including
 phone navigation and the simulator's light/dark modes. Data palettes, source
 links, replay dates and model warnings retain their scientific meaning.
 

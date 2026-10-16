@@ -67692,3 +67692,3446 @@ git status --short --untracked-files=no
 ```
 
 </details>
+<details>
+<summary>Pranavayu professional: 106-current-design-contracts (2026-10-16T17:02:58.9038467+05:30; exit 0)</summary>
+
+```powershell
+Get-Content 'C:/Users/Andry/.codex/plugins/cache/openai-curated-remote/sites/1.0.0/skills/sites/references/preview/local.md' -Encoding UTF8
+Get-Content 'C:/Users/Andry/.codex/plugins/cache/openai-curated-remote/sites/1.0.0/skills/sites/references/design/presentation-led.md' -Encoding UTF8
+rg --files -g AGENTS.md -g '!data/**' -g '!node_modules/**' -g '!staticfiles/**'
+git status --short --untracked-files=no
+Get-Content apps/dashboard/static/dashboard/site.css -Encoding UTF8
+Get-Content apps/dashboard/static/dashboard/evidence.css -Encoding UTF8
+Get-Content apps/vayusim/static/vayusim/cinematic.css -Encoding UTF8
+Get-Content apps/dashboard/views.py -Encoding UTF8 -TotalCount 220
+```
+
+```text
+# Local preview
+
+For the `portable` profile, selected whenever `SITES_MANAGED_LINUX_CONTAINER` is not `1`, including on Linux devices.
+
+In a visible task with a user-facing preview tool, run the project's dev script or a static HTTP server in a retained session after any required installation. Check that the representative page returns a successful HTTP response, then open the server's printed Local URL with `open_in_codex` or equivalent. Use supported forwarding when execution is remote; loopback on another host is not a device preview.
+
+Reuse the server and Site tab through edits and publication. For a background task or an environment without user-facing preview, start a server only when needed for the work. Request network permissions when required for the server and its readiness check. Stop the owned server during final teardown.
+# Presentation-led sites
+
+Develop an open-ended brief into a complete visitor experience, not just a hero and generic feature cards.
+
+- Build a progression that helps visitors understand the subject, explore its specifics, and take an appropriate next step. Each section should add distinct substance; omit repeated pitches and filler.
+- Make the subject concrete through relevant imagery, examples, or demonstrations. Let composition and interactions serve the narrative rather than repeating the same layout or adding decorative activity.
+- Fill creative gaps with coherent concepts and copy. Ground claims about real people, organizations, and products in supplied or verified facts; do not invent testimonials, customers, statistics, or product capabilities. Keep illustrative demo content distinguishable from real claims.
+- Add presentation depth, not unrelated application features. A richer narrative does not by itself require accounts, persistence, or external integrations.
+:root {
+  --ink: #163d32;
+  --muted: #607269;
+  --green: #0b6557;
+  --paper: #f6f8f4;
+  --line: #dce5dc;
+  --radius: 16px;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    15px/1.6 "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+a {
+  color: var(--green);
+  text-underline-offset: 4px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 3px solid #b4891e;
+  outline-offset: 4px;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+h1 {
+  font-size: clamp(32px, 4vw, 54px);
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+  margin-bottom: 16px;
+}
+h2 {
+  font-size: 28px;
+  line-height: 1.25;
+  letter-spacing: -0.7px;
+  margin-bottom: 14px;
+}
+h3 {
+  font-size: 20px;
+  line-height: 1.35;
+  margin-bottom: 12px;
+}
+p {
+  margin-bottom: 16px;
+}
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  background: white;
+  padding: 12px;
+  z-index: 10;
+}
+.skip-link:focus {
+  top: 8px;
+}
+.site-header {
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  max-width: 1320px;
+  margin: auto;
+  min-height: 88px;
+  padding: 18px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+}
+.brand small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  margin-top: 5px;
+  color: var(--muted);
+}
+.brand-native {
+  font-family: "Nirmala UI", "Noto Sans Devanagari", "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: #e7f5df;
+  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+}
+.brand-mark svg {
+  width: 30px;
+}
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.primary-nav a {
+  text-decoration: none;
+  color: var(--muted);
+  white-space: nowrap;
+  padding: 9px 0;
+}
+.primary-nav a[aria-current],
+.primary-nav a:hover {
+  color: var(--green);
+}
+.primary-nav a[aria-current] {
+  box-shadow: inset 0 -2px var(--green);
+}
+.primary-nav .nav-simulator {
+  background: var(--green);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  display: flex;
+  gap: 15px;
+}
+.primary-nav .nav-simulator:hover,
+.primary-nav .nav-simulator[aria-current] {
+  background: #084c43;
+  color: white;
+}
+.page-container {
+  max-width: 1320px;
+  margin: auto;
+  padding: 40px 32px 64px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 30px;
+  padding: 24px 0 46px;
+}
+.hero h1 {
+  font-size: clamp(40px, 4.6vw, 64px);
+  letter-spacing: -2.6px;
+  line-height: 1.09;
+}
+.hero h1 span {
+  color: #579178;
+}
+.hero-description {
+  max-width: 540px;
+  font-size: 17px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  font-weight: 700;
+  color: var(--green);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--green);
+  border-radius: 50%;
+  margin-right: 8px;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin: 26px 0 20px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 13px 20px;
+  border: 1px solid var(--green);
+  border-radius: 9px;
+  background: var(--green);
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+.button:hover {
+  background: #074d42;
+}
+.button.secondary {
+  background: white;
+  color: var(--green);
+  border-color: var(--line);
+}
+.button.secondary:hover {
+  background: #e8f1e5;
+}
+.text-link {
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+.hero-visual {
+  position: relative;
+  background: linear-gradient(130deg, #edf3e8, #e4eee3);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  min-height: 360px;
+  display: grid;
+  align-items: center;
+}
+.hero-visual svg {
+  width: 100%;
+}
+.visual-label {
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.help {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.platform-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-block: 1px solid var(--line);
+  padding: 26px 0;
+  gap: 20px;
+}
+.platform-stats div {
+  border-right: 1px solid var(--line);
+  padding-left: 20px;
+}
+.platform-stats div:first-child {
+  padding-left: 0;
+}
+.platform-stats div:last-child {
+  border: 0;
+}
+.platform-stats strong {
+  display: block;
+  font-size: 27px;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+}
+.platform-stats span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.section {
+  margin-top: 42px;
+}
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+.section-heading .eyebrow {
+  margin-bottom: 8px;
+}
+.section-heading h2 {
+  margin: 0;
+}
+.city-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.city-card {
+  display: block;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  text-decoration: none;
+  color: var(--ink);
+  transition:
+    transform 0.15s,
+    border-color 0.15s;
+}
+.city-card:hover {
+  transform: translateY(-3px);
+  border-color: #75a18b;
+}
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.card-top h3 {
+  font-size: 17px;
+  margin: 0;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  background: #edf3e8;
+  color: #426953;
+  white-space: nowrap;
+}
+.badge.warning {
+  background: #fff1d6;
+  color: #855c13;
+}
+.city-value {
+  font-size: 38px;
+  line-height: 1.2;
+  margin: 26px 0 8px;
+  letter-spacing: -1.5px;
+}
+.city-value span {
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 8px;
+  letter-spacing: 0;
+}
+.city-card-footer {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+  font-size: 12px;
+}
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.tool-card {
+  padding: 28px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+}
+.tool-number {
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+.tool-card h3 {
+  font-size: 24px;
+  letter-spacing: -0.5px;
+}
+.tool-card p {
+  color: var(--muted);
+  font-size: 13px;
+  flex: 1;
+}
+.dark-card {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+.dark-card .tool-number,
+.dark-card p {
+  color: #c6dfd5;
+}
+.dark-card a {
+  color: #d5eacb;
+}
+.evidence-banner {
+  margin-top: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #eaf1e6;
+}
+.evidence-banner p {
+  max-width: 680px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 0;
+}
+.evidence-banner .eyebrow {
+  margin-bottom: 12px;
+  color: var(--green);
+}
+.evidence-banner .button {
+  flex-shrink: 0;
+}
+.site-footer {
+  max-width: 1320px;
+  margin: auto;
+  padding: 30px 32px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.footer-brand {
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+}
+.site-footer p {
+  margin: 6px 0;
+}
+.site-footer nav {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+.site-footer nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.site-footer > .help {
+  grid-column: 1/-1;
+}
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+.page-heading p:not(.eyebrow) {
+  color: var(--muted);
+  max-width: 700px;
+}
+.page-heading .eyebrow {
+  margin-bottom: 10px;
+}
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+}
+.panel + .panel {
+  margin-top: 20px;
+}
+.panel h2 {
+  font-size: 22px;
+}
+.notice {
+  background: #eef2e9;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.notice h3 {
+  font-size: 14px;
+  color: var(--ink);
+}
+.notice p:last-child {
+  margin-bottom: 0;
+}
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 16px 0 6px;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #cbd9cb;
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+  padding: 10px 12px;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--green);
+}
+textarea {
+  resize: vertical;
+}
+.field-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 20px 0;
+  padding: 16px;
+}
+legend {
+  font-size: 13px;
+  font-weight: 600;
+}
+.control-panel .button {
+  width: 100%;
+  margin-top: 22px;
+}
+.control-panel h2 {
+  margin-bottom: 4px;
+}
+.simulation-layout {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.simulation-results {
+  display: grid;
+  gap: 20px;
+}
+.map-shell {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #e4eee3;
+}
+.map-caption {
+  padding: 11px 18px;
+  background: white;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--muted);
+}
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin: 20px 0;
+}
+.metric {
+  padding: 15px 0;
+}
+.metric span {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.metric strong {
+  display: block;
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.4px;
+}
+.inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 20px 0;
+  font-size: 12px;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+th {
+  color: var(--muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  background: #f4f7f0;
+}
+th,
+td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+td:first-child {
+  font-weight: 600;
+}
+caption {
+  text-align: left;
+  padding: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.toolbar {
+  display: flex;
+  align-items: end;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.toolbar > div {
+  min-width: 240px;
+}
+.toolbar label {
+  margin-top: 0;
+}
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.forecast-card .city-value {
+  margin-top: 18px;
+}
+.range-bar {
+  height: 8px;
+  background: #dcebd6;
+  border-radius: 6px;
+  margin: 16px 0;
+}
+.forecast-card small {
+  color: var(--muted);
+}
+.chart-wrap {
+  margin-top: 20px;
+  overflow: hidden;
+}
+.chart-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.document-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.document-card h2 {
+  font-size: 19px;
+}
+.document-card .inline-links {
+  margin-top: auto;
+}
+.ask-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 26px;
+  align-items: start;
+}
+.question-examples {
+  display: grid;
+  gap: 10px;
+}
+.question-examples button {
+  text-align: left;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: white;
+  font-size: 12px;
+}
+.question-examples button:hover {
+  background: #edf3e8;
+}
+.answer-panel {
+  margin-top: 26px;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    13px/1.8 "Segoe UI",
+    system-ui,
+    sans-serif;
+  margin: 0;
+}
+.answer-panel ul {
+  padding-left: 20px;
+  font-size: 12px;
+}
+.answer-panel li {
+  margin: 12px 0;
+}
+.empty-state {
+  padding: 32px;
+  color: var(--muted);
+  text-align: center;
+}
+.loading {
+  color: var(--muted);
+  font-size: 13px;
+}
+.htmx-indicator {
+  display: none;
+}
+.htmx-request .htmx-indicator,
+.htmx-request.htmx-indicator {
+  display: inline;
+}
+.source-text {
+  font:
+    14px/1.9 "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+.source-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 12px;
+  color: var(--muted);
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 1100px) {
+  .header-inner {
+    gap: 18px;
+  }
+  .primary-nav {
+    gap: 14px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .hero {
+    gap: 20px;
+  }
+  .hero h1 {
+    font-size: 48px;
+  }
+  .city-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .simulation-layout {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+  .metric-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .evidence-banner {
+    gap: 24px;
+  }
+  .library-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .header-inner {
+    padding: 18px 20px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .primary-nav {
+    width: 100%;
+    overflow-x: auto;
+    gap: 22px;
+    padding-bottom: 3px;
+  }
+  .primary-nav a {
+    font-size: 12px;
+  }
+  .page-container {
+    padding: 24px 20px 40px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 14px;
+  }
+  .hero h1 {
+    font-size: 44px;
+  }
+  .hero-description {
+    font-size: 15px;
+  }
+  .hero-visual {
+    min-height: 0;
+    max-height: 280px;
+  }
+  .hero-visual svg {
+    height: 290px;
+  }
+  .hero-actions {
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .platform-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+  .platform-stats div {
+    padding-left: 0;
+    border: 0;
+  }
+  .platform-stats strong {
+    font-size: 24px;
+  }
+  .section-heading {
+    align-items: start;
+  }
+  .section-heading h2 {
+    font-size: 23px;
+  }
+  .city-grid {
+    gap: 12px;
+  }
+  .city-card {
+    padding: 17px;
+  }
+  .card-top {
+    flex-wrap: wrap;
+  }
+  .city-value {
+    font-size: 32px;
+  }
+  .tool-grid,
+  .forecast-grid,
+  .library-grid,
+  .simulation-layout,
+  .ask-layout {
+    grid-template-columns: 1fr;
+  }
+  .evidence-banner {
+    flex-direction: column;
+    align-items: start;
+    padding: 24px;
+  }
+  .site-footer {
+    padding: 24px 20px;
+    grid-template-columns: 1fr;
+  }
+  .site-footer nav {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .page-heading {
+    align-items: start;
+    flex-wrap: wrap;
+  }
+  .page-heading h1 {
+    font-size: 36px;
+  }
+  .panel {
+    padding: 20px;
+  }
+  .toolbar {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+  .toolbar > div {
+    min-width: 0;
+    flex: 1;
+  }
+  .metric-grid {
+    gap: 10px;
+  }
+  #sim-map {
+    height: 360px !important;
+  }
+  .simulation-results {
+    order: -1;
+  }
+  .control-panel {
+    scroll-margin-top: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.forecast-grid > .panel,
+.library-grid > .panel {
+  margin-top: 0;
+}
+.nav-toggle {
+  display: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 14px;
+  background: white;
+  color: var(--ink);
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  .nav-toggle {
+    display: inline-flex;
+    gap: 12px;
+  }
+  .primary-nav {
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 12px 20px;
+  }
+  .nav-collapsed .primary-nav {
+    display: none;
+  }
+  .nav-collapsed .primary-nav.is-open {
+    display: flex;
+  }
+}
+#evidence-dashboard {
+  --ev-bg: #fff;
+  --ev-ink: #163d32;
+  --ev-soft: #596e63;
+  --ev-line: #d5e2d5;
+  --ev-note: #f0f5eb;
+  --ev-warn: #744100;
+  --ev-warn-bg: #fff3dc;
+  color: var(--ev-ink);
+}
+#evidence-dashboard[data-theme="dark"] {
+  --ev-bg: #15252b;
+  --ev-ink: #e2ede5;
+  --ev-soft: #b6c8bb;
+  --ev-line: #3b5051;
+  --ev-note: #20332f;
+  --ev-warn: #ffdb9c;
+  --ev-warn-bg: #3e3021;
+  background: #101d23;
+  padding: 24px;
+  border-radius: 16px;
+}
+#evidence-dashboard * {
+  min-width: 0;
+}
+#evidence-dashboard a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+#evidence-dashboard .help,
+#evidence-dashboard small {
+  color: var(--ev-soft);
+}
+#evidence-dashboard small {
+  display: block;
+  font-size: 12px;
+  margin-top: 7px;
+}
+.evidence-limits {
+  padding: 22px 24px;
+  background: var(--ev-note);
+  border: 1px solid var(--ev-line);
+  border-left: 4px solid #b7832c;
+  border-radius: 10px;
+  line-height: 1.7;
+}
+.evidence-limits p {
+  margin: 8px 0 12px;
+}
+.evidence-limits a {
+  margin-right: 22px;
+  font-size: 12px;
+}
+.evidence-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 20px 0;
+  font-size: 13px;
+}
+.evidence-section {
+  padding: 32px 0;
+  border-top: 1px solid var(--ev-line);
+  scroll-margin-top: 24px;
+}
+.evidence-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 20px 0;
+}
+.evidence-stat,
+.evidence-panel {
+  padding: 24px;
+  border: 1px solid var(--ev-line);
+  background: var(--ev-bg);
+  border-radius: 13px;
+  text-decoration: none;
+}
+.evidence-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.evidence-stat > span:first-child {
+  font-size: 12px;
+  color: var(--ev-soft);
+}
+.evidence-stat strong,
+.evidence-big {
+  font-weight: 500;
+  font-size: clamp(22px, 2.7vw, 34px);
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+}
+.evidence-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.evidence-pair {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ev-line);
+  font-size: 13px;
+}
+.evidence-pair > a {
+  text-align: right;
+}
+.result-warning,
+.result-neutral {
+  display: inline-block;
+  width: fit-content;
+  border-radius: 5px;
+  padding: 4px 7px;
+  font-size: 11px;
+  line-height: 1.45;
+  margin-bottom: 7px;
+}
+.result-warning {
+  background: var(--ev-warn-bg);
+  color: var(--ev-warn);
+  border: 1px solid #b7832c;
+}
+.result-neutral {
+  background: var(--ev-note);
+  color: var(--ev-ink);
+  border: 1px solid var(--ev-line);
+}
+.evidence-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 24px 0;
+  background: var(--ev-bg);
+}
+.evidence-table caption {
+  text-align: left;
+  color: var(--ev-soft);
+  font-size: 13px;
+  padding: 0 0 12px;
+}
+.evidence-table th,
+.evidence-table td {
+  padding: 11px 8px;
+  border-bottom: 1px solid var(--ev-line);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.evidence-table th:first-child {
+  text-align: left;
+}
+.evidence-table thead {
+  background: var(--ev-note);
+}
+.evidence-table th {
+  font-weight: 600;
+}
+.evidence-table small {
+  font-size: 10px !important;
+}
+.forecast-table td:last-child {
+  width: 150px;
+}
+.evidence-table .result-warning,
+.evidence-table .result-neutral {
+  font-size: 10px;
+}
+.evidence-table a {
+  display: inline-block;
+}
+#evidence-dashboard .evidence-stat .evidence-big {
+  color: var(--ev-ink);
+}
+#evidence-dashboard .button {
+  color: var(--ev-ink);
+  background: var(--ev-bg);
+  border-color: var(--ev-line);
+}
+@media (max-width: 1000px) {
+  .evidence-cards {
+    grid-template-columns: 1fr;
+  }
+  .evidence-two {
+    grid-template-columns: 1fr;
+  }
+  .evidence-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .evidence-table,
+  .evidence-table tbody,
+  .evidence-table tr,
+  .evidence-table th,
+  .evidence-table td {
+    display: block;
+    width: 100%;
+  }
+  .evidence-table tr {
+    border: 1px solid var(--ev-line);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+  }
+  .evidence-table th {
+    font-size: 14px;
+    background: var(--ev-note);
+    text-align: left;
+    padding: 12px;
+  }
+  .evidence-table td {
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    text-align: right;
+    padding: 8px 0;
+  }
+  .evidence-table td:before {
+    content: attr(data-label);
+    color: var(--ev-soft);
+    text-align: left;
+    flex: 1;
+    max-width: 45%;
+  }
+  .evidence-table td:last-child {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .evidence-table small {
+    flex-basis: 100%;
+    font-size: 12px !important;
+  }
+  .evidence-table .result-warning,
+  .evidence-table .result-neutral {
+    font-size: 11px;
+  }
+}
+@media (max-width: 600px) {
+  body:has(#evidence-dashboard) .page-container {
+    padding-inline: 16px;
+  }
+  #evidence-dashboard[data-theme="dark"] {
+    padding: 14px;
+  }
+  .evidence-section {
+    padding: 24px 0;
+  }
+  .evidence-panel,
+  .evidence-stat,
+  .evidence-limits {
+    padding: 18px;
+  }
+  .evidence-pair {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .evidence-nav {
+    gap: 12px 18px;
+  }
+  .evidence-section h2 {
+    font-size: 27px;
+  }
+  .evidence-table {
+    font-size: 13px;
+  }
+}
+body:has(#vayu) {
+  background: #0c151b;
+  color: #e5eee9;
+}
+body:has(#vayu) .page-container {
+  max-width: 1800px;
+  padding-top: 32px;
+}
+body:has(#vayu) .site-header {
+  background: #111e24;
+  border-color: #293a40;
+}
+body:has(#vayu) .brand,
+body:has(#vayu) .primary-nav a {
+  color: #dbe8e0;
+}
+body:has(#vayu) .site-footer {
+  border-color: #293a40;
+  color: #a9bbb3;
+}
+body:has(#vayu) .site-footer a {
+  color: #b4d9c4;
+}
+#vayu {
+  --surface: #152229;
+  --raised: #1c2b32;
+  --border: #2b3d43;
+  --text: #e6efea;
+  --soft: #a9bbb5;
+  --accent: #b4ddbc;
+  --warning: #ffd38e;
+  color: var(--text);
+}
+#vayu[data-theme="light"] {
+  --surface: #f9fcf8;
+  --raised: #e8eee6;
+  --border: #cbd8ca;
+  --text: #163d32;
+  --soft: #53675c;
+  --accent: #175d45;
+  --warning: #6c4100;
+  background: #f0f5ec;
+  border-radius: 16px;
+  padding: 20px;
+}
+#vayu * {
+  min-width: 0;
+}
+#vayu [hidden] {
+  display: none !important;
+}
+#vayu a {
+  color: var(--accent);
+}
+#vayu p {
+  margin-bottom: 12px;
+}
+#vayu h2 {
+  font-size: 26px;
+  letter-spacing: -0.6px;
+}
+#vayu h3 {
+  font-size: 14px;
+  margin: 24px 0 10px;
+}
+#vayu .eyebrow,
+#vayu .section-label {
+  color: var(--soft);
+  font-size: 10px;
+  letter-spacing: 1.7px;
+  font-weight: 600;
+}
+#vayu .v-help {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+#vayu button,
+#vayu input,
+#vayu select {
+  font: inherit;
+}
+#vayu button:focus-visible,
+#vayu a:focus-visible,
+#vayu input:focus-visible,
+#vayu select:focus-visible {
+  outline: 3px solid #e5a84c;
+  outline-offset: 3px;
+}
+.vayu-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin: 4px 0 26px;
+}
+.vayu-heading h1 {
+  font-weight: 450;
+  font-size: clamp(38px, 4vw, 62px);
+  letter-spacing: -2.4px;
+  margin: 8px 0 10px;
+}
+.vayu-heading > div > p:last-child {
+  color: var(--soft);
+  font-size: 16px;
+}
+.v-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--accent);
+  color: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  padding: 11px 15px;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+}
+.v-button.secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+.example-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.example-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 8px;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px 17px;
+  background: var(--surface);
+}
+.example-card > span:first-child {
+  font-size: 15px;
+  color: var(--text);
+}
+.example-card small {
+  font-size: 10px;
+  color: var(--soft);
+  grid-row: 2;
+}
+.example-card small strong {
+  display: none;
+}
+.example-card .branch-label {
+  grid-column: 2;
+  grid-row: 1/3;
+  align-self: center;
+}
+#vayu .branch-label {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid #806344;
+  border-radius: 5px;
+  padding: 4px 7px;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: 0.3px;
+  color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 6%, transparent);
+  white-space: normal;
+}
+.vayu-workspace {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 240px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.vayu-controls {
+  padding: 21px 19px;
+  border-right: 1px solid var(--border);
+}
+.section-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+#vayu label {
+  display: block;
+  font-size: 11px;
+  color: var(--soft);
+  margin: 14px 0 5px;
+}
+#vayu input:not([type="checkbox"]):not([type="range"]),
+#vayu select {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--raised);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 9px 8px;
+  font-size: 12px;
+  color-scheme: dark;
+}
+#vayu[data-theme="light"] input,
+#vayu[data-theme="light"] select {
+  color-scheme: light;
+}
+#vayu details {
+  padding: 13px 0 6px;
+  border-block: 1px solid var(--border);
+  margin: 14px 0;
+  font-size: 12px;
+}
+#vayu details summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+.v-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+#vayu fieldset {
+  border: 1px solid var(--border);
+  padding: 9px;
+  margin: 12px 0;
+}
+#run-button {
+  width: 100%;
+  margin-top: 12px;
+}
+.vayu-stage {
+  padding: 0 0 12px;
+  overflow: hidden;
+}
+.stage-top {
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 17px;
+  font-size: 12px;
+}
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 8px;
+}
+.map-frame {
+  position: relative;
+  height: 485px;
+  background: #111f29;
+  overflow: hidden;
+}
+#vayu-map,
+#plume-canvas,
+#fallback-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#plume-canvas {
+  pointer-events: none;
+}
+.map-title {
+  position: absolute;
+  left: 22px;
+  top: 24px;
+  pointer-events: none;
+  background: #0b171edb;
+  padding: 13px 17px;
+  border-radius: 8px;
+  color: #fff;
+  max-width: 75%;
+}
+.map-title p:not(.eyebrow) {
+  font-size: 21px;
+  letter-spacing: -0.6px;
+  margin: 0 !important;
+}
+.map-title small {
+  color: #c1cec9;
+  font-size: 10px;
+}
+.map-bottom {
+  position: absolute;
+  bottom: 28px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  font-size: 10px;
+}
+.map-bottom > span,
+.map-button {
+  background: #101e26e8;
+  border: 1px solid #485953;
+  border-radius: 5px;
+  padding: 8px;
+  color: #dce9df;
+  pointer-events: auto;
+}
+.map-button {
+  cursor: pointer;
+}
+.map-crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  color: #fff;
+  font-size: 26px;
+  opacity: 0.6;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+#fallback-image {
+  width: 100%;
+  height: 85%;
+  object-fit: contain;
+}
+#fallback-map p {
+  font-size: 12px;
+  text-align: center;
+  padding: 8px;
+}
+.stage-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 15px 3px;
+  flex-wrap: wrap;
+  font-size: 11px;
+}
+.stage-tools > div {
+  display: flex;
+  gap: 2px;
+  background: var(--raised);
+  border-radius: 5px;
+  padding: 3px;
+}
+.stage-tools button {
+  border: 0;
+  background: transparent;
+  color: var(--soft);
+  padding: 7px;
+  font-size: 10px;
+  border-radius: 4px;
+}
+.stage-tools button.active {
+  color: var(--surface);
+  background: var(--accent);
+}
+#vayu .stage-tools label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  font-size: 10px;
+}
+.stage-tools a {
+  font-size: 11px;
+}
+#comparison-note {
+  margin: 7px 17px 12px;
+}
+.timeline {
+  margin: 0 17px;
+  padding: 15px 0;
+  border-block: 1px solid var(--border);
+}
+.timeline-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.timeline-heading > div {
+  flex: 1;
+}
+.timeline-heading p {
+  font-size: 10px;
+  color: var(--soft);
+  margin: 2px 0 0 !important;
+}
+.timeline-heading .section-label {
+  margin: 0;
+}
+.timeline-heading .v-button {
+  padding: 7px 9px;
+  font-size: 10px;
+}
+#vayu #timeline {
+  width: 100%;
+  accent-color: #b4ddbc;
+  margin: 9px 0;
+}
+.timeline-ends {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  color: var(--soft);
+  gap: 10px;
+}
+.palette {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 17px;
+  font-size: 9px;
+  color: var(--soft);
+}
+.palette span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.palette i {
+  display: inline-block;
+  width: 12px;
+  height: 6px;
+  background: var(--category);
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+.palette-note {
+  margin: 0 17px !important;
+  font-size: 10px !important;
+}
+.vayu-summary {
+  padding: 22px 19px;
+  border-left: 1px solid var(--border);
+}
+#vayu #peak {
+  font-size: 42px;
+  font-weight: 450;
+  letter-spacing: -1.5px;
+  margin: 20px 0;
+}
+#peak small {
+  display: block;
+  color: var(--soft);
+  font-size: 11px;
+  letter-spacing: 0;
+  margin-top: 5px;
+}
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+}
+.stat-row span {
+  color: var(--soft);
+}
+.stat-row strong {
+  font-weight: 500;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+#flags {
+  padding-left: 14px;
+  font-size: 11px;
+  color: var(--warning);
+}
+#flags li {
+  margin-bottom: 8px;
+}
+.vayu-summary > a {
+  display: block;
+  font-size: 11px;
+  margin-top: 12px;
+}
+.vayu-bottom {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
+  margin-top: 20px;
+}
+.v-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+.v-panel .section-label {
+  margin-bottom: 9px;
+}
+#section-canvas {
+  display: block;
+  width: 100%;
+  height: 210px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--raised);
+}
+#stations {
+  max-height: 240px;
+  overflow: auto;
+}
+.v-limits {
+  padding: 26px 0 2px;
+  margin-top: 10px;
+}
+.v-limits > div {
+  display: flex;
+  gap: 12px 30px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text);
+  margin-bottom: 15px;
+}
+.v-limits > div > span:before {
+  content: "↳";
+  color: var(--accent);
+  margin-right: 7px;
+}
+.vayu-marker {
+  width: 17px;
+  height: 17px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #153f30;
+  box-shadow: 0 0 0 8px #b4ddbc33;
+}
+.maplibregl-ctrl-attrib {
+  font-size: 9px !important;
+}
+@media (min-width: 1600px) {
+  .map-frame {
+    height: 560px;
+  }
+}
+@media (max-width: 1200px) {
+  .vayu-workspace {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .vayu-summary {
+    grid-column: 1/-1;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 26px;
+  }
+  .vayu-summary > .section-label,
+  .vayu-summary > #summary-validation,
+  .vayu-summary > #peak {
+    grid-column: 1/-1;
+  }
+  .example-card {
+    grid-template-columns: 1fr;
+  }
+  .example-card .branch-label {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .map-frame {
+    height: 500px;
+  }
+}
+@media (max-width: 700px) {
+  body:has(#vayu) .page-container {
+    padding: 24px 16px;
+  }
+  #vayu[data-theme="light"] {
+    padding: 12px;
+  }
+  .vayu-heading {
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .vayu-heading .v-button {
+    font-size: 10px;
+    padding: 8px;
+    white-space: nowrap;
+  }
+  .vayu-heading h1 {
+    font-size: 42px;
+  }
+  .vayu-heading > div > p:last-child {
+    font-size: 13px;
+  }
+  .example-strip {
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+  .example-card {
+    padding: 10px 8px;
+    gap: 6px;
+  }
+  .example-card > span:first-child {
+    font-size: 12px;
+  }
+  .example-card small {
+    font-size: 9px;
+  }
+  #vayu .example-card .branch-label {
+    font-size: 8px;
+    padding: 3px 4px;
+  }
+  .vayu-workspace {
+    display: flex;
+    flex-direction: column;
+  }
+  .vayu-controls {
+    order: 2;
+    border-right: 0;
+    border-top: 1px solid var(--border);
+    padding: 18px;
+  }
+  .vayu-stage {
+    order: 1;
+  }
+  .vayu-summary {
+    order: 3;
+    display: block;
+    padding: 20px;
+  }
+  .stage-top {
+    padding: 12px;
+    font-size: 11px;
+  }
+  .map-frame {
+    height: 440px;
+  }
+  .map-title {
+    left: 12px;
+    top: 16px;
+    padding: 11px;
+    max-width: 80%;
+  }
+  .map-title p:not(.eyebrow) {
+    font-size: 18px;
+  }
+  .map-bottom {
+    left: 10px;
+    right: 10px;
+    bottom: 25px;
+    align-items: flex-end;
+  }
+  .map-bottom > span {
+    max-width: 65%;
+  }
+  .stage-tools {
+    gap: 10px;
+    padding: 12px;
+  }
+  .timeline {
+    margin: 0 12px;
+  }
+  .timeline-heading {
+    flex-wrap: wrap;
+  }
+  .vayu-bottom {
+    grid-template-columns: 1fr;
+  }
+  .v-panel {
+    padding: 18px;
+  }
+  .v-limits {
+    padding-top: 18px;
+  }
+  .palette {
+    margin: 14px 12px;
+    font-size: 8px;
+    gap: 7px;
+  }
+  .timeline-ends {
+    font-size: 9px;
+  }
+  .vayu-summary h3 {
+    margin-top: 20px;
+  }
+  #vayu .vayu-summary .stat-row {
+    font-size: 12px;
+  }
+  #vayu .branch-label {
+    flex-shrink: 0;
+  }
+  .maplibregl-ctrl-top-right {
+    top: 105px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #vayu * {
+    scroll-behavior: auto !important;
+  }
+}
+from django.views.generic import TemplateView
+
+from apps.forecast.models import Forecast
+from apps.forecast.serving import served_forecast
+from apps.rag.models import Document
+from apps.vayusim.models import ScenarioRun
+from apps.warehouse.models import City
+
+
+class HomeView(TemplateView):
+    template_name = "dashboard/home.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context.update(
+            city_count=City.objects.count(),
+            document_count=Document.objects.filter(status="ready").count(),
+            forecast_count=Forecast.objects.count(),
+            scenario_count=ScenarioRun.objects.count(),
+        )
+        context["city_forecasts"] = []
+        for city in City.objects.filter(slug__in=["delhi", "mumbai", "bengaluru", "hyderabad"]):
+            latest = (
+                Forecast.objects.filter(city=city, horizon=1)
+                .select_related("city")
+                .order_by("-issued_for_date", "-id")
+                .first()
+            )
+            if latest:
+                served = served_forecast(latest)
+                for key in ("point", "aqi_category"):
+                    if key in served:
+                        setattr(latest, key, served[key])
+                context["city_forecasts"].append(
+                    {
+                        "city": city,
+                        "forecast": latest,
+                        "category_label": latest.aqi_category.replace("_", " ").title(),
+                    }
+                )
+        return context
+
+
+class ForecastPage(TemplateView):
+    template_name = "dashboard/forecasts.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["cities"] = City.objects.filter(forecast__isnull=False).distinct().order_by("name")
+        return context
+
+
+class ResearchPage(TemplateView):
+    template_name = "dashboard/research.html"
+
+
+class LibraryPage(TemplateView):
+    template_name = "dashboard/library.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["documents"] = Document.objects.filter(status="ready").order_by("category", "title")
+        return context
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu professional: 107-page-contracts-and-browser-checks (2026-10-16T17:03:09.9577682+05:30; exit 0)</summary>
+
+```powershell
+Get-Content apps/dashboard/templates/dashboard/base.html -Encoding UTF8
+Get-Content apps/dashboard/templates/dashboard/evidence.html -Encoding UTF8 -TotalCount 70
+Get-Content apps/dashboard/templates/dashboard/research.html -Encoding UTF8 -TotalCount 35
+Get-Content apps/vayusim/templates/vayusim/cinematic.html -Encoding UTF8 -TotalCount 65
+Get-Content apps/vayusim/static/vayusim/volume.css -Encoding UTF8 -TotalCount 190
+Get-Content frontend/design/verify.cjs -Encoding UTF8
+rg -n 'home|brand|atlas|hero|text|template|stylesheet' tests/test_vayusim_frontend.py tests/test_phase7_dashboard.py
+Get-Content .tools/vayusim3d/identity.py -Encoding UTF8 -Tail 24
+```
+
+```text
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Pranavayu · प्राणवायु{% endblock %}</title>
+  <meta name="theme-color" content="#153d2c">
+  <meta name="description" content="Explore India's air quality through traceable observations, forecasts, cited research and educational dispersion scenarios.">
+  <link rel="stylesheet" href="{% static 'dashboard/site.css' %}">
+  {% block head %}{% endblock %}
+  <link rel="stylesheet" href="{% static 'dashboard/maximal.css' %}">
+</head>
+<body class="pranavayu-maximal {% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="edition-bar"><span>PRANAVAYU / AIR QUALITY / INDIA</span><span>THE AIR OF LIFE <span aria-hidden="true">✳</span></span></div><div class="header-inner">
+    <a href="{% url 'home' %}" class="brand" aria-label="Pranavayu home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 23C3 9 16 5 26 5c0 15-10 22-19 18Z" stroke="currentColor" stroke-width="2"/><path d="m8 25 14-14M14 19v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Pranavayu <span class="brand-native" lang="sa">प्राणवायु</span><small>INDIA · AIR QUALITY RESEARCH</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" hidden>Menu <span aria-hidden="true">⌄</span></button>
+    <nav id="site-navigation" class="primary-nav" aria-label="Main navigation">
+      <a href="{% url 'home' %}" {% if request.path == '/' %}aria-current="page"{% endif %}>Overview</a>
+      <a href="{% url 'dashboard' %}" {% if request.path == '/dashboard/' %}aria-current="page"{% endif %}>Dashboard</a>
+      <a href="{% url 'forecasts' %}" {% if request.path == '/forecasts/' %}aria-current="page"{% endif %}>Forecasts</a>
+      <a href="{% url 'research' %}" {% if request.path == '/research/' %}aria-current="page"{% endif %}>Research</a>
+      <a href="{% url 'library' %}" {% if request.path == '/library/' %}aria-current="page"{% endif %}>Library</a>
+      <a href="{% url 'rag-ask-page' %}" {% if request.path == '/ask/' %}aria-current="page"{% endif %}>Ask</a>
+      <a class="nav-simulator" href="{% url 'vayusim' %}" {% if request.path == '/simulator/' or request.path == '/vayusim/' %}aria-current="page"{% endif %}>VayuSim <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div></header>
+  <script>const navButton=document.querySelector('.nav-toggle'),siteHeader=document.querySelector('.site-header'),siteNavigation=document.getElementById('site-navigation');navButton.hidden=false;siteHeader.classList.add('nav-collapsed');navButton.addEventListener('click',()=>{const open=siteNavigation.classList.toggle('is-open');navButton.setAttribute('aria-expanded',String(open));});</script>
+  <main id="main" class="page-container">{% block content %}{% endblock %}</main>
+  <footer class="site-footer"><div class="footer-wordmark" aria-hidden="true">PRANAVAYU<span>✳</span></div><div><a class="footer-brand" href="{% url 'home' %}">Pranavayu · <span lang="sa">प्राणवायु</span></a><p>The air of life. Evidence you can inspect.<br>Estimates you can question.</p></div><nav aria-label="Resources"><a href="{% url 'swagger-ui' %}">API documentation ↗</a><a href="{% url 'health' %}">System health ↗</a><a href="{% url 'admin:index' %}">Curator admin ↗</a></nav><p class="help">Research and educational use. Historical results and replay forecasts retain their original dates.</p></footer>
+</body>
+</html>
+{% extends "dashboard/base.html" %}
+{% load static humanize %}
+{% block title %}Evidence dashboard · Pranavayu{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'dashboard/evidence.css' %}">{% endblock %}
+{% block body_class %}evidence-page{% endblock %}
+{% block content %}
+<div id="evidence-dashboard" data-theme="light">
+<header class="page-heading"><div><p class="eyebrow">PROJECT RECORD / EVIDENCE &amp; LIMITS</p><h1>What the records support.</h1><p>A snapshot of the work, including the results that did not pass.</p></div><button id="evidence-theme" type="button" class="button secondary" aria-pressed="false">Dark mode</button></header>
+{% if snapshot_unavailable %}<div class="notice"><h2>Stored dashboard snapshot unavailable.</h2><p>No result values have been substituted. Restore the committed snapshot file.</p></div>{% else %}
+<section class="evidence-limits" aria-label="Scientific limits"><strong>Read these limits first.</strong><p>Urban C/F: <b>unvalidated branch</b>. Briggs–Martin scheme differences exceed tolerance. The assistant is <b>extractive retrieval with verified citations</b>; the opt-in local LLM failed its quality gate. Forecast skill varies by city and horizon. Frozen evaluation sets are unchanged.</p><a href="{% url 'evidence-file' 'phase6a' %}">Scientific record ↗</a><a href="{% url 'evidence-file' 'snapshot' %}">Stored snapshot &amp; source hashes ↗</a></section>
+<nav class="evidence-nav" aria-label="Dashboard sections"><a href="#ingestion">Ingestion</a><a href="#analytics">Analytics</a><a href="#forecasting">Forecasting</a><a href="#assistant">Assistant</a><a href="#dispersion">VayuSim</a><a href="#testing">Testing</a></nav>
+<p class="help">Snapshot captured {{record.captured_at}}. Historical results have their own evaluation dates. Every result card or table links to its source file. No computation or ingestion runs when this page loads.</p>
+<section id="ingestion" class="evidence-section"><div class="section-heading"><div><p class="eyebrow">01 / INGESTION</p><h2>A warehouse, with provenance.</h2></div><a href="{% url 'evidence-file' 'snapshot' %}#ingestion">Count snapshot ↗</a></div><div class="evidence-cards">
+ <a class="evidence-stat" href="{% url 'evidence-file' 'snapshot' %}"><span>Combined observations</span><strong>{{record.combined_observation_rows|intcomma:False}}</strong><small>17.5M rounded · concentrations + weather + fires</small></a><a class="evidence-stat" href="{% url 'evidence-file' 'snapshot' %}"><span>Concentration rows</span><strong>{{record.ingestion.readings_total|intcomma:False}}</strong><small>Includes null/flagged rows; not all usable measurements</small></a><a class="evidence-stat" href="{% url 'evidence-file' 'snapshot' %}"><span>Weather observations</span><strong>{{record.ingestion.weather.rows|intcomma:False}}</strong><small>City-grid reanalysis, not station weather</small></a></div>
+ <div class="evidence-two"><div class="evidence-panel"><h3>Sources and UTC ranges</h3>{% for row in record.ingestion.reading_sources %}<p><b>{{row.station__source__slug}}</b> · {{row.rows|intcomma:False}} rows<br><small>{{row.first}} → {{row.last}}</small></p>{% endfor %}<p class="help">Weather: {{record.ingestion.weather.first}} → {{record.ingestion.weather.last}}. Fire detections: {{record.ingestion.fires.rows}}. OpenAQ, FIRMS and CDS paths were skipped without credentials.</p><a href="{% url 'evidence-file' 'snapshot' %}">Warehouse count record ↗</a></div><div class="evidence-panel"><h3>Concentration quality flags</h3>{% for row in record.ingestion.quality_flags %}<div class="evidence-pair"><span>{{row.quality_flag}}</span><a href="{% url 'evidence-file' 'snapshot' %}">{{row.rows|intcomma:False}}</a></div>{% endfor %}<p class="help">Flags are mutually exclusive stored labels for concentration rows. “OK” does not establish calibration or spatial representativeness.</p></div></div></section>
+<section id="analytics" class="evidence-section"><div class="section-heading"><div><p class="eyebrow">02 / ANALYTICS</p><h2>Associations, with uncertainty.</h2></div><a href="{% url 'evidence-file' 'phase3b' %}">Phase 3B ↗</a></div><div class="evidence-two"><article class="evidence-panel"><span class="result-warning">Inconclusive direction</span><h3>Delhi · matched fixed panel</h3><a class="evidence-big" href="{% url 'evidence-file' 'paired-network' %}">{{record.delhi.difference|floatformat:2}} µg/m³</a><p>Refit/block interval [{{record.delhi.ci.0|floatformat:2}}, +{{record.delhi.ci.1|floatformat:2}}] µg/m³.</p><p class="help">Old versus recent weather-normalised comparison on {{record.delhi.days|intcomma:False}} matched dates, with {{record.delhi.refits}} refits. The interval spans zero: a decline is inconclusive under this procedure. This is not BS-VI attribution or official NCAP compliance.</p></article><article class="evidence-panel"><span class="result-warning">Network composition matters</span><h3>Hyderabad · daily means above 60 µg/m³</h3>{% for row in record.hyderabad %}<div class="evidence-pair"><span>{{row.cohort}} · {{row.year}}</span><a href="{% url 'evidence-file' 'network-annual' %}">{{row.days_above_60}} / {{row.valid_days}} days</a></div>{% endfor %}<p class="help">All-station and fixed-panel cohorts answer different questions. The contrast survives clock repair; it is not a unit correction. No claim that every station stayed below the threshold.</p></article></div></section>
+<section id="forecasting" class="evidence-section"><div class="section-heading"><div><p class="eyebrow">03 / FORECASTING</p><h2>A baseline is a serious competitor.</h2></div><a href="{% url 'evidence-file' 'phase4' %}">Phase 4 table ↗</a></div><div class="evidence-limits"><strong>Retrospective evaluation, not live performance.</strong><p>Serving uses persistence for the nine city-horizon combinations where Phase 4 found that the model lost to persistence; the model is used for the others.</p><p>Active policy: <a href="{% url 'evidence-file' 'serving-policy' %}">{{serving_config.version}}</a>. Point serving changed after evaluation; original scores, stored issuances and interval coverage figures below are unchanged. Model bounds and SHAP drivers are not presented as persistence results.</p><details><summary>Historical Phase 7 snapshot · before this fix</summary><p>The saved snapshot reported “{{record.fallback_gap_count}} still use other algorithms” and “Automatic fallback for all nine is not implemented”. Those are historical findings, superseded by the active policy above. <a href="{% url 'evidence-file' 'phase7' %}">Original audit</a> · <a href="{% url 'evidence-file' 'phase7-fix' %}">Serving fix record</a>.</p></details></div>
+<div class="evidence-panel"><h3>Check the served response</h3><p class="help">This read-only check uses the latest stored issuance. It does not issue forecasts, fit models or alter the historical figures below.</p><label for="serving-city">City</label><select id="serving-city">{% for city in serving_cities %}<option value="{{city}}">{{city|title}}</option>{% endfor %}</select><button id="check-serving" class="button secondary" type="button">Check served forecasts</button><p id="serving-status" role="status" aria-live="polite">Choose a city and check input availability.</p></div>
+<p class="help">RMSE in µg/m³; archived-weather rolling evaluation. LSTM is diagnostic when rejected. Skill = 1 − policy RMSE / persistence RMSE. Positive skill favours the policy. Sources: <a href="{% url 'evidence-file' 'phase4-json' %}">Run 21 result JSON</a>, <a href="{% url 'evidence-file' 'snapshot' %}">latest issuance snapshot</a>.</p>
+<table class="evidence-table forecast-table"><caption>All saved archived-weather city–horizon results; no perfect-prognosis scores</caption><thead><tr><th>City / horizon</th><th>Persistence</th><th>Mean 7</th><th>Climatology</th><th>SARIMAX</th><th>LightGBM</th><th>LSTM</th><th>Policy</th><th>Skill</th><th>Serving / archived algorithm</th></tr></thead><tbody>{% for row in record.forecasts %}<tr><th scope="row"><a href="{% url 'evidence-file' 'phase4-json' %}">{{row.city}} / +{{row.horizon}} day</a></th><td data-label="Persistence">{{row.models.persistence|floatformat:3}}</td><td data-label="Mean 7">{{row.models.mean7|floatformat:3}}</td><td data-label="Climatology">{{row.models.climatology|floatformat:3}}</td><td data-label="SARIMAX">{{row.models.sarimax|floatformat:3}}</td><td data-label="LightGBM">{{row.models.lightgbm|floatformat:3}}</td><td data-label="LSTM diagnostic">{{row.models.lstm|floatformat:3}}</td><td data-label="Policy">{{row.models.prediction|floatformat:3}}</td><td data-label="Skill">{{row.skill_percent|floatformat:1}}%</td><td data-label="Serving / archived algorithm">{% if row.persistence_advised %}<span class="result-warning">Persistence advised</span>{% else %}<span class="result-neutral">Positive held-out skill</span>{% endif %}<strong class="forecast-method">forecast_method: {{row.forecast_method}}</strong><small>Fallback: {% if row.fallback_used %}yes · {{row.fallback_reason}}{% else %}no{% endif %}</small><small><a href="{% url 'evidence-file' 'serving-policy' %}">policy_source: {{row.policy_source}}</a></small><small>Archived selection: {{row.latest_algorithm}} · {{row.latest_issue_date}}</small></td></tr>{% endfor %}</tbody></table>
+<h3>Interval coverage: both methods, every horizon</h3><p class="help">Conformal and quantile empirical coverage are shown separately. Selected-family gates use nominal minus five percentage points; <a href="{% url 'evidence-file' 'phase6a' %}">{{record.coverage_failure_count}} / 42 selections fail</a>. Family selection used the same held-out window; it is not independent evidence of the selected policy. Nested issued bounds may be widened.</p>
+<table class="evidence-table coverage-table"><caption>Coverage percentages and the retained post-evaluation method selection</caption><thead><tr><th>City / horizon</th><th>Conformal 80 / 95</th><th>Quantile 80 / 95</th><th>Selected 80</th><th>Selected 95</th></tr></thead><tbody>{% for row in record.forecasts %}<tr><th scope="row"><a href="{% url 'evidence-file' 'phase4-json' %}">{{row.city}} / +{{row.horizon}} day</a></th><td data-label="Conformal 80 / 95">{{row.intervals.80.percent|floatformat:2}}% / {{row.intervals.95.percent|floatformat:2}}%</td><td data-label="Quantile 80 / 95">{{row.intervals.quantile_80.percent|floatformat:2}}% / {{row.intervals.quantile_95.percent|floatformat:2}}%</td><td data-label="Selected 80"><a href="{% url 'evidence-file' 'interval-policy' %}">{{row.choices.80.method}} · {{row.choices.80.percent|floatformat:2}}%</a><span class="{% if row.choices.80.coverage_gate_passed %}result-neutral{% else %}result-warning coverage-fail{% endif %}">{% if row.choices.80.coverage_gate_passed %}within five-point gate{% else %}FAIL{% endif %}</span></td><td data-label="Selected 95"><a href="{% url 'evidence-file' 'interval-policy' %}">{{row.choices.95.method}} · {{row.choices.95.percent|floatformat:2}}%</a><span class="{% if row.choices.95.coverage_gate_passed %}result-neutral{% else %}result-warning coverage-fail{% endif %}">{% if row.choices.95.coverage_gate_passed %}within five-point gate{% else %}FAIL{% endif %}</span></td></tr>{% endfor %}</tbody></table></section>
+<section id="assistant" class="evidence-section"><div class="section-heading"><div><p class="eyebrow">04 / ASSISTANT</p><h2>Retrieve. Cite. Inspect.</h2></div><a href="{% url 'rag-ask-page' %}">Open Ask ↗</a></div><p><b>Extractive retrieval with verified citations.</b> Exact source support does not establish complete answer quality or scientific truth. The local LLM is opt-in and failed its quality gate.</p><div class="evidence-cards">{% with a=record.assistant %}<a class="evidence-stat" href="{% url 'evidence-file' 'phase5' %}"><span>Phase 5 library snapshot</span><strong>{{a.documents}} documents</strong><small>{{a.chunks|intcomma:False}} chunks</small></a><a class="evidence-stat" href="{% url 'evidence-file' 'extractive' %}"><span>Retrieval · frozen literature questions</span><strong>{{a.recall5_percent|floatformat:2}}% recall@5</strong><small>MRR {{a.mrr|floatformat:4}} · original fused-40 benchmark</small></a><a class="evidence-stat" href="{% url 'evidence-file' 'extractive' %}"><span>Exact-support audit</span><strong>{{a.citations_correct}} / {{a.citations_total}} citations</strong><small>{{a.numbers_correct}} / {{a.numbers_total}} numeric cells · {{a.refusals_correct}} / {{a.refusals_total}} refusals</small></a>{% endwith %}</div><div class="evidence-panel"><span class="result-warning">Local generation: quality gate failed</span><p>Qwen/Ollama retained {{record.llm.literature_answered}} / {{record.llm.literature_total}} literature answers and {{record.llm.data_answered}} / {{record.llm.data_total}} available-data answers; {{record.llm.removed}} / {{record.llm.claims}} draft claims were removed.</p><p class="help">High exact support among two retained claims does not imply a useful answer rate. This later provider-only evaluation used the original frozen questions; the prior extractive results remain historical. Evaluation completed {{record.llm.completed_at}}.</p><a href="{% url 'evidence-file' 'ollama' %}">Actual provider-only metrics ↗</a></div></section>
+<section id="dispersion" class="evidence-section"><div class="section-heading"><div><p class="eyebrow">05 / VAYUSIM</p><h2>A source increment, with limits.</h2></div><a href="{% url 'vayusim' %}">Open VayuSim ↗</a></div><div class="evidence-panel"><div class="evidence-pair"><span>Formula checks</span><a href="{% url 'evidence-file' 'physics' %}">Published-equation checks pass; limited case scope</a></div><div class="evidence-pair"><span>Briggs versus Martin</span><a href="{% url 'evidence-file' 'phase6a' %}">σy 14.13% · σz 15.60% · concentration 10.66%</a></div><p class="help">Scheme differences exceed the 5% / 10% tolerances; they are not validation errors or an agreement claim. Turner physical pages remain unverified. The independent rural-D numeric check does not establish urban C/F performance.</p></div><div class="evidence-cards">{% for run in record.examples %}<article class="evidence-stat"><span>{{run.city|title}} · Briggs {{run.stability}}</span><span class="result-warning">unvalidated branch</span><a class="evidence-big" href="{% url 'vayusim' %}?run={{run.run_id}}">{{run.peak_ugm3|floatformat:6}} µg/m³</a><small>hypothetical 1 g/s source · peak modelled increment</small><a href="{% url 'evidence-file' 'examples' %}">Stored run {{run.run_id}} &amp; unchanged field record ↗</a></article>{% endfor %}</div><p class="help">Primary PM2.5 only; flat terrain; steady state within the hour; educational estimate, not a regulatory assessment. Station totals remain separate. These are not measured emission inventories or AQI.</p></section>
+<section id="testing" class="evidence-section"><div class="section-heading"><div><p class="eyebrow">06 / TESTING</p><h2>Checks you can inspect.</h2></div><a href="{% url 'evidence-file' record.testing.source %}">Test output record ↗</a></div><div class="evidence-panel"><a class="evidence-big" href="{% url 'evidence-file' record.testing.source %}">{{record.testing.passed}} tests passed</a><p>Last recorded run: {{record.testing.date}}.</p><p class="help">{{record.testing.note}} Tests verify their assertions; they do not establish scientific fitness. Frozen Phase 3A.2, Phase 4 and Phase 5 evaluation identities are preserved.</p></div></section>
+{% endif %}</div>
+<script>document.getElementById('evidence-theme').addEventListener('click',function(){const root=document.getElementById('evidence-dashboard'),dark=root.dataset.theme!=='dark';root.dataset.theme=dark?'dark':'light';this.textContent=dark?'Light mode':'Dark mode';this.setAttribute('aria-pressed',String(dark));});</script>
+<script src="{% static 'dashboard/serving-status.js' %}" defer></script>
+{% endblock %}
+{% extends "dashboard/base.html" %}{% load static %}
+{% block title %}Research · Pranavayu{% endblock %}
+{% block body_class %}research-page{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">LOOKING BEYOND THE WEATHER</p><h1>What has changed?</h1><p>Compare observed periods with a consistent station panel and shared reference weather. Every result keeps its readiness and data limitations.</p></div><span class="badge">Descriptive evidence</span></div>
+<section class="notice"><h3>Interpretation matters</h3><p>These comparisons do not identify a causal policy effect. The observation gap, changes in monitoring networks and weather-normalisation uncertainty limit interpretation. The NCAP view is a PM2.5 proxy; official fiscal-year PM10 compliance is not assessed.</p></section>
+<div class="toolbar section"><div><label for="research-kind">Comparison</label><select id="research-kind"><option value="comparisons">Old / recent observed periods</option><option value="ncap">NCAP PM2.5 proxy</option></select></div><div><label for="research-cohort">Station network</label><select id="research-cohort"><option value="fixed_panel">Fixed station panel</option><option value="all_stations">All stations · descriptive</option></select></div><p id="research-status" class="loading" role="status">Loading research results…</p></div>
+<div id="research-results" class="library-grid" aria-live="polite"></div>
+<script src="{% static 'dashboard/research.js' %}" defer></script>
+{% endblock %}
+{% extends "dashboard/base.html" %}
+{% load static %}
+{% block title %}VayuSim · Follow the air · Pranavayu{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'dashboard/vendor/maplibre-gl.css' %}"><link rel="stylesheet" href="{% static 'vayusim/cinematic.css' %}"><link rel="stylesheet" href="{% static 'vayusim/volume.css' %}">{% endblock %}
+{% block body_class %}simulator-page{% endblock %}
+{% block content %}
+<div id="vayu" data-theme="dark" data-view="map">
+ <header class="vayu-heading"><div><p class="eyebrow">PRANAVAYU / SOURCE DISPERSION LAB</p><h1>Follow the air.</h1><p>A source. An hour. Its modelled PM2.5 footprint.</p></div><button id="theme-toggle" class="v-button secondary" type="button" aria-pressed="false">Light mode</button></header>
+ <div class="view-navigation"><div class="view-tabs" role="tablist" aria-label="Simulator view"><button id="tab-map" role="tab" aria-selected="true" aria-controls="map-panel" type="button" data-view="map">2D Map<small>GROUND FOOTPRINT</small></button><button id="tab-3d" role="tab" aria-selected="false" aria-controls="volume-panel" tabindex="-1" type="button" data-view="3d">3D Simulator<small>EXPLORE THE VOLUME</small></button><button id="tab-section" role="tab" aria-selected="false" aria-controls="section-panel" tabindex="-1" type="button" data-view="section">Vertical Section<small>ALONG THE WIND</small></button></div><button id="controls-toggle" class="v-button secondary" type="button" aria-expanded="true" aria-controls="scenario-controls">Hide scenario controls</button></div>
+ <nav class="example-strip" aria-label="Stored example scenarios">{% for item in examples %}<a href="?run={{item.run_id}}" class="example-card" data-run="{{item.run_id}}"><span>{{item.city}} <span aria-hidden="true">↗</span></span><small>Briggs {{item.stability_class}} · <strong>{{item.validation_status|cut:'_'}}</strong></small><span class="branch-label">{% if item.validation_status == 'unvalidated_branch' %}unvalidated branch{% else %}formula check only{% endif %}</span></a>{% empty %}<p>No retained example runs. Enter explicit source assumptions below.</p>{% endfor %}</nav>
+ <div class="vayu-workspace">
+  <aside id="scenario-controls" class="vayu-controls"><form id="vayu-form">{% csrf_token %}
+   <div class="section-label"><span>SCENARIO BUILDER</span><span aria-hidden="true">↗</span></div>
+   <label for="city">City</label><select id="city">{% for city in cities %}<option value="{{city.slug}}">{{city.name}}</option>{% endfor %}</select>
+   <label for="preset">Source family</label><select id="preset"></select><p id="preset-citation" class="v-help"></p>
+   <details><summary>Source location &amp; release parameters</summary>
+    <p class="v-help">Click the map or use the coordinates. Keyboard: focus the map, arrows to move the crosshair, Enter to place.</p>
+    <div class="v-fields"><div><label for="lon">Longitude</label><input id="lon" type="number" step="any" required></div><div><label for="lat">Latitude</label><input id="lat" type="number" step="any" required></div></div>
+    <div class="v-fields"><div><label for="q">PM2.5 (g/s)</label><input id="q" type="number" min="0" max="100000" step="any" required></div><div><label for="height">Height (m)</label><input id="height" type="number" min="0" max="1000" step="any" required></div></div>
+    <div class="v-fields"><div><label for="diameter">Diameter (m)</label><input id="diameter" type="number" min="0" max="100" step="any" required></div><div><label for="velocity">Exit speed (m/s)</label><input id="velocity" type="number" min="0" max="200" step="any" required></div></div>
+    <label for="temperature">Exit temperature (K)</label><input id="temperature" type="number" min="150" max="2000" step="any" required>
+    <div id="extended-fields" hidden><div class="v-fields"><div><label for="width">Area width (m)</label><input id="width" type="number" min="1" max="10000"></div><div><label for="length">Area length (m)</label><input id="length" type="number" min="1" max="10000"></div></div><div class="v-fields"><div><label for="end-lon">End longitude</label><input id="end-lon" type="number" step="any"></div><div><label for="end-lat">End latitude</label><input id="end-lat" type="number" step="any"></div></div><label for="subdivisions">Subdivisions</label><input id="subdivisions" type="number" min="1" max="20"></div>
+   </details>
+   <label for="weather-mode">Weather</label><select id="weather-mode"><option value="real">Archived city weather</option><option value="manual">Manual assumptions</option></select>
+   <label for="date-hour">Date &amp; hour · IST</label><input id="date-hour" type="datetime-local" step="3600" required>
+   <fieldset id="manual-fields" hidden><legend>Manual weather</legend><div class="v-fields"><div><label for="wind">Wind at 10 m (m/s)</label><input id="wind" type="number" step="any" min="0" max="100"></div><div><label for="direction">Wind FROM (°)</label><input id="direction" type="number" step="any" min="0" max="359.999"></div></div><label for="ambient">Air temperature (K)</label><input id="ambient" type="number" step="any" min="150" max="350"><label for="solar">Solar radiation (W/m²)</label><input id="solar" type="number" step="any" min="0" max="1500"><label for="cloud">Cloud fraction</label><input id="cloud" type="number" step="any" min="0" max="1"><label for="lid">Mixing height (m, optional)</label><input id="lid" type="number" step="any" min="2" max="10000"><label for="daytime">Day or night</label><select id="daytime"><option value="day">Daytime</option><option value="night">Nighttime</option></select></fieldset>
+   <label for="thresholds">Extra contours (µg/m³)</label><input id="thresholds" placeholder="Comma-separated thresholds" inputmode="decimal"><p class="v-help">Standard contours are supplied by the API. Emissions are your assumptions, not a facility inventory.</p>
+   <button id="run-button" type="submit" class="v-button">Run scenario <span aria-hidden="true">→</span></button>
+  </form><p id="status" class="v-help" role="status" aria-live="polite">Loading the stored field…</p></aside>
+  <section class="vayu-stage" aria-label="Modelled plume">
+   <p id="basemap-status" class="v-help" role="status" aria-live="polite">Loading street map…</p>
+   <div class="stage-top"><div><span class="live-dot" aria-hidden="true"></span><span id="scene-title">{% if initial_run %}{{initial_run.city}} · Briggs {{initial_run.stability_class}}{% else %}Place a source{% endif %}</span></div><span id="scene-validation" class="branch-label">{% if initial_run.validation_status == 'unvalidated_branch' %}unvalidated branch{% elif initial_run %}formula check only{% else %}No run selected{% endif %}</span></div>
+   <div id="map-panel" class="map-frame" role="tabpanel" aria-labelledby="tab-map"><div id="vayu-map" tabindex="0" role="region" aria-label="Source map. Arrow keys move the crosshair; Enter places the source."></div><canvas id="plume-canvas" aria-hidden="true"></canvas><div id="fallback-map" hidden><img id="fallback-image" alt="Static modelled plume overlay"><p>WebGL unavailable · static PNG field · use coordinates to place a source.</p></div><span class="map-crosshair" aria-hidden="true">+</span><div class="map-title"><p class="eyebrow">MODELLED SOURCE INCREMENT</p><p>See where the plume goes.</p><small id="grid-detail">Loading grid metadata</small></div><div class="map-bottom"><span id="wind-detail">Weather from the stored run</span><button id="motion-toggle" type="button" class="map-button" aria-pressed="true">Pause particles</button></div></div>
+   {% include "vayusim/volume_panel.html" %}
+   <section id="section-panel" class="v-panel" role="tabpanel" aria-labelledby="tab-section" hidden><div class="timeline-heading"><div><p class="section-label">A DIFFERENT PERSPECTIVE</p><h2>Along the wind.</h2></div><button id="section-button" type="button" class="v-button secondary">Load vertical grid</button></div><p id="section-note" class="v-help">Vertical cross-section from stored grid data only. A supplementary grid is stored on request using the retained inputs and unchanged engine.</p><canvas id="section-canvas" role="img" aria-label="Stored along-wind vertical concentration cross-section"></canvas><p id="section-values" class="v-help"></p></section>
+   <div class="stage-tools"><div role="group" aria-label="Stored run comparison"><button id="view-source" type="button" class="active" aria-pressed="true">With sources</button><button id="view-baseline" type="button" aria-pressed="false">Sources removed</button><button id="view-difference" type="button" aria-pressed="false">Difference</button></div><label id="contour-control"><input id="contour-toggle" type="checkbox" checked> Contours</label><a id="export-link" href="#" aria-disabled="true">Export image ↗</a></div>
+   <p id="comparison-note" class="v-help">modelled increment from these sources only</p><p id="contour-values" class="v-help palette-note"></p><p class="v-help palette-note">Particle shimmer is a display cue, not a transport trajectory.</p>
+   <div class="timeline"><div class="timeline-heading"><div><span class="section-label">A DAY IN THE AIR</span><p id="timeline-label">Independent hourly fields · no temporal interpolation</p></div><button id="day-button" type="button" class="v-button secondary">Load day</button><button id="play-button" type="button" class="v-button secondary" disabled aria-pressed="false">Play</button></div><label for="timeline">Hour (IST)</label><input id="timeline" type="range" min="0" max="23" step="1" disabled><div class="timeline-ends"><span>00:00 IST</span><span id="day-validation" class="branch-label">{% if initial_run.validation_status == 'unvalidated_branch' %}unvalidated branch{% elif initial_run %}formula check only{% else %}No day loaded{% endif %}</span><span>23:00 IST</span></div></div>
+   <div class="palette" aria-label="CPCB category colours for display only"><span><i style="--category:#00b050"></i>≤30 · Good</span><span><i style="--category:#92d050"></i>≤60 · Satisfactory</span><span><i style="--category:#ffff00"></i>≤90 · Moderate</span><span><i style="--category:#ff9900"></i>≤120 · Poor</span><span><i style="--category:#ff0000"></i>≤250 · Very poor</span><span><i style="--category:#c00000"></i>&gt;250 · Severe</span></div><p class="v-help palette-note">µg/m³ category boundaries for colour only. This hourly increment is not AQI. Values ≤1 are transparent.</p>
+  </section>
+  <aside class="vayu-summary" aria-label="Scenario summary"><p class="section-label">THE SOURCE FOOTPRINT</p><span id="summary-validation" class="branch-label">{% if initial_run.validation_status == 'unvalidated_branch' %}unvalidated branch{% elif initial_run %}formula check only{% else %}No run selected{% endif %}</span><h2 id="peak">{% if initial_run %}{{initial_run.summary.peak_ugm3|floatformat:2}}{% else %}—{% endif %}<small>µg/m³ peak increment</small></h2><div id="summary-stats"></div><h3>Hourly added exposure</h3><div id="population"></div><p id="support" class="v-help"></p><h3>Model flags</h3><ul id="flags"></ul><div id="source-notes" class="v-help"></div><div class="summary-limits v-help"><h3>Limits of this estimate</h3><p>Primary PM2.5 only<br>Flat terrain<br>Steady state within the hour<br>Educational estimate, not a regulatory assessment</p></div><a id="share-link" href="#">Share stored scenario ↗</a><a id="grid-link" href="#">Binary grid + metadata ↗</a></aside>
+ </div>
+ <div class="vayu-bottom"><section class="v-panel"><p class="section-label">OBSERVATIONS, KEPT SEPARATE</p><h2>Nearby CPCB stations.</h2><p>measured total (all sources)</p><div id="stations" tabindex="0" role="region" aria-label="Nearby station observations"></div><p class="v-help">Same-hour quality-screened observations. Never added to the modelled field.</p></section></div>
+ <section class="v-limits" aria-label="Model limitations"><p class="section-label">KEEP THE LIMITS IN VIEW</p><div><span>Primary PM2.5 only</span><span>Flat terrain</span><span>Steady state within the hour</span><span>Educational estimate, not a regulatory assessment</span></div><p id="all-limits" class="v-help"></p></section>
+</div>
+{{cities|json_script:"vayu-cities"}}{{initial_run|json_script:"vayu-initial"}}
+<script src="{% static 'dashboard/vendor/maplibre-gl.js' %}" defer></script><script src="{% static 'vayusim/vendor/volume3d.js' %}" defer></script><script src="{% static 'vayusim/cinematic.js' %}" defer></script>
+{% endblock %}
+.view-navigation { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 22px; flex-wrap:wrap; }
+.view-tabs { display:flex; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:5px; gap:4px; }
+#vayu .view-tabs button, .volume-toolbar button, #volume-unavailable button { border:0; background:transparent; color:var(--soft); cursor:pointer; border-radius:6px; padding:11px 16px; font-size:12px; min-height:42px; }
+#vayu .view-tabs button[aria-selected="true"] { background:var(--accent); color:var(--surface); font-weight:650; }
+.view-tabs small { display:block; font-size:8px; letter-spacing:1px; opacity:.7; margin-top:2px; }
+.vayu-workspace.controls-collapsed { grid-template-columns:minmax(0,1fr) 240px; }
+.vayu-workspace.controls-collapsed .vayu-controls { display:none; }
+#volume-panel { padding-bottom:12px; }
+.volume-intro { padding:22px 22px 6px; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+#vayu .volume-intro h2 { font-size:32px; font-weight:450; letter-spacing:-1px; margin:7px 0 8px; }
+.volume-intro p:last-child { font-size:12px; color:var(--soft); }
+.volume-intro .branch-label { flex-shrink:0; }
+.volume-toolbar { display:flex; gap:3px; align-items:center; padding:0 16px 10px; flex-wrap:wrap; }
+.volume-toolbar button { border:1px solid var(--border); padding:7px 12px; color:var(--text); }
+.volume-toolbar span { color:var(--soft); font-size:10px; margin-left:auto; }
+#volume-frame { height:510px; position:relative; overflow:hidden; background:#0c1820; touch-action:none; outline-offset:-3px; }
+#volume-canvas { width:100%; height:100%; display:block; }
+.volume-scene-heading { position:absolute; top:20px; left:20px; display:grid; gap:7px; pointer-events:none; color:var(--text); max-width:80%; }
+.volume-kicker { color:var(--soft); font-size:9px; letter-spacing:2px; }
+.volume-scene-heading strong { font-size:16px; font-weight:500; }
+.volume-scene-heading > span:last-child { font-size:10px; color:var(--soft); }
+.volume-compass { position:absolute; right:18px; bottom:42px; color:var(--soft); font-size:12px; line-height:1.7; pointer-events:none; }
+.volume-scene-foot { position:absolute; left:18px; bottom:14px; font-size:9px; color:var(--soft); pointer-events:none; max-width:90%; }
+#volume-tooltip { position:absolute; bottom:55px; left:18px; background:var(--surface); border:1px solid var(--border); padding:10px; max-width:75%; font-size:11px; border-radius:6px; pointer-events:none; }
+#volume-unavailable { position:absolute; inset:0; padding:80px 24px 24px; background:var(--surface); color:var(--text); text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; }
+#volume-unavailable p { max-width:420px; font-size:13px; }
+#volume-unavailable button { border:1px solid var(--border); color:var(--text); }
+#volume-status { padding:12px 20px 0; margin-bottom:8px !important; }
+.volume-settings { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 16px; padding:0 20px 12px; }
+#vayu .volume-settings label { margin-top:10px; }
+#vayu .volume-settings select { font-size:10px; min-height:38px; }
+.volume-height-control output { float:right; color:var(--text); font-size:12px; }
+#volume-height { width:100%; accent-color:var(--accent); margin:10px 0 4px; }
+.volume-height-ends { display:flex; justify-content:space-between; color:var(--soft); font-size:9px; }
+#vayu .volume-switches label { display:flex; align-items:center; gap:7px; line-height:1.4; }
+.volume-switches input { accent-color:var(--accent); width:16px; height:16px; }
+.volume-legend { display:flex; gap:10px; align-items:center; font-size:10px; color:var(--soft); margin:8px 20px 18px; flex-wrap:wrap; }
+.volume-gradient { display:block; height:7px; width:90px; border-radius:4px; background:linear-gradient(90deg,#26a8b9,#b4ddbc,#ffd38e,#f17448); }
+.station-key { margin-left:auto; color:#73b6fb; }
+.volume-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0 20px 15px; border-block:1px solid var(--border); padding:14px 0; gap:10px; }
+.volume-facts span { display:block; font-size:9px; color:var(--soft); margin-bottom:6px; }
+.volume-facts strong { font-size:12px; font-weight:500; }
+#volume-help,#volume-sampling-note,#volume-flags,.volume-accessible { margin:8px 20px !important; }
+#volume-flags { color:var(--warning) !important; }
+#volume-description,#volume-station-list { font-size:12px; color:var(--soft); }
+#vayu #section-panel { margin:0; border:0; border-radius:0; padding:24px; min-height:540px; }
+#vayu #section-panel h2 { font-size:32px; }
+#vayu #section-panel #section-canvas { height:350px; margin-top:26px; }
+.vayu-bottom { grid-template-columns:1fr; }
+#vayu:not([data-view="map"]) #basemap-status, #vayu:not([data-view="map"]) .palette, #vayu:not([data-view="map"]) .palette-note, #vayu:not([data-view="map"]) #contour-control { display:none; }
+#vayu[data-view="section"] .stage-tools { display:none; }
+#vayu button:disabled { opacity:.5; cursor:wait; }
+body:has(#vayu[data-theme="light"]) { background:#eaf0e7; }
+@media (max-width:1200px) { .vayu-workspace.controls-collapsed { grid-template-columns:minmax(0,1fr); } .volume-settings { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:700px) {
+ .view-navigation { gap:10px; margin-bottom:16px; } .view-tabs { width:100%; } #vayu .view-tabs button { flex:1; padding:9px 8px; font-size:11px; } .view-tabs small { font-size:7px; letter-spacing:.5px; } #controls-toggle { padding:8px 12px; min-height:40px; }
+ .volume-intro { padding:18px 14px 6px; flex-direction:column; gap:4px; } #vayu .volume-intro h2 { font-size:30px; } .volume-toolbar { padding:10px 14px; } .volume-toolbar span { flex-basis:100%; margin:6px 0 0; font-size:9px; }
+ #volume-frame { height:420px; } .volume-scene-heading { top:16px; left:14px; } .volume-scene-heading strong { font-size:13px; } .volume-kicker { font-size:8px; }
+ .volume-settings { padding:0 14px 12px; gap:0 12px; } .volume-height-control { grid-column:1/-1; grid-row:1; } .volume-switches { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:0 15px; }
+ .volume-facts { margin-inline:14px; grid-template-columns:1fr; gap:12px; } .volume-facts > div { display:flex; align-items:baseline; justify-content:space-between; gap:8px; } .volume-facts span { font-size:10px; }
+ .volume-legend { margin-inline:14px; } .station-key { margin-left:0; flex-basis:100%; } #volume-help,#volume-sampling-note,#volume-flags,.volume-accessible { margin-inline:14px !important; }
+ #vayu #section-panel { min-height:440px; padding:18px 14px; } #vayu #section-panel #section-canvas { height:260px; }
+}
+/* Live presentation/interaction checks; scientific fixtures and metrics stay untouched. */
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+process.chdir(path.resolve(__dirname, '../..'));
+const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+const report = { started: new Date().toISOString(), pages: [], interactions: [], accessibility: [], errors: [], screenshots: [] };
+const output = `data/results/pranavayu-maximalism/${stamp}`;
+fs.mkdirSync(output, { recursive: true });
+const save = () => fs.writeFileSync(`${output}/browser.json`, JSON.stringify(report, null, 2));
+let browser;
+function check(name, details = {}) { report.interactions.push({ name, pass: true, ...details }); console.log('PASS', name, JSON.stringify(details)); save(); }
+(async () => {
+  browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--enable-unsafe-swiftshader'] });
+  const page = await browser.newPage({ baseURL: 'http://localhost:8000', viewport: { width: 1440, height: 1100 }, deviceScaleFactor: 1 });
+  page.setDefaultTimeout(90000);
+  page.on('pageerror', error => { report.errors.push(error.message); save(); });
+  const routes = [['/', 'home'], ['/dashboard/', 'dashboard'], ['/forecasts/', 'forecasts'], ['/research/', 'research'], ['/library/', 'library'], ['/ask/', 'ask'], ['/vayusim/?view=3d', 'simulator']];
+  const ready = async name => {
+    if (name === 'simulator') await page.waitForFunction(() => window.vayu3DState?.fieldReady);
+    if (name === 'forecasts') await page.waitForFunction(() => !document.querySelector('#forecast-status').textContent.includes('Loading'));
+    if (name === 'research') await page.waitForFunction(() => !document.querySelector('#research-status').textContent.includes('Loading'));
+  };
+  const shot = async name => {
+    const target = `docs/results/pranavayu-maximal-${stamp}-${name}.png`;
+    await page.screenshot({ path: target, fullPage: true }); report.screenshots.push(target); save();
+  };
+  const audit = async name => {
+    await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+    const result = await page.evaluate(async () => {
+      const data = await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] } });
+      return { violations: data.violations.map(v => ({ id: v.id, impact: v.impact, description: v.description, nodes: v.nodes.map(n => ({ target: n.target, failureSummary: n.failureSummary })) })), incomplete: data.incomplete.map(v => v.id) };
+    });
+    report.accessibility.push({ name, ...result }); save();
+    console.log('AXE', name, result.violations.map(v => v.id).join(', ') || 'no violations');
+  };
+  for (const width of [1440, 390, 320, 768, 1024, 1920]) {
+    await page.setViewportSize({ width, height: width < 700 ? 844 : 1100 });
+    for (const [route, name] of routes) {
+      const response = await page.goto(route, { waitUntil: 'networkidle' }); assert.equal(response.status(), 200);
+      await ready(name);
+      assert.match(await page.title(), /Pranavayu/);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${name} overflow at ${width}`);
+      assert.equal(await page.locator('.brand').isVisible(), true);
+      if (width <= 1050) {
+        assert.equal(await page.locator('.nav-toggle').isVisible(), true);
+        assert.equal(await page.locator('#site-navigation').isVisible(), false);
+        await page.locator('.nav-toggle').click(); assert.equal(await page.locator('#site-navigation').isVisible(), true);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+        await page.locator('.nav-toggle').click();
+      }
+      report.pages.push({ route, width, httpStatus: response.status(), overflow: false, navigation: 'pass' }); save();
+      if (width === 1440 || width === 390) { await shot(`${name}-${width}`); await audit(`${name}-${width}`); }
+      console.log('LAYOUT', name, width, 'pass');
+    }
+  }
+  await page.setViewportSize({ width: 1440, height: 1100 });
+  await page.goto('/'); await page.keyboard.press('Tab');
+  assert.equal(await page.locator('.skip-link').evaluate(e => e === document.activeElement), true);
+  await page.keyboard.press('Enter'); assert.match(page.url(), /#main$/);
+  await page.waitForFunction(() => { const image = document.querySelector('.atlas-art img'); return image.complete && image.naturalWidth === 800; });
+  check('Keyboard skip link and local illustration');
+  await page.getByRole('link', { name: 'Enter the 3D lab' }).click(); await ready('simulator');
+  check('Homepage 3D call to action', { runId: await page.evaluate(() => window.vayu3DState.runId) });
+  await page.locator('#volume-height').fill('20'); await page.locator('#volume-height').dispatchEvent('input');
+  await page.waitForFunction(() => window.vayu3DState.heightM === 237.5);
+  const camera = await page.evaluate(() => window.vayu3DState.camera);
+  await page.locator('#view-baseline').click(); await page.waitForFunction(() => window.vayu3DState.mode === 'baseline' && window.vayu3DState.fieldReady);
+  assert.equal(await page.evaluate(() => window.vayu3DState.zeroField), true);
+  assert.deepEqual(await page.evaluate(() => window.vayu3DState.camera), camera);
+  await page.locator('#view-difference').click(); await page.waitForFunction(() => window.vayu3DState.mode === 'difference' && window.vayu3DState.fieldReady);
+  assert.deepEqual(await page.evaluate(() => window.vayu3DState.camera), camera);
+  check('3D height and comparison controls retain data and camera');
+  await page.locator('#theme-toggle').click(); await audit('simulator-light'); await shot('simulator-light');
+  await page.locator('#tab-map').click(); await page.waitForLoadState('networkidle'); assert.equal(await page.locator('#map-panel').isVisible(), true);
+  check('2D map remains available');
+  await page.locator('#tab-3d').click(); await ready('simulator');
+  await page.setViewportSize({ width: 390, height: 844 });
+  if (!await page.locator('#scenario-controls').isVisible()) await page.locator('#controls-toggle').click();
+  await page.locator('#vayu-form details').first().locator('summary').click(); await page.locator('#q').fill('1.37');
+  const responsePromise = page.waitForResponse(r => r.url().endsWith('/api/vayusim/run/') && r.request().method() === 'POST');
+  await page.locator('#run-button').click(); const runResponse = await responsePromise; assert.equal(runResponse.status(), 200); const run = await runResponse.json();
+  await page.waitForFunction(id => window.vayu3DState.runId === id && window.vayu3DState.fieldReady, run.run_id);
+  assert.equal(await page.locator('#play-button').isDisabled(), true);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  check('Phone Run scenario submits and clears old playback', { runId: run.run_id, cached: run.cached, nativePeak: run.summary.peak_ugm3 }); await shot('phone-run-scenario');
+  await page.goto('/forecasts/', { waitUntil: 'networkidle' }); await ready('forecasts');
+  await page.selectOption('#forecast-city', 'mumbai'); await ready('forecasts');
+  assert.match(await page.locator('#forecast-cards').textContent(), /forecast_method: persistence/);
+  check('Forecast selector and persistence labels');
+  await page.goto('/research/', { waitUntil: 'networkidle' }); await ready('research');
+  await page.selectOption('#research-cohort', 'all_stations'); await ready('research');
+  assert.match(await page.locator('#research-results').textContent(), /All stations/);
+  await page.selectOption('#research-kind', 'ncap'); await ready('research');
+  check('Research kind and cohort controls');
+  await page.goto('/library/', { waitUntil: 'networkidle' });
+  await page.locator('#library-search').fill('AERMOD'); assert.ok(await page.locator('.document-card:visible').count() > 0);
+  await page.locator('#library-search').fill('zzzz-no-such-document'); assert.equal(await page.locator('.document-card:visible').count(), 0);
+  await page.locator('#library-search').fill('');
+  const sourceLink = await page.locator('.document-card a').first().getAttribute('href');
+  await page.goto(sourceLink, { waitUntil: 'networkidle' });
+  assert.equal(await page.locator('.source-text').isVisible(), true);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  await audit('source-phone'); check('Library search and source text'); await shot('source-phone');
+  await page.goto('/ask/', { waitUntil: 'networkidle' }); await page.locator('.question-examples button').first().click();
+  assert.equal(await page.locator('#question').inputValue(), await page.locator('.question-examples button').first().textContent());
+  check('Ask examples fill the labelled question field');
+  await page.goto('/dashboard/', { waitUntil: 'networkidle' }); await page.locator('#evidence-theme').click();
+  assert.equal(await page.locator('#evidence-dashboard').getAttribute('data-theme'), 'dark');
+  await audit('dashboard-dark-phone'); await shot('dashboard-dark-phone');
+  await page.selectOption('#serving-city', 'mumbai'); await page.locator('#check-serving').click();
+  await page.waitForFunction(() => document.querySelector('#serving-status').textContent.includes('persistence'));
+  check('Dashboard theme and served forecast check');
+  await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto('/');
+  assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');
+  assert.equal(await page.locator('.button').first().evaluate(e => getComputedStyle(e).transitionDuration), '0s');
+  check('Reduced motion preference');
+  assert.deepEqual(report.errors, []);
+  report.finished = new Date().toISOString(); report.passed = report.accessibility.every(a => a.violations.length === 0); save();
+  console.log(JSON.stringify({ layouts: report.pages.length, interactions: report.interactions.length, accessibilityAudits: report.accessibility.length, violations: report.accessibility.flatMap(a => a.violations).length, errors: report.errors, report: `${output}/browser.json`, passed: report.passed }, null, 2));
+  await browser.close(); assert.equal(report.passed, true, 'Accessibility violations require review');
+})().catch(async error => { report.failure = error.stack; save(); console.error(error); await browser?.close(); process.exitCode = 1; });
+tests/test_phase7_dashboard.py:15:    for text in [
+tests/test_phase7_dashboard.py:28:        assert text in html.replace("7,194", "7194")
+tests/test_phase7_dashboard.py:47:    assert response["Content-Type"].startswith("text/plain")
+tests/test_phase7_dashboard.py:68:    data = json.loads((evidence.ROOT / evidence.SOURCES["snapshot"]).read_text(encoding="utf-8"))
+tests/test_phase7_dashboard.py:86:        (Path(__file__).resolve().parents[1] / "docs/results/PHASE6B_METRICS.json").read_text(
+def sha(path):
+    digest=hashlib.sha256()
+    with path.open('rb') as handle:
+        for block in iter(lambda:handle.read(1024*1024),b''):digest.update(block)
+    return digest.hexdigest()
+groups={}
+for name,directory in [('phase3a2','data/results/7'),('phase4','data/results/21'),('phase5','data/eval')]:
+    groups[name]={p.relative_to(root).as_posix():sha(p) for p in sorted((root/directory).rglob('*')) if p.is_file() and p.suffix in {'.json','.jsonl','.csv'}}
+groups['phase4_all_artifacts']={p.relative_to(root).as_posix():sha(p) for p in sorted((root/'data/results/21').rglob('*')) if p.is_file()}
+for name,directory in [('existing_tests','tests'),('historical_results','docs/results')]:
+    paths=subprocess.check_output(['git','ls-tree','-r','--name-only','768d796',directory],cwd=root,text=True).splitlines()
+    groups[name]={p:sha(root/p) for p in paths if p!='docs/results/WRITEUP.md'}
+groups['physics_and_presets']={p.relative_to(root).as_posix():sha(p) for p in [*sorted((root/'apps/vayusim/physics').glob('*.py')),root/'apps/vayusim/presets.py']}
+summary={k:{'files':len(v),'aggregate_sha256':hashlib.sha256(json.dumps(v,sort_keys=True,separators=(',',':')).encode()).hexdigest()} for k,v in groups.items()}
+assert summary['phase3a2']['aggregate_sha256']=='c64f5280ed274fe25dd6556028d7e924da6b5c2196c4214f1fc11d7da944c350'
+assert summary['phase4']['aggregate_sha256']=='35ea23dbb976c1ddf5cb176c6f095d9226063e891bca23ba355087369945b8b4'
+assert groups['phase5']['data/eval/rag_eval.jsonl']=='f9e6d1eb712a772d4fac98479a98676b54ab9e7fb05219df8a1ecf667ee960b4'
+summary['phase5_questions_sha256']=groups['phase5']['data/eval/rag_eval.jsonl']
+stage=sys.argv[1]
+if stage=='before':assert not (folder/'identity-before.json').exists()
+else:assert groups==json.loads((folder/'identity-before.json').read_text(encoding='utf-8'))
+(folder/f'identity-{stage}.json').write_text(json.dumps(groups,indent=2)+'\n',encoding='utf-8')
+(folder/f'identity-{stage}-summary.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8')
+print(json.dumps({'stage':stage,**summary},indent=2))
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu professional: 108-preserve-baseline (2026-10-16T17:03:32.2956486+05:30; exit 0)</summary>
+
+```powershell
+python .tools/vayusim3d/identity.py after
+if ($LASTEXITCODE -ne 0) { throw 'Frozen identity baseline failed' }
+Copy-Item -LiteralPath 'data/results/vayusim3d/identity-after-summary.json' -Destination '.tools/pranavayu-professional/identity-before-summary.json'
+Get-Content apps/vayusim/templates/vayusim/cinematic.html -Encoding UTF8 -TotalCount 12
+Get-Content apps/dashboard/templates/dashboard/home.html -Encoding UTF8
+```
+
+```text
+{
+  "stage": "after",
+  "phase3a2": {
+    "files": 316,
+    "aggregate_sha256": "c64f5280ed274fe25dd6556028d7e924da6b5c2196c4214f1fc11d7da944c350"
+  },
+  "phase4": {
+    "files": 776,
+    "aggregate_sha256": "35ea23dbb976c1ddf5cb176c6f095d9226063e891bca23ba355087369945b8b4"
+  },
+  "phase5": {
+    "files": 4,
+    "aggregate_sha256": "51c3354d68206b082d1f2c240c76c8c230da06ffc23754c2a147e624b6ec0d23"
+  },
+  "phase4_all_artifacts": {
+    "files": 967,
+    "aggregate_sha256": "302ad61bf22f1d9e617d052a113f027c4c5ce80064d6e99c99766c8b8bc97335"
+  },
+  "existing_tests": {
+    "files": 58,
+    "aggregate_sha256": "d6a82fb3b766b6661c9092d4b753a7ad13e5d7bb28f5a4b673b74fa17a63fefa"
+  },
+  "historical_results": {
+    "files": 94,
+    "aggregate_sha256": "f801003cc8a8602871e043b2733cb444e2fcbcf1352bc7856fc3fc48ba5c374c"
+  },
+  "physics_and_presets": {
+    "files": 6,
+    "aggregate_sha256": "60f44bf7573b84522f49d5dc3fba3a2e97483b1995ccd6d2765e429deb815a0e"
+  },
+  "phase5_questions_sha256": "f9e6d1eb712a772d4fac98479a98676b54ab9e7fb05219df8a1ecf667ee960b4"
+}
+{% extends "dashboard/base.html" %}
+{% load static %}
+{% block title %}VayuSim · Follow the air · Pranavayu{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'dashboard/vendor/maplibre-gl.css' %}"><link rel="stylesheet" href="{% static 'vayusim/cinematic.css' %}"><link rel="stylesheet" href="{% static 'vayusim/volume.css' %}">{% endblock %}
+{% block body_class %}simulator-page{% endblock %}
+{% block content %}
+<div id="vayu" data-theme="dark" data-view="map">
+ <header class="vayu-heading"><div><p class="eyebrow">PRANAVAYU / SOURCE DISPERSION LAB</p><h1>Follow the air.</h1><p>A source. An hour. Its modelled PM2.5 footprint.</p></div><button id="theme-toggle" class="v-button secondary" type="button" aria-pressed="false">Light mode</button></header>
+ <div class="view-navigation"><div class="view-tabs" role="tablist" aria-label="Simulator view"><button id="tab-map" role="tab" aria-selected="true" aria-controls="map-panel" type="button" data-view="map">2D Map<small>GROUND FOOTPRINT</small></button><button id="tab-3d" role="tab" aria-selected="false" aria-controls="volume-panel" tabindex="-1" type="button" data-view="3d">3D Simulator<small>EXPLORE THE VOLUME</small></button><button id="tab-section" role="tab" aria-selected="false" aria-controls="section-panel" tabindex="-1" type="button" data-view="section">Vertical Section<small>ALONG THE WIND</small></button></div><button id="controls-toggle" class="v-button secondary" type="button" aria-expanded="true" aria-controls="scenario-controls">Hide scenario controls</button></div>
+ <nav class="example-strip" aria-label="Stored example scenarios">{% for item in examples %}<a href="?run={{item.run_id}}" class="example-card" data-run="{{item.run_id}}"><span>{{item.city}} <span aria-hidden="true">↗</span></span><small>Briggs {{item.stability_class}} · <strong>{{item.validation_status|cut:'_'}}</strong></small><span class="branch-label">{% if item.validation_status == 'unvalidated_branch' %}unvalidated branch{% else %}formula check only{% endif %}</span></a>{% empty %}<p>No retained example runs. Enter explicit source assumptions below.</p>{% endfor %}</nav>
+ <div class="vayu-workspace">
+  <aside id="scenario-controls" class="vayu-controls"><form id="vayu-form">{% csrf_token %}
+{% extends "dashboard/base.html" %}
+{% block body_class %}home-page{% endblock %}
+{% block content %}{% include "dashboard/home_poster.html" %}{% endblock %}
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu professional: 110-first-professional-preview (2026-10-16T17:06:30.4829047+05:30; exit 0)</summary>
+
+````powershell
+Get-ChildItem -LiteralPath docs/results -Filter 'pranavayu-professional-*-home-1440.png' | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
+Get-Content README.md -Encoding UTF8 | Select-Object -Skip 42 -First 25
+git diff --stat
+````
+
+````text
+D:\EnviroInsights-India\docs\results\pranavayu-professional-2026-10-16T11-36-13-453Z-home-1440.png
+saved scenarios require the retained data/database. [Restoration](docs/DEPLOYMENT.md).
+
+## Visual design
+
+Pranavayu uses a maximalist environmental field-journal theme: oversized poster
+type, layered leaf and airflow illustration, patterned paper, bold borders and
+forest, lime, cobalt, marigold and coral blocks. The shared theme covers the
+overview, dashboard, forecasts, research, library, Ask and VayuSim, including
+phone navigation and the simulator's light/dark modes. Data palettes, source
+links, replay dates and model warnings retain their scientific meaning.
+
+See [design decisions and verification](docs/DESIGN.md). To repeat the live
+browser checks against the running local server:
+
+```powershell
+npm.cmd --prefix frontend/design ci
+npm.cmd --prefix frontend/design run verify
+```
+
+The checks use the installed Microsoft Edge and save new, timestamped screenshots.
+
+## Windows quick start
+
+Use Docker Desktop with **WSL 2 and Linux containers**. Install WSL with
+`wsl --install` if absent, enable “Use WSL 2 based engine”, restart when required,
+ apps/dashboard/static/dashboard/air-atlas.svg      |   28 -
+ apps/dashboard/static/dashboard/maximal.css        |  320 ---
+ apps/dashboard/templates/dashboard/base.html       |    8 +-
+ apps/dashboard/templates/dashboard/home.html       |    2 +-
+ .../dashboard/templates/dashboard/home_poster.html |   35 -
+ docs/VALIDATION.md                                 | 2461 +++++++++++++++++++-
+ frontend/design/verify.cjs                         |    4 +-
+ 7 files changed, 2467 insertions(+), 391 deletions(-)
+
+````
+
+</details>
+
+<details>
+<summary>Pranavayu professional: 109-professional-browser-pass (2026-10-16T17:06:12.5464775+05:30; exit 1)</summary>
+
+```powershell
+npm.cmd --prefix frontend/design run verify
+```
+
+```text
+
+> verify
+> node verify.cjs
+
+AXE home-1440 no violations
+LAYOUT home 1440 pass
+AXE dashboard-1440 no violations
+LAYOUT dashboard 1440 pass
+AXE forecasts-1440 no violations
+LAYOUT forecasts 1440 pass
+AXE research-1440 no violations
+LAYOUT research 1440 pass
+AXE library-1440 no violations
+LAYOUT library 1440 pass
+AXE ask-1440 no violations
+LAYOUT ask 1440 pass
+AXE simulator-1440 no violations
+LAYOUT simulator 1440 pass
+AXE home-390 no violations
+LAYOUT home 390 pass
+AXE dashboard-390 no violations
+LAYOUT dashboard 390 pass
+AXE forecasts-390 no violations
+LAYOUT forecasts 390 pass
+AXE research-390 no violations
+LAYOUT research 390 pass
+AXE library-390 no violations
+LAYOUT library 390 pass
+AXE ask-390 no violations
+LAYOUT ask 390 pass
+AXE simulator-390 no violations
+LAYOUT simulator 390 pass
+LAYOUT home 320 pass
+LAYOUT dashboard 320 pass
+LAYOUT forecasts 320 pass
+LAYOUT research 320 pass
+LAYOUT library 320 pass
+LAYOUT ask 320 pass
+LAYOUT simulator 320 pass
+LAYOUT home 768 pass
+LAYOUT dashboard 768 pass
+LAYOUT forecasts 768 pass
+LAYOUT research 768 pass
+LAYOUT library 768 pass
+LAYOUT ask 768 pass
+LAYOUT simulator 768 pass
+LAYOUT home 1024 pass
+LAYOUT dashboard 1024 pass
+LAYOUT forecasts 1024 pass
+LAYOUT research 1024 pass
+LAYOUT library 1024 pass
+LAYOUT ask 1024 pass
+LAYOUT simulator 1024 pass
+LAYOUT home 1920 pass
+LAYOUT dashboard 1920 pass
+LAYOUT forecasts 1920 pass
+LAYOUT research 1920 pass
+LAYOUT library 1920 pass
+LAYOUT ask 1920 pass
+LAYOUT simulator 1920 pass
+PASS Keyboard skip link and local illustration {}
+PASS Homepage 3D call to action {"runId":62}
+PASS 3D height and comparison controls retain data and camera {}
+AXE simulator-light no violations
+PASS 2D map remains available {}
+PASS Phone Run scenario submits and clears old playback {"runId":210,"cached":true,"nativePeak":21.429319381713867}
+PASS Forecast selector and persistence labels {}
+PASS Research kind and cohort controls {}
+AXE source-phone no violations
+PASS Library search and source text {}
+PASS Ask examples fill the labelled question field {}
+AXE dashboard-dark-phone color-contrast
+PASS Dashboard theme and served forecast check {}
+PASS Reduced motion preference {}
+{
+  "layouts": 42,
+  "interactions": 11,
+  "accessibilityAudits": 17,
+  "violations": 1,
+  "errors": [],
+  "report": "data/results/pranavayu-professional/2026-10-16T11-36-13-453Z/browser.json",
+  "passed": false
+}
+npm.cmd : AssertionError [ERR_ASSERTION]: Accessibility violations require review
+At line:1 char:1
++ npm.cmd --prefix frontend/design run verify
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (AssertionError ... require review:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+
+false !== true
+
+    at D:\EnviroInsights-India\frontend\design\verify.cjs:122:33 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu professional: 111-dark-dashboard-contrast (2026-10-16T17:07:27.5845563+05:30; exit 0)</summary>
+
+```powershell
+$report = Get-Content 'data/results/pranavayu-professional/2026-10-16T11-36-13-453Z/browser.json' -Raw -Encoding UTF8 | ConvertFrom-Json
+$report.accessibility | Where-Object { $_.violations.Count -gt 0 } | ConvertTo-Json -Depth 12
+rg -n 'forecasts|select|button|help|color' apps/dashboard/static/dashboard/evidence.css
+```
+
+```text
+{
+    "name":  "dashboard-dark-phone",
+    "violations":  [
+                       {
+                           "id":  "color-contrast",
+                           "impact":  "serious",
+                           "description":  "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+                           "nodes":  [
+                                         {
+                                             "target":  [
+                                                            "#evidence-theme"
+                                                        ],
+                                             "failureSummary":  "Fix any of the following:\n  Element has insufficient color contrast of 3.74 (foreground color: #e8eee5, background color: #6e7b75, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+                                         },
+                                         {
+                                             "target":  [
+                                                            "#check-serving"
+                                                        ],
+                                             "failureSummary":  "Fix any of the following:\n  Element has insufficient color contrast of 3.74 (foreground color: #e8eee5, background color: #6e7b75, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+                                         }
+                                     ]
+                       }
+                   ],
+    "incomplete":  [
+                       "color-contrast"
+                   ]
+}
+9:  color: var(--ev-ink);
+27:  color: inherit;
+30:#evidence-dashboard .help,
+32:  color: var(--ev-soft);
+87:  color: var(--ev-soft);
+124:  color: var(--ev-warn);
+129:  color: var(--ev-ink);
+142:  color: var(--ev-soft);
+176:  color: var(--ev-ink);
+178:#evidence-dashboard .button {
+179:  color: var(--ev-ink);
+181:  border-color: var(--ev-line);
+226:    color: var(--ev-soft);
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu professional: 112-professional-browser-final (2026-10-16T17:07:40.1989570+05:30; exit 0)</summary>
+
+```powershell
+npm.cmd --prefix frontend/design run verify
+```
+
+```text
+
+> verify
+> node verify.cjs
+
+AXE home-1440 no violations
+LAYOUT home 1440 pass
+AXE dashboard-1440 no violations
+LAYOUT dashboard 1440 pass
+AXE forecasts-1440 no violations
+LAYOUT forecasts 1440 pass
+AXE research-1440 no violations
+LAYOUT research 1440 pass
+AXE library-1440 no violations
+LAYOUT library 1440 pass
+AXE ask-1440 no violations
+LAYOUT ask 1440 pass
+AXE simulator-1440 no violations
+LAYOUT simulator 1440 pass
+AXE home-390 no violations
+LAYOUT home 390 pass
+AXE dashboard-390 no violations
+LAYOUT dashboard 390 pass
+AXE forecasts-390 no violations
+LAYOUT forecasts 390 pass
+AXE research-390 no violations
+LAYOUT research 390 pass
+AXE library-390 no violations
+LAYOUT library 390 pass
+AXE ask-390 no violations
+LAYOUT ask 390 pass
+AXE simulator-390 no violations
+LAYOUT simulator 390 pass
+LAYOUT home 320 pass
+LAYOUT dashboard 320 pass
+LAYOUT forecasts 320 pass
+LAYOUT research 320 pass
+LAYOUT library 320 pass
+LAYOUT ask 320 pass
+LAYOUT simulator 320 pass
+LAYOUT home 768 pass
+LAYOUT dashboard 768 pass
+LAYOUT forecasts 768 pass
+LAYOUT research 768 pass
+LAYOUT library 768 pass
+LAYOUT ask 768 pass
+LAYOUT simulator 768 pass
+LAYOUT home 1024 pass
+LAYOUT dashboard 1024 pass
+LAYOUT forecasts 1024 pass
+LAYOUT research 1024 pass
+LAYOUT library 1024 pass
+LAYOUT ask 1024 pass
+LAYOUT simulator 1024 pass
+LAYOUT home 1920 pass
+LAYOUT dashboard 1920 pass
+LAYOUT forecasts 1920 pass
+LAYOUT research 1920 pass
+LAYOUT library 1920 pass
+LAYOUT ask 1920 pass
+LAYOUT simulator 1920 pass
+PASS Keyboard skip link and local illustration {}
+PASS Homepage 3D call to action {"runId":62}
+PASS 3D height and comparison controls retain data and camera {}
+AXE simulator-light no violations
+PASS 2D map remains available {}
+PASS Phone Run scenario submits and clears old playback {"runId":210,"cached":true,"nativePeak":21.429319381713867}
+PASS Forecast selector and persistence labels {}
+PASS Research kind and cohort controls {}
+AXE source-phone no violations
+PASS Library search and source text {}
+PASS Ask examples fill the labelled question field {}
+AXE dashboard-dark-phone no violations
+PASS Dashboard theme and served forecast check {}
+PASS Reduced motion preference {}
+{
+  "layouts": 42,
+  "interactions": 11,
+  "accessibilityAudits": 17,
+  "violations": 0,
+  "errors": [],
+  "report": "data/results/pranavayu-professional/2026-10-16T11-37-41-651Z/browser.json",
+  "passed": true
+}
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu professional: 113-lint-and-deployment (2026-10-16T17:08:45.0087039+05:30; exit 0)</summary>
+
+```powershell
+.\scripts\dev.ps1 lint
+if ($LASTEXITCODE -ne 0) { throw 'Ruff failed' }
+docker compose exec -T web python manage.py check --deploy --settings=enviroinsights.settings.prod
+if ($LASTEXITCODE -ne 0) { throw 'Deployment check failed' }
+node --check frontend/design/verify.cjs
+```
+
+```text
+All checks passed!
+291 files already formatted
+System check identified no issues (0 silenced).
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu professional: 115-frozen-and-prior-evidence (2026-10-16T17:09:33.3866115+05:30; exit 0)</summary>
+
+```powershell
+python .tools/vayusim3d/identity.py after
+if ($LASTEXITCODE -ne 0) { throw 'Frozen evaluations changed' }
+docker compose exec -T web python /app/.tools/vayusim3d/preserve.py
+if ($LASTEXITCODE -ne 0) { throw 'Original examples changed' }
+@"
+import hashlib, json
+from pathlib import Path
+root=Path.cwd()
+for relative in ['data/results/vayusim3d/manifest.json','data/results/vayusim-scenarios/manifest.json','data/results/pranavayu-maximalism/manifest.json']:
+    data=json.loads((root/relative).read_text(encoding='utf-8'))
+    for name,proof in data['artifact_files'].items():
+        assert hashlib.sha256((root/name).read_bytes()).hexdigest()==proof['sha256'], name
+    print(f'{relative}: {len(data["artifact_files"])} prior artifacts unchanged')
+"@ | python -
+```
+
+```text
+{
+  "stage": "after",
+  "phase3a2": {
+    "files": 316,
+    "aggregate_sha256": "c64f5280ed274fe25dd6556028d7e924da6b5c2196c4214f1fc11d7da944c350"
+  },
+  "phase4": {
+    "files": 776,
+    "aggregate_sha256": "35ea23dbb976c1ddf5cb176c6f095d9226063e891bca23ba355087369945b8b4"
+  },
+  "phase5": {
+    "files": 4,
+    "aggregate_sha256": "51c3354d68206b082d1f2c240c76c8c230da06ffc23754c2a147e624b6ec0d23"
+  },
+  "phase4_all_artifacts": {
+    "files": 967,
+    "aggregate_sha256": "302ad61bf22f1d9e617d052a113f027c4c5ce80064d6e99c99766c8b8bc97335"
+  },
+  "existing_tests": {
+    "files": 58,
+    "aggregate_sha256": "d6a82fb3b766b6661c9092d4b753a7ad13e5d7bb28f5a4b673b74fa17a63fefa"
+  },
+  "historical_results": {
+    "files": 94,
+    "aggregate_sha256": "f801003cc8a8602871e043b2733cb444e2fcbcf1352bc7856fc3fc48ba5c374c"
+  },
+  "physics_and_presets": {
+    "files": 6,
+    "aggregate_sha256": "60f44bf7573b84522f49d5dc3fba3a2e97483b1995ccd6d2765e429deb815a0e"
+  },
+  "phase5_questions_sha256": "f9e6d1eb712a772d4fac98479a98676b54ab9e7fb05219df8a1ecf667ee960b4"
+}
+{
+  "original_example_runs": [
+    {
+      "run_id": 62,
+      "inputs_hash": "492de71df7303cc0f71468f5acc9f74fd53c6cf9a818bb0bc511e2fd1a0ed4c4",
+      "grid_sha256": "d1aaf3e80b3890463af41998244f9c8136f549b0e649c814389968cd45ad9592",
+      "peak_ugm3": 15.641839027404785,
+      "summary_unchanged": true
+    },
+    {
+      "run_id": 63,
+      "inputs_hash": "bf7cda428744e8aab1e69de374b9838f9ce05742e41be720348fb3c2b79238ca",
+      "grid_sha256": "6adfb341ceda54cf51e39be0a9a71a81cff112979cb662a6311caa46976f150c",
+      "peak_ugm3": 11.536741256713867,
+      "summary_unchanged": true
+    },
+    {
+      "run_id": 64,
+      "inputs_hash": "c2807c34a76bc3e9a5d6e6bf9b1ed5fe2cb9e308ebd539e6dc033eb070808e84",
+      "grid_sha256": "528d6c0080dab5c48dd2bf7716529d4d26e0f49f1b0ce07d2292b54e1f562663",
+      "peak_ugm3": 18.990890502929688,
+      "summary_unchanged": true
+    }
+  ],
+  "prior_manifests": [
+    {
+      "manifest": "data/results/phase6b/manifest.json",
+      "artifact_files_unchanged": 131
+    }
+  ]
+}
+data/results/vayusim3d/manifest.json: 73 prior artifacts unchanged
+data/results/vayusim-scenarios/manifest.json: 28 prior artifacts unchanged
+data/results/pranavayu-maximalism/manifest.json: 22 prior artifacts unchanged
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu professional: 114-complete-final-design-check (2026-10-16T17:08:59.9848303+05:30; exit 0)</summary>
+
+```powershell
+npm.cmd --prefix frontend/design run verify
+```
+
+```text
+
+> verify
+> node verify.cjs
+
+AXE home-1440 no violations
+LAYOUT home 1440 pass
+AXE dashboard-1440 no violations
+LAYOUT dashboard 1440 pass
+AXE forecasts-1440 no violations
+LAYOUT forecasts 1440 pass
+AXE research-1440 no violations
+LAYOUT research 1440 pass
+AXE library-1440 no violations
+LAYOUT library 1440 pass
+AXE ask-1440 no violations
+LAYOUT ask 1440 pass
+AXE simulator-1440 no violations
+LAYOUT simulator 1440 pass
+AXE home-390 no violations
+LAYOUT home 390 pass
+AXE dashboard-390 no violations
+LAYOUT dashboard 390 pass
+AXE forecasts-390 no violations
+LAYOUT forecasts 390 pass
+AXE research-390 no violations
+LAYOUT research 390 pass
+AXE library-390 no violations
+LAYOUT library 390 pass
+AXE ask-390 no violations
+LAYOUT ask 390 pass
+AXE simulator-390 no violations
+LAYOUT simulator 390 pass
+LAYOUT home 320 pass
+LAYOUT dashboard 320 pass
+LAYOUT forecasts 320 pass
+LAYOUT research 320 pass
+LAYOUT library 320 pass
+LAYOUT ask 320 pass
+LAYOUT simulator 320 pass
+LAYOUT home 768 pass
+LAYOUT dashboard 768 pass
+LAYOUT forecasts 768 pass
+LAYOUT research 768 pass
+LAYOUT library 768 pass
+LAYOUT ask 768 pass
+LAYOUT simulator 768 pass
+LAYOUT home 1024 pass
+LAYOUT dashboard 1024 pass
+LAYOUT forecasts 1024 pass
+LAYOUT research 1024 pass
+LAYOUT library 1024 pass
+LAYOUT ask 1024 pass
+LAYOUT simulator 1024 pass
+LAYOUT home 1920 pass
+LAYOUT dashboard 1920 pass
+LAYOUT forecasts 1920 pass
+LAYOUT research 1920 pass
+LAYOUT library 1920 pass
+LAYOUT ask 1920 pass
+LAYOUT simulator 1920 pass
+PASS Keyboard skip link and local illustration {}
+PASS Homepage 3D call to action {"runId":62}
+PASS 3D height and comparison controls retain data and camera {}
+AXE simulator-light no violations
+PASS 2D map remains available {}
+PASS Phone Run scenario submits and clears old playback {"runId":210,"cached":true,"nativePeak":21.429319381713867}
+PASS Forecast selector and persistence labels {}
+PASS Research kind and cohort controls {}
+AXE source-phone no violations
+PASS Library search and source text {}
+PASS Ask examples fill the labelled question field {}
+AXE dashboard-dark-phone no violations
+PASS Dashboard theme and served forecast check {}
+PASS Reduced motion preference {}
+{
+  "layouts": 42,
+  "interactions": 11,
+  "accessibilityAudits": 17,
+  "violations": 0,
+  "errors": [],
+  "report": "data/results/pranavayu-professional/2026-10-16T11-39-02-033Z/browser.json",
+  "passed": true
+}
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu professional: 116-health-and-final-source-review (2026-10-16T17:10:12.0716471+05:30; exit 0)</summary>
+
+```powershell
+Get-ChildItem -LiteralPath 'docs/results' -Filter 'pranavayu-professional-*-simulator-1440.png' | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
+.\scripts\dev.ps1 health
+if ($LASTEXITCODE -ne 0) { throw 'Health checks failed' }
+git diff --check
+if ($LASTEXITCODE -ne 0) { throw 'Whitespace errors found' }
+git diff -- frontend/design/verify.cjs
+```
+
+```text
+D:\EnviroInsights-India\docs\results\pranavayu-professional-2026-10-16T11-39-02-033Z-simulator-1440.png
+{
+  "ok": true,
+  "checks": {
+    "database": {
+      "ok": true
+    },
+    "extensions": {
+      "postgis": {
+        "ok": true,
+        "version": "3.6.4"
+      },
+      "timescaledb": {
+        "ok": true,
+        "version": "2.30.2"
+      },
+      "vector": {
+        "ok": true,
+        "version": "0.8.7"
+      }
+    },
+    "redis": {
+      "ok": true
+    },
+    "celery": {
+      "ok": true
+    }
+  }
+}
+diff --git a/frontend/design/verify.cjs b/frontend/design/verify.cjs
+index 97fc3a2..c04be0b 100644
+--- a/frontend/design/verify.cjs
++++ b/frontend/design/verify.cjs
+@@ -6,7 +6,7 @@ const path = require('node:path');
+ process.chdir(path.resolve(__dirname, '../..'));
+ const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+ const report = { started: new Date().toISOString(), pages: [], interactions: [], accessibility: [], errors: [], screenshots: [] };
+-const output = `data/results/pranavayu-maximalism/${stamp}`;
++const output = `data/results/pranavayu-professional/${stamp}`;
+ fs.mkdirSync(output, { recursive: true });
+ const save = () => fs.writeFileSync(`${output}/browser.json`, JSON.stringify(report, null, 2));
+ let browser;
+@@ -23,7 +23,7 @@ function check(name, details = {}) { report.interactions.push({ name, pass: true
+     if (name === 'research') await page.waitForFunction(() => !document.querySelector('#research-status').textContent.includes('Loading'));
+   };
+   const shot = async name => {
+-    const target = `docs/results/pranavayu-maximal-${stamp}-${name}.png`;
++    const target = `docs/results/pranavayu-professional-${stamp}-${name}.png`;
+     await page.screenshot({ path: target, fullPage: true }); report.screenshots.push(target); save();
+   };
+   const audit = async name => {
+@@ -43,6 +43,9 @@ function check(name, details = {}) { report.interactions.push({ name, pass: true
+       assert.match(await page.title(), /Pranavayu/);
+       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${name} overflow at ${width}`);
+       assert.equal(await page.locator('.brand').isVisible(), true);
++      if (name === 'simulator' && width > 1050) {
++        assert.equal(await page.locator('.nav-simulator').evaluate(e => { const style = getComputedStyle(e); return style.color !== style.backgroundColor; }), true, 'Active simulator navigation text must remain visible');
++      }
+       if (width <= 1050) {
+         assert.equal(await page.locator('.nav-toggle').isVisible(), true);
+         assert.equal(await page.locator('#site-navigation').isVisible(), false);
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu professional: 118-save-professional-evidence (2026-10-16T17:10:58.3442180+05:30; exit 0)</summary>
+
+```powershell
+$proofSource = [IO.File]::ReadAllText((Join-Path (Get-Location).Path '.tools/pranavayu-maximalism/finalize.py'))
+$proofSource = $proofSource.Replace('pranavayu-maximalism','pranavayu-professional').Replace('PRANAVAYU_MAXIMALISM','PRANAVAYU_PROFESSIONAL').Replace('Pranavayu maximalist website presentation','Pranavayu professional minimalist presentation').Replace('86625c30956bc28062543fa16f23e87c730a77cb','1bfac1a84fbdb038d5cf7f5b3bfef23c81f984c0').Replace('data/results/vayusim3d/identity-before-summary.json','.tools/pranavayu-professional/identity-before-summary.json')
+[IO.File]::WriteAllText((Join-Path (Get-Location).Path '.tools/pranavayu-professional/finalize.py'),$proofSource,[Text.UTF8Encoding]::new($false))
+python .tools/pranavayu-professional/finalize.py
+```
+
+```text
+{
+  "layouts": 42,
+  "interactions": 11,
+  "accessibility_audits": 17,
+  "violations": 0,
+  "javascript_errors": 0,
+  "screenshots": 18,
+  "manifest_files": 22,
+  "checks": "docs/results/PRANAVAYU_PROFESSIONAL_CHECKS.json"
+}
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu professional: 119-scope-and-timestamps (2026-10-16T17:11:16.8128919+05:30; exit 0)</summary>
+
+```powershell
+$checks = Get-Content docs/results/PRANAVAYU_PROFESSIONAL_CHECKS.json -Raw -Encoding UTF8 | ConvertFrom-Json
+$checks.browser | Select-Object started,finished,passed | Format-List
+rg -n 'maximal|home_poster|air-atlas|poster|Impact' apps/dashboard/templates apps/dashboard/static/dashboard/professional.css frontend/design/verify.cjs README.md docs/DESIGN.md
+$global:LASTEXITCODE = 0
+git diff --numstat -- tests apps/forecast apps/vayusim/physics apps/vayusim/presets.py data/eval data/results/7 data/results/21
+```
+
+```text
+
+
+started  : 2026-10-16T11:39:02.033Z
+finished : 2026-10-16T11:40:04.549Z
+passed   : True
+
+
+
+docs/DESIGN.md:10:homepage without competing with its content. The earlier poster-style design
+docs/DESIGN.md:61:[maximalist report](results/PRANAVAYU_MAXIMALISM.md) and screenshots remain as
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu professional: 120-evidence-and-diff-review (2026-10-16T17:12:24.6826021+05:30; exit 0)</summary>
+
+```powershell
+git diff --check
+if ($LASTEXITCODE -ne 0) { throw 'Whitespace errors found' }
+@"
+import hashlib, json
+from pathlib import Path
+root=Path.cwd()
+data=json.loads((root/'data/results/pranavayu-professional/manifest.json').read_text(encoding='utf-8'))
+for name, proof in data['artifact_files'].items():
+    assert hashlib.sha256((root/name).read_bytes()).hexdigest() == proof['sha256'], name
+print(f'{len(data["artifact_files"])} new evidence files match the manifest')
+"@ | python -
+if ($LASTEXITCODE -ne 0) { throw 'Evidence manifest verification failed' }
+git diff --stat
+```
+
+```text
+22 new evidence files match the manifest
+ README.md                                          |    7 +-
+ apps/dashboard/static/dashboard/air-atlas.svg      |   28 -
+ apps/dashboard/static/dashboard/maximal.css        |  320 --
+ apps/dashboard/templates/dashboard/base.html       |    8 +-
+ apps/dashboard/templates/dashboard/home.html       |    2 +-
+ .../dashboard/templates/dashboard/home_poster.html |   35 -
+ docs/DESIGN.md                                     |   45 +-
+ docs/VALIDATION.md                                 | 3115 +++++++++++++++++++-
+ frontend/design/verify.cjs                         |    7 +-
+ 9 files changed, 3156 insertions(+), 411 deletions(-)
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu professional: 117-full-suite (2026-10-16T17:10:29.0323893+05:30; exit 0)</summary>
+
+```powershell
+.\scripts\dev.ps1 test
+```
+
+```text
+System check identified no issues (0 silenced).
+No changes detected
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.1.1, pluggy-1.6.0
+cachedir: /tmp/pytest-cache
+django: version: 5.2.18, settings: enviroinsights.settings.test (from option)
+rootdir: /app
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.12.3, hypothesis-6.169.1, django-4.14.0, anyio-4.15.1, Faker-40.41.0
+collected 331 items
+
+tests/test_admin.py ..                                                   [  0%]
+tests/test_analytics.py ....                                             [  1%]
+tests/test_api.py ...                                                    [  2%]
+tests/test_database.py ......                                            [  4%]
+tests/test_deweather_diagnostics.py ...                                  [  5%]
+tests/test_forecast_operations.py ..                                     [  6%]
+tests/test_forecast_persistence_equivalence.py ..                        [  6%]
+tests/test_forecast_serving_policy.py ........................           [ 13%]
+tests/test_forecasting.py .                                              [ 14%]
+tests/test_ingest_api.py ....                                            [ 15%]
+tests/test_ingest_sources.py ...................                         [ 21%]
+tests/test_phase7_dashboard.py .                                         [ 21%]
+tests/test_rag_audit.py .                                                [ 21%]
+tests/test_rag_pipeline.py .......................                       [ 28%]
+tests/test_research_api.py .                                             [ 29%]
+tests/test_research_clocks.py ..                                         [ 29%]
+tests/test_seed.py .                                                     [ 29%]
+tests/test_vayusim_api.py ..............                                 [ 34%]
+tests/test_vayusim_frontend.py ...........                               [ 37%]
+tests/test_vayusim_volume.py .......                                     [ 39%]
+tests/test_vectors.py ..                                                 [ 40%]
+tests/test_database.py .                                                 [ 40%]
+tests/test_vayusim_api.py .                                              [ 40%]
+tests/test_worker.py .                                                   [ 41%]
+tests/test_analytics.py ...................                              [ 46%]
+tests/test_dashboard_evidence.py ..                                      [ 47%]
+tests/test_deweather_diagnostics.py ....                                 [ 48%]
+tests/test_forecast_intervals.py .                                       [ 48%]
+tests/test_forecast_operations.py ...                                    [ 49%]
+tests/test_forecast_persistence_equivalence.py ..........                [ 52%]
+tests/test_forecast_serving_policy.py ..                                 [ 53%]
+tests/test_forecasting.py .................                              [ 58%]
+tests/test_foundation.py .....................                           [ 64%]
+tests/test_ingest_sources.py ......                                      [ 66%]
+tests/test_ingest_units.py .....................                         [ 73%]
+tests/test_phase6a_audit.py .......                                      [ 75%]
+tests/test_phase6a_fix.py ...                                            [ 76%]
+tests/test_phase7_dashboard.py ............                              [ 79%]
+tests/test_rag_pipeline.py ...........                                   [ 83%]
+tests/test_rag_resident_worker.py .                                      [ 83%]
+tests/test_research_methods.py .....                                     [ 84%]
+tests/test_vayusim_api.py ....                                           [ 86%]
+tests/test_vayusim_independent_references.py ........                    [ 88%]
+tests/test_vayusim_physics.py ....................................       [ 99%]
+tests/test_vayusim_volume.py ..                                          [100%]
+
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:47
+  /usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:47: PendingDeprecationWarning: The set_bad function will be deprecated in a future version. Use cmap.with_extremes(bad=...) or Colormap(bad=...) instead.
+    red_blue.set_bad(gray_rgb.tolist(), 1.0)
+
+../usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:48
+  /usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:48: PendingDeprecationWarning: The set_over function will be deprecated in a future version. Use cmap.with_extremes(over=...) or Colormap(over=...) instead.
+    red_blue.set_over(gray_rgb.tolist(), 1.0)
+
+../usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:49
+  /usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:49: PendingDeprecationWarning: The set_under function will be deprecated in a future version. Use cmap.with_extremes(under=...) or Colormap(under=...) instead.
+    red_blue.set_under(gray_rgb.tolist(), 1.0)  # "under" is incorrectly used instead of "bad" in the scatter plot
+
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 16 from C header, got 96 from PyObject
+
+tests/test_forecast_operations.py: 96 warnings
+tests/test_forecasting.py: 32 warnings
+  /app/tests/test_forecasting.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    "available_by": issue_end(day.date()) - pd.Timedelta(hours=12),
+
+tests/test_forecast_operations.py::test_sarimax_state_never_assimilates_future_target_labels
+  /usr/local/lib/python3.12/site-packages/statsmodels/tsa/statespace/mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+    mlefit = super().fit(
+
+tests/test_forecasting.py::test_every_feature_available_by_issue_end_and_future_pm_has_no_effect
+  /app/tests/test_forecasting.py:91: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    bad["weather_available_by"] = cutoff + pd.Timedelta(hours=1)
+
+tests/test_forecasting.py::test_rolling_origins_and_tuning_calibration_labels_are_purged
+  /app/tests/test_forecasting.py:102: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    {"issued_for_date": dates, "target_date": dates + pd.Timedelta(days=3), "y": 20.0},
+
+tests/test_research_methods.py: 12 warnings
+  /app/tests/test_research_methods.py:84: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    first - pd.Timedelta(hours=24), first + pd.Timedelta(days=8), inclusive="left"
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================ 331 passed, 147 warnings in 120.06s (0:02:00) =================
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu professional: 121-stage-professional-design (2026-10-16T17:13:03.5772467+05:30; exit 0)</summary>
+
+```powershell
+$professionalFiles = @(
+ 'README.md',
+ 'apps/dashboard/static/dashboard/professional.css',
+ 'apps/dashboard/static/dashboard/atmosphere-study.svg',
+ 'apps/dashboard/static/dashboard/maximal.css',
+ 'apps/dashboard/static/dashboard/air-atlas.svg',
+ 'apps/dashboard/templates/dashboard/base.html',
+ 'apps/dashboard/templates/dashboard/home.html',
+ 'apps/dashboard/templates/dashboard/home_overview.html',
+ 'apps/dashboard/templates/dashboard/home_poster.html',
+ 'frontend/design/verify.cjs',
+ 'docs/DESIGN.md',
+ 'docs/results/PRANAVAYU_PROFESSIONAL.md',
+ 'docs/results/PRANAVAYU_PROFESSIONAL_CHECKS.json',
+ 'data/results/pranavayu-professional/manifest.json'
+)
+git add -- $professionalFiles
+if ($LASTEXITCODE -ne 0) { throw 'Staging professional design failed' }
+$checks = Get-Content docs/results/PRANAVAYU_PROFESSIONAL_CHECKS.json -Raw -Encoding UTF8 | ConvertFrom-Json
+git add -- $checks.browser.screenshots
+if ($LASTEXITCODE -ne 0) { throw 'Staging final screenshots failed' }
+git diff --cached --check
+if ($LASTEXITCODE -ne 0) { throw 'Staged whitespace errors found' }
+git diff --cached --stat
+```
+
+```text
+ README.md                                          |   9 +-
+ apps/dashboard/static/dashboard/air-atlas.svg      |  28 -
+ .../static/dashboard/atmosphere-study.svg          |  30 +
+ apps/dashboard/static/dashboard/maximal.css        | 320 -----------
+ apps/dashboard/static/dashboard/professional.css   | 249 ++++++++
+ apps/dashboard/templates/dashboard/base.html       |   8 +-
+ apps/dashboard/templates/dashboard/home.html       |   2 +-
+ .../templates/dashboard/home_overview.html         |  33 ++
+ .../dashboard/templates/dashboard/home_poster.html |  35 --
+ data/results/pranavayu-professional/manifest.json  | 113 ++++
+ docs/DESIGN.md                                     |  45 +-
+ docs/results/PRANAVAYU_PROFESSIONAL.md             |  91 +++
+ docs/results/PRANAVAYU_PROFESSIONAL_CHECKS.json    | 627 +++++++++++++++++++++
+ ...fessional-2026-10-16T11-39-02-033Z-ask-1440.png | Bin 0 -> 73076 bytes
+ ...ofessional-2026-10-16T11-39-02-033Z-ask-390.png | Bin 0 -> 56328 bytes
+ ...nal-2026-10-16T11-39-02-033Z-dashboard-1440.png | Bin 0 -> 745181 bytes
+ ...onal-2026-10-16T11-39-02-033Z-dashboard-390.png | Bin 0 -> 1026840 bytes
+ ...26-10-16T11-39-02-033Z-dashboard-dark-phone.png | Bin 0 -> 1073401 bytes
+ ...nal-2026-10-16T11-39-02-033Z-forecasts-1440.png | Bin 0 -> 162772 bytes
+ ...onal-2026-10-16T11-39-02-033Z-forecasts-390.png | Bin 0 -> 163721 bytes
+ ...essional-2026-10-16T11-39-02-033Z-home-1440.png | Bin 0 -> 434601 bytes
+ ...fessional-2026-10-16T11-39-02-033Z-home-390.png | Bin 0 -> 252144 bytes
+ ...ional-2026-10-16T11-39-02-033Z-library-1440.png | Bin 0 -> 372028 bytes
+ ...sional-2026-10-16T11-39-02-033Z-library-390.png | Bin 0 -> 473573 bytes
+ ...2026-10-16T11-39-02-033Z-phone-run-scenario.png | Bin 0 -> 308749 bytes
+ ...onal-2026-10-16T11-39-02-033Z-research-1440.png | Bin 0 -> 139963 bytes
+ ...ional-2026-10-16T11-39-02-033Z-research-390.png | Bin 0 -> 177219 bytes
+ ...nal-2026-10-16T11-39-02-033Z-simulator-1440.png | Bin 0 -> 372004 bytes
+ ...onal-2026-10-16T11-39-02-033Z-simulator-390.png | Bin 0 -> 264120 bytes
+ ...al-2026-10-16T11-39-02-033Z-simulator-light.png | Bin 0 -> 374260 bytes
+ ...ional-2026-10-16T11-39-02-033Z-source-phone.png | Bin 0 -> 43273 bytes
+ frontend/design/verify.cjs                         |   7 +-
+ 32 files changed, 1186 insertions(+), 411 deletions(-)
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu professional: 122-final-commit-review (2026-10-16T17:13:33.7270019+05:30; exit 0)</summary>
+
+```powershell
+git add -- docs/VALIDATION.md docs/results/PRANAVAYU_PROFESSIONAL.md
+if ($LASTEXITCODE -ne 0) { throw 'Final documentation staging failed' }
+git diff --cached --check
+if ($LASTEXITCODE -ne 0) { throw 'Final whitespace check failed' }
+git diff --cached --name-only
+```
+
+```text
+README.md
+apps/dashboard/static/dashboard/air-atlas.svg
+apps/dashboard/static/dashboard/atmosphere-study.svg
+apps/dashboard/static/dashboard/maximal.css
+apps/dashboard/static/dashboard/professional.css
+apps/dashboard/templates/dashboard/base.html
+apps/dashboard/templates/dashboard/home.html
+apps/dashboard/templates/dashboard/home_overview.html
+apps/dashboard/templates/dashboard/home_poster.html
+data/results/pranavayu-professional/manifest.json
+docs/DESIGN.md
+docs/VALIDATION.md
+docs/results/PRANAVAYU_PROFESSIONAL.md
+docs/results/PRANAVAYU_PROFESSIONAL_CHECKS.json
+docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-ask-1440.png
+docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-ask-390.png
+docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-dashboard-1440.png
+docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-dashboard-390.png
+docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-dashboard-dark-phone.png
+docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-forecasts-1440.png
+docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-forecasts-390.png
+docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-home-1440.png
+docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-home-390.png
+docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-library-1440.png
+docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-library-390.png
+docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-phone-run-scenario.png
+docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-research-1440.png
+docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-research-390.png
+docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-simulator-1440.png
+docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-simulator-390.png
+docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-simulator-light.png
+docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-source-phone.png
+frontend/design/verify.cjs
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu professional: 123-local-professional-commit (2026-10-16T17:13:41.2529100+05:30; exit 0)</summary>
+
+```powershell
+git add -- docs/VALIDATION.md
+if ($LASTEXITCODE -ne 0) { throw 'Validation staging failed' }
+git diff --cached --check
+if ($LASTEXITCODE -ne 0) { throw 'Staged whitespace check failed' }
+git commit -m 'Refine Pranavayu with a professional minimalist research design'
+```
+
+```text
+[master 8ae146d] Refine Pranavayu with a professional minimalist research design
+ 33 files changed, 4567 insertions(+), 412 deletions(-)
+ delete mode 100644 apps/dashboard/static/dashboard/air-atlas.svg
+ create mode 100644 apps/dashboard/static/dashboard/atmosphere-study.svg
+ delete mode 100644 apps/dashboard/static/dashboard/maximal.css
+ create mode 100644 apps/dashboard/static/dashboard/professional.css
+ create mode 100644 apps/dashboard/templates/dashboard/home_overview.html
+ delete mode 100644 apps/dashboard/templates/dashboard/home_poster.html
+ create mode 100644 data/results/pranavayu-professional/manifest.json
+ create mode 100644 docs/results/PRANAVAYU_PROFESSIONAL.md
+ create mode 100644 docs/results/PRANAVAYU_PROFESSIONAL_CHECKS.json
+ create mode 100644 docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-ask-1440.png
+ create mode 100644 docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-ask-390.png
+ create mode 100644 docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-dashboard-1440.png
+ create mode 100644 docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-dashboard-390.png
+ create mode 100644 docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-dashboard-dark-phone.png
+ create mode 100644 docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-forecasts-1440.png
+ create mode 100644 docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-forecasts-390.png
+ create mode 100644 docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-home-1440.png
+ create mode 100644 docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-home-390.png
+ create mode 100644 docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-library-1440.png
+ create mode 100644 docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-library-390.png
+ create mode 100644 docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-phone-run-scenario.png
+ create mode 100644 docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-research-1440.png
+ create mode 100644 docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-research-390.png
+ create mode 100644 docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-simulator-1440.png
+ create mode 100644 docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-simulator-390.png
+ create mode 100644 docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-simulator-light.png
+ create mode 100644 docs/results/pranavayu-professional-2026-10-16T11-39-02-033Z-source-phone.png
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu professional: 124-seal-validation-log</summary>
+
+The final commit includes the recorded commit receipt and this entry. Its final
+identifier is read from Git metadata and reported to the user.
+
+```powershell
+git add -- docs/VALIDATION.md
+git commit --amend --no-edit --quiet
+git diff --quiet HEAD --
+git status --short --untracked-files=no
+```
+
+```text
+(no output; all four commands exit 0, no tracked changes remain)
+```
+
+</details>

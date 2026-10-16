@@ -6,7 +6,7 @@ const path = require('node:path');
 process.chdir(path.resolve(__dirname, '../..'));
 const stamp = new Date().toISOString().replace(/[:.]/g, '-');
 const report = { started: new Date().toISOString(), pages: [], interactions: [], accessibility: [], errors: [], screenshots: [] };
-const output = `data/results/pranavayu-maximalism/${stamp}`;
+const output = `data/results/pranavayu-professional/${stamp}`;
 fs.mkdirSync(output, { recursive: true });
 const save = () => fs.writeFileSync(`${output}/browser.json`, JSON.stringify(report, null, 2));
 let browser;
@@ -23,7 +23,7 @@ function check(name, details = {}) { report.interactions.push({ name, pass: true
     if (name === 'research') await page.waitForFunction(() => !document.querySelector('#research-status').textContent.includes('Loading'));
   };
   const shot = async name => {
-    const target = `docs/results/pranavayu-maximal-${stamp}-${name}.png`;
+    const target = `docs/results/pranavayu-professional-${stamp}-${name}.png`;
     await page.screenshot({ path: target, fullPage: true }); report.screenshots.push(target); save();
   };
   const audit = async name => {
@@ -43,6 +43,9 @@ function check(name, details = {}) { report.interactions.push({ name, pass: true
       assert.match(await page.title(), /Pranavayu/);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${name} overflow at ${width}`);
       assert.equal(await page.locator('.brand').isVisible(), true);
+      if (name === 'simulator' && width > 1050) {
+        assert.equal(await page.locator('.nav-simulator').evaluate(e => { const style = getComputedStyle(e); return style.color !== style.backgroundColor; }), true, 'Active simulator navigation text must remain visible');
+      }
       if (width <= 1050) {
         assert.equal(await page.locator('.nav-toggle').isVisible(), true);
         assert.equal(await page.locator('#site-navigation').isVisible(), false);
