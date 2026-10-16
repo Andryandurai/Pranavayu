@@ -1,0 +1,298 @@
+{
+  "task": "VayuSim 3D view",
+  "baseline_commit": "768d79645dac55108c0ce4c558764a95e8b2b178",
+  "artifact_files": {
+    "data/results/vayusim/162/volume-v1.bin": {
+      "sha256": "ccd568477968a16ff42c8231bfa33b55940349cacc07114a3e960e444a35fdaa",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/162/volume-v1.json": {
+      "sha256": "08bd4df788549edc7737727fa3318a52fdcb626dd05292b36316a365aff52100",
+      "bytes": 11154
+    },
+    "data/results/vayusim/163/volume-v1.bin": {
+      "sha256": "ccd568477968a16ff42c8231bfa33b55940349cacc07114a3e960e444a35fdaa",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/163/volume-v1.json": {
+      "sha256": "53bc17c3cd430c5fb1b77ddd014bc5eacb992d7ccea682dfe7d9f91071c15f5e",
+      "bytes": 11685
+    },
+    "data/results/vayusim/164/volume-v1.bin": {
+      "sha256": "ccd568477968a16ff42c8231bfa33b55940349cacc07114a3e960e444a35fdaa",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/164/volume-v1.json": {
+      "sha256": "46c0b95809a09f088e56936b66b9ef195f64a34e6b06bfc177d304c7850b3b4f",
+      "bytes": 11471
+    },
+    "data/results/vayusim/165/volume-v1.bin": {
+      "sha256": "ccd568477968a16ff42c8231bfa33b55940349cacc07114a3e960e444a35fdaa",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/165/volume-v1.json": {
+      "sha256": "b944ec2d41d98830c7127b358f1a75974de3605e4d8b4709dbd57d513b878eaa",
+      "bytes": 11458
+    },
+    "data/results/vayusim/166/volume-v1.bin": {
+      "sha256": "ccd568477968a16ff42c8231bfa33b55940349cacc07114a3e960e444a35fdaa",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/166/volume-v1.json": {
+      "sha256": "cca12ac52b4dcab34017d26400338af511161fecb425351c721d4cb404d812e4",
+      "bytes": 11807
+    },
+    "data/results/vayusim/167/volume-v1.bin": {
+      "sha256": "ccd568477968a16ff42c8231bfa33b55940349cacc07114a3e960e444a35fdaa",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/167/volume-v1.json": {
+      "sha256": "146f2dc168dbd01821abbc645475fce0b61421406c44e639255bf0ea63cf7b1a",
+      "bytes": 11583
+    },
+    "data/results/vayusim/168/volume-v1.bin": {
+      "sha256": "ccd568477968a16ff42c8231bfa33b55940349cacc07114a3e960e444a35fdaa",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/168/volume-v1.json": {
+      "sha256": "d9015f15c14f6c733c940314be4e0f3329d446a0ba3253ec447f46a217fddd64",
+      "bytes": 11710
+    },
+    "data/results/vayusim/169/volume-v1.bin": {
+      "sha256": "ccd568477968a16ff42c8231bfa33b55940349cacc07114a3e960e444a35fdaa",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/169/volume-v1.json": {
+      "sha256": "542e3ee6c628e73a22e341c5b6fdc6457bf553f4314d18158942c601bd3ee9e2",
+      "bytes": 11477
+    },
+    "data/results/vayusim/170/volume-v1.bin": {
+      "sha256": "78e7ad48a77268ef097054e992f1f8f300dc7a8c94dd96bcf385012d5335b56f",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/170/volume-v1.json": {
+      "sha256": "59165bec56ad61756056790e139e23aa06a356257f265bf226282de5c3178651",
+      "bytes": 11400
+    },
+    "data/results/vayusim/171/volume-v1.bin": {
+      "sha256": "fbb212316aadaac248052a2ae5cad5ebaeb703f389bd8a04f4ac924fdfa298ea",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/171/volume-v1.json": {
+      "sha256": "8fa8fe5a1e789c9248cb634e714a360bb6f36fca5e80a5239add2f881608074d",
+      "bytes": 11642
+    },
+    "data/results/vayusim/172/volume-v1.bin": {
+      "sha256": "e854efd2f31bc2cdb424d553e006dd2175bc05cdfb2ef025f2a0a1a8a8edf2ec",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/172/volume-v1.json": {
+      "sha256": "f7f03302600274513cdfc721733c5031ce8964866f19ecffc5f4433bdd3769ef",
+      "bytes": 11187
+    },
+    "data/results/vayusim/173/volume-v1.bin": {
+      "sha256": "b83a99bdcbbedc45c9100d7f5c28d2f8598459eb081af4b6f932804862861467",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/173/volume-v1.json": {
+      "sha256": "83ee54b02e85daf792c9997d6a03e016ef07acdca9889572ad05f9705dec2600",
+      "bytes": 11420
+    },
+    "data/results/vayusim/174/volume-v1.bin": {
+      "sha256": "76b1c1cc1a3fdc261f0d782403d0dbd5868e5a4635d504191a54ddbcdf959e87",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/174/volume-v1.json": {
+      "sha256": "49864052efaccc725188376c9382e3fb667fe10d570bdf4d2cf649fe569b1de1",
+      "bytes": 10965
+    },
+    "data/results/vayusim/175/volume-v1.bin": {
+      "sha256": "07fbd702cd82623e04b9b0c37600446585aba966ede36129c8451288d27e5157",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/175/volume-v1.json": {
+      "sha256": "a2698e51eddc7c69d82aaded730d301ee665eee38e6b1d46097dbdf8136cf579",
+      "bytes": 11660
+    },
+    "data/results/vayusim/176/volume-v1.bin": {
+      "sha256": "994791d352cda860b30df69d809d9d355d8faf28996532cda65f98245a9eb63d",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/176/volume-v1.json": {
+      "sha256": "51a8d03eeaff31884b9dd624efec967ea991404c910197caf51bcdad7ff32baa",
+      "bytes": 11215
+    },
+    "data/results/vayusim/177/volume-v1.bin": {
+      "sha256": "169d4ab4a02c1db91635bbc39071d152e379e2ebe5a01a120b60eb3f3883bdb9",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/177/volume-v1.json": {
+      "sha256": "482dee905bf795ef045fcb703dedb696b7bf948c92e6c5ec13684b943ba35d03",
+      "bytes": 11427
+    },
+    "data/results/vayusim/178/volume-v1.bin": {
+      "sha256": "469aea564e5259fc1743db3fa41e4747c1a56c37a35046493c1bc8b261a73a29",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/178/volume-v1.json": {
+      "sha256": "b1882746d61096c3c0cdb6bc0b4b1c725ef0df83e4afa5f806020913e20660fd",
+      "bytes": 11678
+    },
+    "data/results/vayusim/179/volume-v1.bin": {
+      "sha256": "3d4205cd36609460ab8d7b95933347dd25b4cfebf3ed096f2ba8be36e05c4dea",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/179/volume-v1.json": {
+      "sha256": "362af3e9be9279eaf06b3aa7ce1494c51fdb9c54cf85a82094eeb8d690f460db",
+      "bytes": 11666
+    },
+    "data/results/vayusim/180/volume-v1.bin": {
+      "sha256": "c2149e662936dfd6e9ed6d9fa94e47b780a485f0d3e59da7fee696e086bd5c33",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/180/volume-v1.json": {
+      "sha256": "bd2494c2a3718f446973101e6d9eb234877ede66418d81779c13c0eb5e610ab7",
+      "bytes": 11449
+    },
+    "data/results/vayusim/181/volume-v1.bin": {
+      "sha256": "58b49999aeb0d2bd7425283507743d18f3a076ea82ade8ad96f24a2c64807865",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/181/volume-v1.json": {
+      "sha256": "441edb8ed94fadede8c8867d43c88b0697e9f4a7449d3911de96ca895a79fa7e",
+      "bytes": 11655
+    },
+    "data/results/vayusim/182/volume-v1.bin": {
+      "sha256": "2fbbfc0e141443808375b3a9996bc48b03c3ce3959046fd0a769b049d4e938a1",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/182/volume-v1.json": {
+      "sha256": "bc4573cc92371dddede3287a876cfd1857996f76b3517652aec853381a4f0381",
+      "bytes": 11862
+    },
+    "data/results/vayusim/183/volume-v1.bin": {
+      "sha256": "4d1e675d24ce08e65595b0c532331a03846f1453db0959528f2f3d5179291414",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/183/volume-v1.json": {
+      "sha256": "b622d59fd2e4540001e9c163486e7f54ce46a88496e016a4c68e8e3f88a858e8",
+      "bytes": 11880
+    },
+    "data/results/vayusim/184/volume-v1.bin": {
+      "sha256": "42d6f62df40fddd04e71239c9925b1c9e003e6ef7e99486017b4188df819b8a2",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/184/volume-v1.json": {
+      "sha256": "5fcc36630adaac54899d4ee56abac4e22d1f7b46200bc520cca646143316321f",
+      "bytes": 11653
+    },
+    "data/results/vayusim/185/volume-v1.bin": {
+      "sha256": "f5a296bcc15babe01897cdda424a73dde3804654ee055c64eea6edd80a984d4f",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/185/volume-v1.json": {
+      "sha256": "139d7033970881d10d720069c3219891d5fda214159d2a478d846d4a2eb38356",
+      "bytes": 12141
+    },
+    "data/results/vayusim/62/volume-v1.bin": {
+      "sha256": "68329339c83685c890e769f2b4d79cba1ee217b401a25b8ebca8eb0c5ceabdd1",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/62/volume-v1.json": {
+      "sha256": "1a838926009db8c1864f584633d9b6d11a0170e30057a1d6d80f1fb431620953",
+      "bytes": 11183
+    },
+    "data/results/vayusim/63/volume-v1.bin": {
+      "sha256": "4978a01fc15cf5bcc27dc8f0ae8ffd12120e3b7a6322eae0fb75e2715d958585",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/63/volume-v1.json": {
+      "sha256": "1089698a735e4b73741deae30549f3411ad1e1d1fb1f5120f2d820bd936c1367",
+      "bytes": 9435
+    },
+    "data/results/vayusim/64/volume-v1.bin": {
+      "sha256": "a321b1a2b00d99c98dde6f51dace6211545d97ee88e8330e4dc7bc76a750a6c9",
+      "bytes": 1520000
+    },
+    "data/results/vayusim/64/volume-v1.json": {
+      "sha256": "c200c93384d5ee5845819b8d3da11179ca53639d977f10cb366e0077106699af",
+      "bytes": 5606
+    },
+    "data/results/vayusim3d/browser.json": {
+      "sha256": "fa2db8bfe1b8f69e1e00df21ec1505327b32753461663e51a706347d8c7c3e19",
+      "bytes": 8140
+    },
+    "data/results/vayusim3d/examples-preserved.json": {
+      "sha256": "a29b036dd937d139974343a011233a56e996125a7956129dd5b62d71c81ad8d4",
+      "bytes": 1016
+    },
+    "data/results/vayusim3d/identity-after-summary.json": {
+      "sha256": "bd696e8a875de6e3e3f568f92d054b37bf5d2c1b916bbfe0537359a8a0547cc9",
+      "bytes": 1070
+    },
+    "data/results/vayusim3d/identity-after.json": {
+      "sha256": "0638f1038e02e097c356f1144dd157a6649597b4ef2b9fce3b5fa5bef9dc88e8",
+      "bytes": 309045
+    },
+    "data/results/vayusim3d/identity-before-summary.json": {
+      "sha256": "bd696e8a875de6e3e3f568f92d054b37bf5d2c1b916bbfe0537359a8a0547cc9",
+      "bytes": 1070
+    },
+    "data/results/vayusim3d/identity-before.json": {
+      "sha256": "0638f1038e02e097c356f1144dd157a6649597b4ef2b9fce3b5fa5bef9dc88e8",
+      "bytes": 309045
+    },
+    "docs/results/vayusim3d-desktop-dark.png": {
+      "sha256": "d63d7048041a15bc007573220b52adf11b60364a8de590e4a1417c83a7912452",
+      "bytes": 374520
+    },
+    "docs/results/vayusim3d-desktop-light.png": {
+      "sha256": "bd2f01ecfbae941bc017b45a8fcc7237f4e5ea29b1a1e1304d63143b0bd873dc",
+      "bytes": 354669
+    },
+    "docs/results/vayusim3d-difference.png": {
+      "sha256": "db0932c0700307e82e52483c0061065738d1c559ef5e0180795e0191a317b76d",
+      "bytes": 378552
+    },
+    "docs/results/vayusim3d-height-slice.png": {
+      "sha256": "2d19881193d18be7d422413ff735539f9720b30851a9b5991813f4c45eb569b8",
+      "bytes": 329892
+    },
+    "docs/results/vayusim3d-missing-hour.png": {
+      "sha256": "f4bc871736ed8da23b9123db4809bf16613c6fda8e88694d7b35f7820f384f60",
+      "bytes": 153423
+    },
+    "docs/results/vayusim3d-phone-dark.png": {
+      "sha256": "936a5df3c060c093201e4b33dde76682b6dcaf088ee99794d56c453122010f2d",
+      "bytes": 254555
+    },
+    "docs/results/vayusim3d-phone-light.png": {
+      "sha256": "df795741ae1779ab3f8269885149069d5952024d77cb8232e33197a8b52b7588",
+      "bytes": 252235
+    },
+    "docs/results/vayusim3d-playback.png": {
+      "sha256": "de9e118089063760d623ebe26327e927ec0d63bf39624a39814c5e092b9f7389",
+      "bytes": 366395
+    },
+    "docs/results/vayusim3d-sources-removed.png": {
+      "sha256": "ec6aa9b23463554f815f1c4f32dce1ac8aec3d62c36722485064c7beeb5d9b22",
+      "bytes": 323138
+    },
+    "docs/results/vayusim3d-upright-section.png": {
+      "sha256": "f1a191c553f2ab2b70912abc6fe4bf8b38656889f78b5012c09f18ed4d3f7477",
+      "bytes": 373968
+    },
+    "docs/results/vayusim3d-vertical-tab.png": {
+      "sha256": "99da56a336a56d90124dac61faa45346d8784777d1f5480771f207ad29ac7648",
+      "bytes": 182854
+    },
+    "docs/results/vayusim3d-webgl-fallback.png": {
+      "sha256": "fa1eedbdc286dc00131a6fbf940cb6f4d214078f527497fbf862493babe6161b",
+      "bytes": 163916
+    },
+    "docs/results/VAYUSIM3D_CHECKS.json": {
+      "sha256": "0424697e343a85aa0071c42f43e00a8ec8e48d9dfc7112398ebeef65bba65bd9",
+      "bytes": 14877
+    }
+  }
+}

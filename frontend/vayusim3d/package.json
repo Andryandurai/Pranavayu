@@ -1,0 +1,8 @@
+{
+  "name": "enviroinsights-vayusim3d",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "verify": "node verify.cjs" },
+  "dependencies": { "three": "0.186.1" },
+  "devDependencies": { "esbuild": "0.28.2", "playwright": "1.64.1" }
+}

@@ -318,6 +318,34 @@ This is a new receptor grid, not a vertical reconstruction from a single-height
 field. No schema migration, physics/preset change or historical summary rewrite
 is required. See [PHASE6B](results/PHASE6B.md).
 
+## VayuSim supplementary 3D view
+
+The existing page now has three accessible tabs, with shared scenario, comparison
+and hour selection. A locally bundled Three.js renderer uses local east/north
+metres and actual height coordinates from supplementary XYZ fields. It never
+derives height values from the native ground image. The 2D MapLibre view remains;
+its raster layer is hidden in other tabs, and OSM tiles are not prefetched.
+
+`volume.store_volume` uses the retained ScenarioRun inputs and unchanged NumPy
+engine, with the existing input-hash advisory lock and atomic sidecar writes.
+GET only reads; POST creates an absent volume. Historical engines without a
+cached sidecar return an explicit error. XY sampling is bounded at 100 cells
+per side; heights include the native receptor and all declared source heights,
+with additional sampling to at least 1,000 m. Neither the parent summary nor
+its native binary grid is rewritten. Different sample grids can have different
+peaks, which the interface distinguishes.
+
+`frontend/vayusim3d/scene.js` is bundled by pinned esbuild/Three.js into the local
+static tree. The renderer verifies binary SHA256 and shape before drawing,
+caches at most 56 volumes, prepares a day with two workers, and renders on demand.
+The height slider chooses a stored height; display detail only subsamples points.
+Source removal and difference use matching stored zero-emission runs, including
+the upright section. Camera coordinates persist across comparisons and hours.
+Station pins use retained measured totals, never added to the simulated field.
+There is no 3D terrain, building geometry or time-dependent transport model.
+WebGL failures expose a retry and the existing static 2D path.
+See [verification](results/VAYUSIM3D.md) and [API](VAYUSIM3D_API.md).
+
 ## Phase 7 evidence dashboard
 
 `/dashboard/` reads the committed `docs/results/PHASE7_DATA.json` snapshot.

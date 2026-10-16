@@ -384,6 +384,25 @@ retained source, with all retained sources contributing. Sidecars do not mutate
 the parent run's numerical summary or original binary field. Source-removal
 comparisons use another normal ScenarioRun with all source rates explicitly zero.
 
+## Supplementary XYZ volume artifacts
+
+No schema migration. `data/results/vayusim/<id>/volume-v1.json` and
+`volume-v1.bin` are sidecars of the retained ScenarioRun. The binary is
+little-endian float32 in `[height, row, column]` order. Metadata declares version
+`xyz-1`, input hash, engine version, branch status, units, exact height axis,
+XY affine/CRS/corners, bounded grid shape, source coordinates, retained station
+observations, retained weather, binary size/SHA256, flags and limitations.
+Native receptor height/ground peak are recorded separately from the supplementary
+volume peak and its height. The native run, inputs, summary and grid stay intact.
+
+Creation is explicit POST, idempotent under the input-hash advisory lock. The
+header is committed last using an atomic rename; GET requires both files. The
+original engine computes every height. A historical engine without a retained
+volume cannot be silently recomputed. Source removal is a separate normal run
+with zero source emission rates, not a synthetic image wipe. These artifacts
+are local retained data; a Git checkout alone does not restore them or the
+original scenarios. See [API](VAYUSIM3D_API.md).
+
 ## Phase 7 presentation snapshot
 
 No schema migration. `docs/results/PHASE7_DATA.json` stores the dated evidence

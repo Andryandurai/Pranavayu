@@ -1,0 +1,28 @@
+<section id="volume-panel" role="tabpanel" aria-labelledby="tab-3d" hidden>
+ <div class="volume-intro"><div><p class="eyebrow">A NEW PERSPECTIVE / THE SAME ENGINE</p><h2>The air has depth.</h2><p>Explore the modelled source increment in three dimensions.</p></div><span id="volume-validation" class="branch-label">No volume selected</span></div>
+ <div class="volume-toolbar" role="group" aria-label="3D camera controls">
+  <button id="camera-reset" type="button">Reset view</button><button id="camera-top" type="button">Top</button><button id="camera-front" type="button">Side</button><span>Drag to orbit · right drag / two fingers to pan · scroll or pinch to zoom</span>
+ </div>
+ <div id="volume-frame" tabindex="0" role="region" aria-label="3D concentration scene. Arrow keys orbit, plus and minus zoom, R resets the view." aria-describedby="volume-status volume-help">
+  <canvas id="volume-canvas" aria-label="Height-resolved modelled concentration, local east and north coordinates"></canvas>
+  <div class="volume-scene-heading"><span class="volume-kicker">HEIGHT-RESOLVED FIELD</span><strong id="volume-scene-title">Choose a stored scenario</strong><span id="volume-wind">Wind from retained inputs</span></div>
+  <div id="volume-tooltip" role="status" hidden></div>
+  <div id="volume-unavailable" hidden><strong>3D view unavailable</strong><p id="volume-error"></p><button id="volume-retry" type="button">Retry 3D</button><button id="volume-return" type="button">Use 2D Map</button></div>
+  <div class="volume-compass" aria-hidden="true">N ↑<br>E →</div>
+  <span class="volume-scene-foot">Flat local coordinate grid · no terrain or building data</span>
+ </div>
+ <p id="volume-status" class="v-help" role="status" aria-live="polite">Open the 3D tab to load the supplementary XYZ grid.</p>
+ <div class="volume-settings">
+  <div><label for="volume-display">View</label><select id="volume-display"><option value="volume">3D plume + height slice</option><option value="slice">Height slice only</option></select></div>
+  <div class="volume-height-control"><label for="volume-height">Slice height <output id="volume-height-value" for="volume-height">—</output></label><input id="volume-height" type="range" min="0" max="0" value="0" step="1" disabled><div class="volume-height-ends"><span>Ground</span><span id="volume-ceiling">—</span></div></div>
+  <div><label for="volume-exaggeration">Vertical scale</label><select id="volume-exaggeration"><option value="1">1× true scale</option><option value="3" selected>3× for visibility</option><option value="5">5× for visibility</option></select></div>
+  <div><label for="volume-quality">Display detail</label><select id="volume-quality"><option value="low">Low · up to 12,000 points</option><option value="high" selected>High · up to 60,000 points</option></select></div>
+  <div><label for="volume-threshold">Hide values below (µg/m³)</label><select id="volume-threshold"><option value="0.01">0.01</option><option value="0.1" selected>0.1</option><option value="1">1</option><option value="5">5</option></select></div>
+  <div class="volume-switches"><label><input id="volume-section" type="checkbox"> Upright along-wind section</label><label><input id="volume-stations" type="checkbox" checked> Measured station markers</label></div>
+ </div>
+ <div class="volume-legend"><span class="volume-gradient" aria-hidden="true"></span><span id="volume-scale-label">Source increment · µg/m³</span><span class="station-key">● Measured totals, kept separate</span></div>
+ <div class="volume-facts" aria-label="3D field metadata"><div><span>Supplementary volume peak</span><strong id="volume-peak">—</strong></div><div><span>Grid sampling</span><strong id="volume-sampling">—</strong></div><div><span>Displayed samples</span><strong id="volume-points">—</strong></div></div>
+ <p id="volume-help" class="v-help">Each height is evaluated by the existing engine; the ground image is not extruded. Colour uses a logarithmic display scale. Points are samples, not moving particles or transport trajectories. Vertical exaggeration and display detail affect drawing only. Stack widths and station pins are enlarged for visibility; stack heights use the declared metres.</p>
+ <p id="volume-sampling-note" class="v-help"></p><p id="volume-flags" class="v-help"></p>
+ <details class="volume-accessible"><summary>Accessible scene description &amp; keyboard controls</summary><p id="volume-description" class="v-help">No 3D field selected.</p><p class="v-help">Focus the scene: arrow keys orbit; + / − zoom; R resets. Top and Side buttons provide fixed views. Use the labelled height slider for exact sampled heights. Station names and measured totals are also listed below the scene. The right-hand summary describes the unchanged native ground grid.</p><ul id="volume-station-list"></ul></details>
+</section>

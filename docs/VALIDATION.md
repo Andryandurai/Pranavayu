@@ -56916,3 +56916,5459 @@ Exact arguments, actual stdout/stderr, exit codes, remote hash, upstream status
 and GitHub metadata are retained in
 [push.json](../data/results/publication/push.json), outside the commit to avoid
 a self-referential hash. Historical audits retain their original remote status.
+
+<details>
+<summary>VayuSim 3D: 001-baseline-and-dependency-versions (2026-10-16T14:19:13.2656111+05:30; exit 0)</summary>
+
+```powershell
+Write-Output 'Baseline 768d79645dac55108c0ce4c558764a95e8b2b178; tracked worktree clean; no project/D:\AGENTS.md found. Initial read: physics engine, API, presentation, grid, UI, serializers, existing tests; Sites local preview reference. Existing Docker dev server retained.'
+python .tools/vayusim3d/identity.py before
+npm.cmd view three version
+npm.cmd view esbuild version
+```
+
+```text
+Baseline 768d79645dac55108c0ce4c558764a95e8b2b178; tracked worktree clean; no project/D:\AGENTS.md found. Initial read: physics engine, API, presentation, grid, UI, serializers, existing tests; Sites local preview reference. Existing Docker dev server retained.
+{
+  "stage": "before",
+  "phase3a2": {
+    "files": 316,
+    "aggregate_sha256": "c64f5280ed274fe25dd6556028d7e924da6b5c2196c4214f1fc11d7da944c350"
+  },
+  "phase4": {
+    "files": 776,
+    "aggregate_sha256": "35ea23dbb976c1ddf5cb176c6f095d9226063e891bca23ba355087369945b8b4"
+  },
+  "phase5": {
+    "files": 4,
+    "aggregate_sha256": "51c3354d68206b082d1f2c240c76c8c230da06ffc23754c2a147e624b6ec0d23"
+  },
+  "phase4_all_artifacts": {
+    "files": 967,
+    "aggregate_sha256": "302ad61bf22f1d9e617d052a113f027c4c5ce80064d6e99c99766c8b8bc97335"
+  },
+  "existing_tests": {
+    "files": 58,
+    "aggregate_sha256": "d6a82fb3b766b6661c9092d4b753a7ad13e5d7bb28f5a4b673b74fa17a63fefa"
+  },
+  "historical_results": {
+    "files": 94,
+    "aggregate_sha256": "f801003cc8a8602871e043b2733cb444e2fcbcf1352bc7856fc3fc48ba5c374c"
+  },
+  "physics_and_presets": {
+    "files": 6,
+    "aggregate_sha256": "60f44bf7573b84522f49d5dc3fba3a2e97483b1995ccd6d2765e429deb815a0e"
+  },
+  "phase5_questions_sha256": "f9e6d1eb712a772d4fac98479a98676b54ab9e7fb05219df8a1ecf667ee960b4"
+}
+0.186.1
+0.28.2
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 002-install-pinned-renderer-dependencies (2026-10-16T14:19:41.2742937+05:30; exit 0)</summary>
+
+```powershell
+npm.cmd --prefix frontend/vayusim3d install --ignore-scripts --no-audit --no-fund
+```
+
+```text
+
+added 3 packages in 4s
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 003-volume-api-contract (2026-10-16T14:21:18.3426686+05:30; exit 1)</summary>
+
+```powershell
+Get-Content -LiteralPath 'tests/test_vayusim_api.py' -Encoding UTF8 | Select-Object -First 85
+Get-Content -LiteralPath 'apps/vayusim/service.py' -Encoding UTF8 | Select-Object -Skip 20 -First 75
+Get-Content -LiteralPath 'apps/vayusim/static/vayusim/cinematic.css' -Encoding UTF8 | Select-Object -Last 120
+docker compose exec -T web ruff format apps/vayusim/volume.py apps/vayusim/api.py apps/vayusim/urls.py
+docker compose exec -T web ruff check apps/vayusim/volume.py apps/vayusim/api.py apps/vayusim/urls.py
+```
+
+```text
+from datetime import UTC, datetime
+from unittest.mock import patch
+
+import numpy as np
+import pytest
+import rasterio
+from affine import Affine
+from django.contrib.gis.geos import Point
+from pyproj import CRS
+
+from apps.rag.data_tools import call_tool
+from apps.vayusim.exposure import exposure_summary, population_grid
+from apps.vayusim.grid import build_grid
+from apps.vayusim.models import ScenarioRun
+from apps.vayusim.weather import hour_bounds, weather_for
+from tests.factories import CityFactory, DataSourceFactory
+
+
+@pytest.fixture
+def inputs(db):
+    city = CityFactory(slug="delhi", location=Point(77.2, 28.6, srid=4326))
+    return {
+        "name": "Synthetic test only",
+        "city": city.slug,
+        "centre": [77.2, 28.6],
+        "sources": [
+            {
+                "type": "point",
+                "location": [77.2, 28.6],
+                "emission_gs": 10.0,
+                "height_m": 50.0,
+                "diameter_m": 2.0,
+                "exit_velocity_ms": 10.0,
+                "exit_temperature_k": 400.0,
+            }
+        ],
+        "weather_mode": "manual",
+        "datetime": "2025-01-01T12:00:00+05:30",
+        "weather": {
+            "wind_speed_ms": 4.0,
+            "wind_direction_deg": 270.0,
+            "temperature_k": 293.0,
+            "solar_radiation_wm2": 500.0,
+            "cloud_fraction": 0.2,
+            "mixing_height_m": 1000.0,
+            "daytime": True,
+        },
+        "grid": {"width_m": 1000, "resolution_m": 50},
+        "thresholds": [10.0],
+    }
+
+
+@pytest.mark.django_db
+def test_identical_api_requests_cache_grid_and_provenance(client, inputs, tmp_path, settings):
+    settings.BASE_DIR = tmp_path
+    first = client.post("/api/vayusim/run/", inputs, content_type="application/json")
+    assert first.status_code == 200, first.content
+    value = first.json()
+    second = client.post(
+        "/api/vayusim/run/",
+        {**inputs, "name": "Different presentation name"},
+        content_type="application/json",
+    )
+    assert second.status_code == 200
+    assert second.json()["cached"] and second.json()["run_id"] == value["run_id"]
+    assert ScenarioRun.objects.count() == 1
+    header = client.get(value["grid_header_url"]).json()
+    assert header["shape"] == [20, 20] and header["dtype"] == "float32"
+    binary = client.get(value["grid_url"])
+    assert len(b"".join(binary.streaming_content)) == 20 * 20 * 4
+    assert client.get(value["overlay_url"]).content[:8] == b"\x89PNG\r\n\x1a\n"
+    assert client.get("/api/vayusim/scenarios/" + value["scenario_slug"] + "/").status_code == 200
+    evidence = call_tool("vayusim_run", {"run_id": value["run_id"]})
+    assert evidence["values"]["peak_ugm3"] == value["summary"]["peak_ugm3"]
+    assert evidence["citation"]["inputs_hash"] == value["inputs_hash"]
+    assert evidence["citation"]["scenario_run"] == value["run_id"]
+    assert evidence["values"]["label"] == "modelled increment from these sources only"
+    assert not value["summary"]["exposure"]["available"]
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        {"city": "unknown"},
+from .weather import background_stations, hour_bounds, weather_for
+
+LIMITS = [
+    "Primary PM2.5 only; no secondary formation, chemistry or deposition",
+    "Flat terrain; no building downwash beyond stack-tip adjustment",
+    "Steady state within the hour; uniform city-grid meteorology",
+    "Educational estimate, not a regulatory assessment; use AERMOD for regulatory modelling",
+    "Hourly added exposure; not24-hour/annual exposure or actual CPCB AQI",
+]
+
+
+def json_values(value):
+    return json.loads(json.dumps(value, cls=DjangoJSONEncoder, allow_nan=False))
+
+
+def compute(inputs, weather):
+    grid = build_grid(inputs["centre"], weather["wind_direction_deg"], **inputs["grid"])
+    sources = project_sources(inputs["sources"], grid)
+    if any(np.hypot(s["east_m"], s["north_m"]) > 15000 for s in sources):
+        raise ValidationError({"sources": "Sources must be within15km of the scenario centre"})
+    if any(
+        s["type"] == "line" and np.hypot(s["end_east_m"], s["end_north_m"]) > 15000 for s in sources
+    ):
+        raise ValidationError({"sources": "Line endpoints must be within15km of the centre"})
+    values, flags = simulate(
+        grid["east"],
+        grid["north"],
+        sources,
+        weather,
+        inputs["receptor_height"],
+        inputs["environment"],
+    )
+    return values, grid, sources, flags
+
+
+def run_scenario(inputs, materialize=True):
+    started = time.perf_counter()
+    inputs = {**inputs, "grid": {"width_m": 10000, "resolution_m": 50, **inputs.get("grid", {})}}
+    city = City.objects.get(slug=inputs["city"])
+    weather, provenance, flags = weather_for(inputs, city)
+    population = (
+        PopulationRaster.objects.filter(year=2025, is_default=True).select_related("asset").first()
+    )
+    canonical = json_values({k: v for k, v in inputs.items() if k != "name"})
+    canonical["datetime"] = hour_bounds(inputs["datetime"])[0].isoformat()
+    canonical.update(
+        weather_values=weather,
+        weather_provenance=provenance,
+        population_sha256=population.asset.sha256 if population else None,
+        engine_version=ENGINE_VERSION,
+    )
+    digest = hashlib.sha256(
+        json.dumps(canonical, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    ).hexdigest()
+    with transaction.atomic():
+        # PostgreSQL transaction advisory lock serialises identical requests without
+        # holding other scenarios. Unique hash is a second database-level safeguard.
+        from django.db import connection
+
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT pg_advisory_xact_lock(%s)", [int(digest[:15], 16)])
+        existing = ScenarioRun.objects.filter(inputs_hash=digest).select_related("scenario").first()
+        if existing:
+            if materialize:
+                ensure_grid(existing)
+            return existing, True
+        values, grid, sources, engine_flags = compute(inputs, weather)
+        flags += engine_flags
+        thresholds = sorted(set([1.0, 15.0, 60.0, 120.0, *inputs["thresholds"]]))
+        index = np.unravel_index(int(values.argmax()), values.shape)
+        east, north = grid["east"][index], grid["north"][index]
+        lon, lat = grid["inverse"].transform(east, north)
+        exposure = {
+            "label": "hourly added exposure",
+            "available": False,
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .vayu-heading .v-button {
+    font-size: 10px;
+    padding: 8px;
+    white-space: nowrap;
+  }
+  .vayu-heading h1 {
+    font-size: 42px;
+  }
+  .vayu-heading > div > p:last-child {
+    font-size: 13px;
+  }
+  .example-strip {
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+  .example-card {
+    padding: 10px 8px;
+    gap: 6px;
+  }
+  .example-card > span:first-child {
+    font-size: 12px;
+  }
+  .example-card small {
+    font-size: 9px;
+  }
+  #vayu .example-card .branch-label {
+    font-size: 8px;
+    padding: 3px 4px;
+  }
+  .vayu-workspace {
+    display: flex;
+    flex-direction: column;
+  }
+  .vayu-controls {
+    order: 2;
+    border-right: 0;
+    border-top: 1px solid var(--border);
+    padding: 18px;
+  }
+  .vayu-stage {
+    order: 1;
+  }
+  .vayu-summary {
+    order: 3;
+    display: block;
+    padding: 20px;
+  }
+  .stage-top {
+    padding: 12px;
+    font-size: 11px;
+  }
+  .map-frame {
+    height: 440px;
+  }
+  .map-title {
+    left: 12px;
+    top: 16px;
+    padding: 11px;
+    max-width: 80%;
+  }
+  .map-title p:not(.eyebrow) {
+    font-size: 18px;
+  }
+  .map-bottom {
+    left: 10px;
+    right: 10px;
+    bottom: 25px;
+    align-items: flex-end;
+  }
+  .map-bottom > span {
+    max-width: 65%;
+  }
+  .stage-tools {
+    gap: 10px;
+    padding: 12px;
+  }
+  .timeline {
+    margin: 0 12px;
+  }
+  .timeline-heading {
+    flex-wrap: wrap;
+  }
+  .vayu-bottom {
+    grid-template-columns: 1fr;
+  }
+  .v-panel {
+    padding: 18px;
+  }
+  .v-limits {
+    padding-top: 18px;
+  }
+  .palette {
+    margin: 14px 12px;
+    font-size: 8px;
+    gap: 7px;
+  }
+  .timeline-ends {
+    font-size: 9px;
+  }
+  .vayu-summary h3 {
+    margin-top: 20px;
+  }
+  #vayu .vayu-summary .stat-row {
+    font-size: 12px;
+  }
+  #vayu .branch-label {
+    flex-shrink: 0;
+  }
+  .maplibregl-ctrl-top-right {
+    top: 105px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #vayu * {
+    scroll-behavior: auto !important;
+  }
+}
+2 files reformatted, 1 file left unchanged
+I001 [*] Import block is un-sorted or un-formatted
+  --> apps/vayusim/api.py:1:1
+   |
+ 1 | / from datetime import datetime, timedelta
+ 2 | | from pathlib import Path
+ 3 | |
+ 4 | | import numpy as np
+ 5 | | from django.conf import settings
+ 6 | | from django.http import FileResponse, HttpResponse
+ 7 | | from django.shortcuts import get_object_or_404
+ 8 | | from drf_spectacular.utils import OpenApiTypes, extend_schema
+ 9 | | from rest_framework import serializers
+10 | | from rest_framework.response import Response
+11 | | from rest_framework.views import APIView
+12 | |
+13 | | from apps.warehouse.models import City
+14 | |
+15 | | from .artifacts import overlay_png
+16 | | from .models import Scenario, ScenarioRun
+17 | | from .presentation import export_png, section_path, store_section
+18 | | from .presets import presets
+19 | | from .serializers import RunSerializer
+20 | | from .service import ensure_grid, interpretation, run_response, run_scenario, validation_status
+21 | | from .weather import IST, background_stations
+22 | | from .volume import store_volume, volume_paths
+   | |______________________________________________^
+help: Organize imports
+   |
+20 | from .service import ensure_grid, interpretation, run_response, run_scenario, validation_status
+21 + from .volume import store_volume, volume_paths
+22 | from .weather import IST, background_stations
+   - from .volume import store_volume, volume_paths
+23 |
+   |
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 004-supplementary-volume-tests (2026-10-16T14:23:11.5411338+05:30; exit 0)</summary>
+
+```powershell
+docker compose exec -T web ruff check --fix apps/vayusim/api.py tests/test_vayusim_volume.py
+docker compose exec -T web ruff format tests/test_vayusim_volume.py
+docker compose exec -T web pytest --ds=enviroinsights.settings.test tests/test_vayusim_volume.py
+```
+
+```text
+E501 Line too long (106 > 100)
+  --> tests/test_vayusim_volume.py:48:101
+   |
+47 | @pytest.mark.django_db
+48 | def test_volume_values_match_unchanged_engine_at_declared_coordinates(client, inputs, settings, tmp_path):
+   |                                                                                                     ^^^^^^
+49 |     run_id = submit(client, inputs, settings, tmp_path)["run_id"]
+50 |     run = ScenarioRun.objects.get(pk=run_id)
+   |
+
+E501 Line too long (105 > 100)
+  --> tests/test_vayusim_volume.py:82:101
+   |
+81 | @pytest.mark.django_db
+82 | def test_historical_engine_without_volume_is_not_silently_recomputed(client, inputs, settings, tmp_path):
+   |                                                                                                     ^^^^^
+83 |     pk = submit(client, inputs, settings, tmp_path)["run_id"]
+84 |     run = ScenarioRun.objects.get(pk=pk)
+   |
+
+E501 Line too long (108 > 100)
+  --> tests/test_vayusim_volume.py:91:101
+   |
+91 | @pytest.mark.parametrize("grid", [{"width_m":10000,"resolution_m":25}, {"width_m":1000,"resolution_m":500}])
+   |                                                                                                     ^^^^^^^^
+92 | def test_volume_grid_is_bounded_and_keeps_requested_extent(grid):
+93 |     spec = {
+   |
+
+Found 4 errors (1 fixed, 3 remaining).
+1 file reformatted
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.1.1, pluggy-1.6.0
+cachedir: /tmp/pytest-cache
+django: version: 5.2.18, settings: enviroinsights.settings.test (from option)
+rootdir: /app
+configfile: pyproject.toml
+plugins: platformdirs-4.12.3, hypothesis-6.169.1, django-4.14.0, anyio-4.15.1, Faker-40.41.0
+collected 7 items
+
+tests/test_vayusim_volume.py .......                                     [100%]
+
+============================== 7 passed in 21.76s ==============================
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 005-rendering-bridge-read (2026-10-16T14:26:17.3207870+05:30; exit 0)</summary>
+
+```powershell
+Get-Content apps/vayusim/templates/vayusim/cinematic.html
+Get-Content apps/vayusim/static/vayusim/cinematic.js
+Get-Content apps/vayusim/static/vayusim/cinematic.css
+```
+
+```text
+{% extends "dashboard/base.html" %}
+{% load static %}
+{% block title %}VayuSim Â· Follow the air Â· EnviroInsights{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'dashboard/vendor/maplibre-gl.css' %}"><link rel="stylesheet" href="{% static 'vayusim/cinematic.css' %}">{% endblock %}
+{% block content %}
+<div id="vayu" data-theme="dark">
+ <header class="vayu-heading"><div><p class="eyebrow">ENVIROINSIGHTS / SOURCE DISPERSION LAB</p><h1>Follow the air.</h1><p>A source. An hour. Its modelled PM2.5 footprint.</p></div><button id="theme-toggle" class="v-button secondary" type="button" aria-pressed="false">Light mode</button></header>
+ <nav class="example-strip" aria-label="Stored example scenarios">{% for item in examples %}<a href="?run={{item.run_id}}" class="example-card" data-run="{{item.run_id}}"><span>{{item.city}} <span aria-hidden="true">â†—</span></span><small>Briggs {{item.stability_class}} Â· <strong>{{item.validation_status|cut:'_'}}</strong></small><span class="branch-label">{% if item.validation_status == 'unvalidated_branch' %}unvalidated branch{% else %}formula check only{% endif %}</span></a>{% empty %}<p>No retained example runs. Enter explicit source assumptions below.</p>{% endfor %}</nav>
+ <div class="vayu-workspace">
+  <aside class="vayu-controls"><form id="vayu-form">{% csrf_token %}
+   <div class="section-label"><span>SCENARIO BUILDER</span><span aria-hidden="true">â†—</span></div>
+   <label for="city">City</label><select id="city">{% for city in cities %}<option value="{{city.slug}}">{{city.name}}</option>{% endfor %}</select>
+   <label for="preset">Source family</label><select id="preset"></select><p id="preset-citation" class="v-help"></p>
+   <details><summary>Source location &amp; release parameters</summary>
+    <p class="v-help">Click the map or use the coordinates. Keyboard: focus the map, arrows to move the crosshair, Enter to place.</p>
+    <div class="v-fields"><div><label for="lon">Longitude</label><input id="lon" type="number" step="any" required></div><div><label for="lat">Latitude</label><input id="lat" type="number" step="any" required></div></div>
+    <div class="v-fields"><div><label for="q">PM2.5 (g/s)</label><input id="q" type="number" min="0" max="100000" step="any" required></div><div><label for="height">Height (m)</label><input id="height" type="number" min="0" max="1000" step="any" required></div></div>
+    <div class="v-fields"><div><label for="diameter">Diameter (m)</label><input id="diameter" type="number" min="0" max="100" step="any" required></div><div><label for="velocity">Exit speed (m/s)</label><input id="velocity" type="number" min="0" max="200" step="any" required></div></div>
+    <label for="temperature">Exit temperature (K)</label><input id="temperature" type="number" min="150" max="2000" step="any" required>
+    <div id="extended-fields" hidden><div class="v-fields"><div><label for="width">Area width (m)</label><input id="width" type="number" min="1" max="10000"></div><div><label for="length">Area length (m)</label><input id="length" type="number" min="1" max="10000"></div></div><div class="v-fields"><div><label for="end-lon">End longitude</label><input id="end-lon" type="number" step="any"></div><div><label for="end-lat">End latitude</label><input id="end-lat" type="number" step="any"></div></div><label for="subdivisions">Subdivisions</label><input id="subdivisions" type="number" min="1" max="20"></div>
+   </details>
+   <label for="weather-mode">Weather</label><select id="weather-mode"><option value="real">Archived city weather</option><option value="manual">Manual assumptions</option></select>
+   <label for="date-hour">Date &amp; hour Â· IST</label><input id="date-hour" type="datetime-local" step="3600" required>
+   <fieldset id="manual-fields" hidden><legend>Manual weather</legend><div class="v-fields"><div><label for="wind">Wind at 10 m (m/s)</label><input id="wind" type="number" step="any" min="0" max="100"></div><div><label for="direction">Wind FROM (Â°)</label><input id="direction" type="number" step="any" min="0" max="359.999"></div></div><label for="ambient">Air temperature (K)</label><input id="ambient" type="number" step="any" min="150" max="350"><label for="solar">Solar radiation (W/mÂ²)</label><input id="solar" type="number" step="any" min="0" max="1500"><label for="cloud">Cloud fraction</label><input id="cloud" type="number" step="any" min="0" max="1"><label for="lid">Mixing height (m, optional)</label><input id="lid" type="number" step="any" min="2" max="10000"><label for="daytime">Day or night</label><select id="daytime"><option value="day">Daytime</option><option value="night">Nighttime</option></select></fieldset>
+   <label for="thresholds">Extra contours (Âµg/mÂ³)</label><input id="thresholds" placeholder="Comma-separated thresholds" inputmode="decimal"><p class="v-help">Standard contours are supplied by the API. Emissions are your assumptions, not a facility inventory.</p>
+   <button id="run-button" type="submit" class="v-button">Run scenario <span aria-hidden="true">â†’</span></button>
+  </form><p id="status" class="v-help" role="status" aria-live="polite">Loading the stored fieldâ€¦</p></aside>
+  <section class="vayu-stage" aria-label="Modelled plume">
+   <p id="basemap-status" class="v-help" role="status" aria-live="polite">Loading street mapâ€¦</p>
+   <div class="stage-top"><div><span class="live-dot" aria-hidden="true"></span><span id="scene-title">{% if initial_run %}{{initial_run.city}} Â· Briggs {{initial_run.stability_class}}{% else %}Place a source{% endif %}</span></div><span id="scene-validation" class="branch-label">{% if initial_run.validation_status == 'unvalidated_branch' %}unvalidated branch{% elif initial_run %}formula check only{% else %}No run selected{% endif %}</span></div>
+   <div class="map-frame"><div id="vayu-map" tabindex="0" role="region" aria-label="Source map. Arrow keys move the crosshair; Enter places the source."></div><canvas id="plume-canvas" aria-hidden="true"></canvas><div id="fallback-map" hidden><img id="fallback-image" alt="Static modelled plume overlay"><p>WebGL unavailable Â· static PNG field Â· use coordinates to place a source.</p></div><span class="map-crosshair" aria-hidden="true">+</span><div class="map-title"><p class="eyebrow">MODELLED SOURCE INCREMENT</p><p>See where the plume goes.</p><small id="grid-detail">Loading grid metadata</small></div><div class="map-bottom"><span id="wind-detail">Weather from the stored run</span><button id="motion-toggle" type="button" class="map-button" aria-pressed="true">Pause particles</button></div></div>
+   <div class="stage-tools"><div role="group" aria-label="Stored run comparison"><button id="view-source" type="button" class="active" aria-pressed="true">With sources</button><button id="view-baseline" type="button" aria-pressed="false">Sources removed</button><button id="view-difference" type="button" aria-pressed="false">Difference</button></div><label><input id="contour-toggle" type="checkbox" checked> Contours</label><a id="export-link" href="#" aria-disabled="true">Export image â†—</a></div>
+   <p id="comparison-note" class="v-help">modelled increment from these sources only</p><p id="contour-values" class="v-help palette-note"></p><p class="v-help palette-note">Particle shimmer is a display cue, not a transport trajectory.</p>
+   <div class="timeline"><div class="timeline-heading"><div><span class="section-label">A DAY IN THE AIR</span><p id="timeline-label">Independent hourly fields Â· no temporal interpolation</p></div><button id="day-button" type="button" class="v-button secondary">Load day</button><button id="play-button" type="button" class="v-button secondary" disabled aria-pressed="false">Play</button></div><label for="timeline">Hour (IST)</label><input id="timeline" type="range" min="0" max="23" step="1" disabled><div class="timeline-ends"><span>00:00 IST</span><span id="day-validation" class="branch-label">{% if initial_run.validation_status == 'unvalidated_branch' %}unvalidated branch{% elif initial_run %}formula check only{% else %}No day loaded{% endif %}</span><span>23:00 IST</span></div></div>
+   <div class="palette" aria-label="CPCB category colours for display only"><span><i style="--category:#00b050"></i>â‰¤30 Â· Good</span><span><i style="--category:#92d050"></i>â‰¤60 Â· Satisfactory</span><span><i style="--category:#ffff00"></i>â‰¤90 Â· Moderate</span><span><i style="--category:#ff9900"></i>â‰¤120 Â· Poor</span><span><i style="--category:#ff0000"></i>â‰¤250 Â· Very poor</span><span><i style="--category:#c00000"></i>&gt;250 Â· Severe</span></div><p class="v-help palette-note">Âµg/mÂ³ category boundaries for colour only. This hourly increment is not AQI. Values â‰¤1 are transparent.</p>
+  </section>
+  <aside class="vayu-summary" aria-label="Scenario summary"><p class="section-label">THE SOURCE FOOTPRINT</p><span id="summary-validation" class="branch-label">{% if initial_run.validation_status == 'unvalidated_branch' %}unvalidated branch{% elif initial_run %}formula check only{% else %}No run selected{% endif %}</span><h2 id="peak">{% if initial_run %}{{initial_run.summary.peak_ugm3|floatformat:2}}{% else %}â€”{% endif %}<small>Âµg/mÂ³ peak increment</small></h2><div id="summary-stats"></div><h3>Hourly added exposure</h3><div id="population"></div><p id="support" class="v-help"></p><h3>Model flags</h3><ul id="flags"></ul><div id="source-notes" class="v-help"></div><div class="summary-limits v-help"><h3>Limits of this estimate</h3><p>Primary PM2.5 only<br>Flat terrain<br>Steady state within the hour<br>Educational estimate, not a regulatory assessment</p></div><a id="share-link" href="#">Share stored scenario â†—</a><a id="grid-link" href="#">Binary grid + metadata â†—</a></aside>
+ </div>
+ <div class="vayu-bottom"><section class="v-panel"><div class="timeline-heading"><div><p class="section-label">A DIFFERENT PERSPECTIVE</p><h2>Along the wind.</h2></div><button id="section-button" type="button" class="v-button secondary">Load vertical grid</button></div><p id="section-note" class="v-help">Vertical cross-section from stored grid data only. A supplementary grid is stored on request using the retained inputs and unchanged engine.</p><canvas id="section-canvas" role="img" aria-label="Stored along-wind vertical concentration cross-section"></canvas><p id="section-values" class="v-help"></p></section><section class="v-panel"><p class="section-label">OBSERVATIONS, KEPT SEPARATE</p><h2>Nearby CPCB stations.</h2><p>measured total (all sources)</p><div id="stations"></div><p class="v-help">Same-hour quality-screened observations. Never added to the modelled field.</p></section></div>
+ <section class="v-limits" aria-label="Model limitations"><p class="section-label">KEEP THE LIMITS IN VIEW</p><div><span>Primary PM2.5 only</span><span>Flat terrain</span><span>Steady state within the hour</span><span>Educational estimate, not a regulatory assessment</span></div><p id="all-limits" class="v-help"></p></section>
+</div>
+{{cities|json_script:"vayu-cities"}}{{initial_run|json_script:"vayu-initial"}}
+<script src="{% static 'dashboard/vendor/maplibre-gl.js' %}" defer></script><script src="{% static 'vayusim/cinematic.js' %}" defer></script>
+{% endblock %}
+/* VayuSim: retained API fields only. Particles are display cues, not trajectories. */
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const cities = JSON.parse($("vayu-cities").textContent);
+  const initial = JSON.parse($("vayu-initial").textContent);
+  const cache = new Map();
+  const palette = [
+    "#00b050",
+    "#92d050",
+    "#ffff00",
+    "#ff9900",
+    "#ff0000",
+    "#c00000",
+  ];
+  const boundaries = [30, 60, 90, 120, 250];
+  const color = (value) =>
+    palette[
+      boundaries.findIndex((b) => value <= b) < 0
+        ? 5
+        : boundaries.findIndex((b) => value <= b)
+    ];
+  const format = (value, digits = 2) =>
+    value == null
+      ? "Unavailable"
+      : Number(value).toLocaleString("en-IN", {
+          maximumFractionDigits: digits,
+        });
+  const statusText = (run) =>
+    run.validation_status === "unvalidated_branch"
+      ? "unvalidated branch"
+      : "formula check only";
+  const say = (text) => {
+    $("status").textContent = text;
+  };
+  const csrf = () => document.querySelector("[name=csrfmiddlewaretoken]").value;
+  async function api(url, body) {
+    const response = await fetch(
+      url,
+      body === undefined
+        ? {}
+        : {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-CSRFToken": csrf(),
+            },
+            body: JSON.stringify(body),
+          },
+    );
+    const data = await response.json();
+    if (!response.ok)
+      throw new Error(
+        typeof data.detail === "string" ? data.detail : JSON.stringify(data),
+      );
+    return data;
+  }
+  let map = null,
+    marker = null,
+    presets = [],
+    sourceRun = initial,
+    visibleRun = initial;
+  let savedInputs = initial?.inputs || null,
+    baseline = null,
+    day = [],
+    currentField = null;
+  let motion = !matchMedia("(prefers-reduced-motion: reduce)").matches,
+    playTimer = null;
+  let renderSerial = 0,
+    lastDraw = 0,
+    frameTimes = [],
+    lastStations = 0;
+  const particleCanvas = $("plume-canvas"),
+    context = particleCanvas.getContext("2d");
+  let readyResolve;
+  const mapReady = new Promise((resolve) => {
+    readyResolve = resolve;
+  });
+  const city = () =>
+    cities.find((c) => c.slug === $("city").value) || cities[0];
+  let basemapFailed = false;
+  function place(point) {
+    $("lon").value = point[0];
+    $("lat").value = point[1];
+    marker?.setLngLat(point);
+  }
+  function fallback() {
+    basemapFailed = true;
+    $("basemap-status").textContent = "Street map unavailable Â· static plume field shown.";
+    map = null;
+    $("fallback-map").hidden = false;
+    $("vayu-map").hidden = true;
+    particleCanvas.hidden = true;
+    $("motion-toggle").hidden = true;
+    readyResolve();
+  }
+  try {
+    if (!window.maplibregl?.Map) throw new Error("Map library unavailable");
+    map = new maplibregl.Map({
+      container: "vayu-map",
+      center: initial?.inputs.centre || cities[0]?.location,
+      zoom: 11,
+      attributionControl: true,
+      preserveDrawingBuffer: false,
+      transformRequest: (url) =>
+        url.startsWith("https://tile.openstreetmap.org/")
+          ? { url, referrerPolicy: "strict-origin-when-cross-origin" }
+          : { url },
+      style: {
+        version: 8,
+        sources: {
+          osm: {
+            type: "raster",
+            tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+            tileSize: 256,
+            maxzoom: 19,
+            attribution:
+              'Â© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+          },
+        },
+        layers: [
+          {
+            id: "map-background",
+            type: "background",
+            paint: { "background-color": "#11232a" },
+          },
+          {
+            id: "basemap",
+            type: "raster",
+            source: "osm",
+            paint: {
+              "raster-saturation": -0.85,
+              "raster-brightness-max": 0.52,
+            },
+          },
+        ],
+      },
+    });
+    map.on("error", (event) => {
+      if (
+        event.sourceId !== "osm" &&
+        !event.error?.url?.startsWith("https://tile.openstreetmap.org/")
+      ) return;
+      basemapFailed = true;
+      if (map.getLayer("basemap"))
+        map.setLayoutProperty("basemap", "visibility", "none");
+      $("basemap-status").textContent =
+        "Street map unavailable Â· plume and station locations remain visible.";
+    });
+    map.on("sourcedata", (event) => {
+      if (event.sourceId === "osm" && event.isSourceLoaded && !basemapFailed)
+        $("basemap-status").textContent = "Street map Â· Â© OpenStreetMap contributors";
+    });
+    map.addControl(
+      new maplibregl.NavigationControl({ showCompass: true }),
+      "top-right",
+    );
+    const element = document.createElement("div");
+    element.className = "vayu-marker";
+    marker = new maplibregl.Marker({ element, draggable: true })
+      .setLngLat(initial?.inputs.sources[0].location || cities[0].location)
+      .addTo(map);
+    marker.on("dragend", () => {
+      const p = marker.getLngLat();
+      place([p.lng, p.lat]);
+      say("Source moved. Run scenario to compute the new field.");
+    });
+    map.on("click", (event) => {
+      place([event.lngLat.lng, event.lngLat.lat]);
+      say("Source placed. Run scenario to compute the new field.");
+    });
+    map.once("load", readyResolve);
+    map.getCanvas().addEventListener("webglcontextlost", (e) => {
+      e.preventDefault();
+      fallback();
+      if (visibleRun) $("fallback-image").src = visibleRun.overlay_url;
+    });
+    $("vayu-map").addEventListener(
+      "keydown",
+      (event) => {
+        if (!map) return;
+        if (
+          ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(
+            event.key,
+          )
+        ) {
+          event.preventDefault();
+          event.stopPropagation();
+          map.panBy(
+            [
+              event.key === "ArrowRight"
+                ? 20
+                : event.key === "ArrowLeft"
+                  ? -20
+                  : 0,
+              event.key === "ArrowDown"
+                ? 20
+                : event.key === "ArrowUp"
+                  ? -20
+                  : 0,
+            ],
+            { duration: 0 },
+          );
+        } else if (event.key === "Enter") {
+          event.preventDefault();
+          const p = map.getCenter();
+          place([p.lng, p.lat]);
+          say("Source placed at keyboard crosshair. Run scenario to compute.");
+        }
+      },
+      true,
+    );
+  } catch (error) {
+    console.warn("VayuSim static fallback:", error.message);
+    fallback();
+  }
+  function row(parent, name, value) {
+    const div = document.createElement("div");
+    div.className = "stat-row";
+    const label = document.createElement("span"),
+      strong = document.createElement("strong");
+    label.textContent = name;
+    strong.textContent = value;
+    div.append(label, strong);
+    parent.append(div);
+  }
+  function family() {
+    const preset = presets.find((p) => p.id === $("preset").value);
+    if (!preset) return;
+    $("preset-citation").replaceChildren(
+      document.createTextNode(preset.note + " "),
+    );
+    for (const citation of preset.citations) {
+      const link = document.createElement("a");
+      link.href = citation.url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent =
+        citation.section + (citation.pages ? " Â· " + citation.pages : "");
+      $("preset-citation").append(link);
+    }
+    $("extended-fields").hidden = preset.type === "point";
+    for (const [id, needed] of Object.entries({
+      width: preset.type === "area",
+      length: preset.type === "area",
+      "end-lon": preset.type === "line",
+      "end-lat": preset.type === "line",
+      subdivisions: preset.type !== "point",
+    })) {
+      $(id).disabled = !needed;
+      $(id).required = needed;
+      $(id).parentElement.hidden = !needed;
+    }
+  }
+  function weatherFields() {
+    const manual = $("weather-mode").value === "manual";
+    $("manual-fields").hidden = !manual;
+    for (const input of $("manual-fields").querySelectorAll("input")) {
+      input.disabled = !manual;
+      input.required = manual && input.id !== "lid";
+    }
+  }
+  function hydrate(inputs) {
+    savedInputs = structuredClone(inputs);
+    $("city").value = inputs.city;
+    const source = inputs.sources[0];
+    place(source.location);
+    const matching = presets.find((p) => p.id === "stored-" + source.type);
+    if (matching) $("preset").value = matching.id;
+    for (const [id, key] of Object.entries({
+      q: "emission_gs",
+      height: "height_m",
+      diameter: "diameter_m",
+      velocity: "exit_velocity_ms",
+      temperature: "exit_temperature_k",
+      width: "width_m",
+      length: "length_m",
+      subdivisions: "subdivisions",
+    }))
+      $(id).value = source[key] ?? "";
+    if (source.end_location) {
+      $("end-lon").value = source.end_location[0];
+      $("end-lat").value = source.end_location[1];
+    }
+    const moment = new Date(new Date(inputs.datetime).getTime() + 330 * 60000);
+    $("date-hour").value = moment.toISOString().slice(0, 16);
+    $("weather-mode").value = inputs.weather_mode;
+    if (inputs.weather) {
+      for (const [id, key] of Object.entries({
+        wind: "wind_speed_ms",
+        direction: "wind_direction_deg",
+        ambient: "temperature_k",
+        solar: "solar_radiation_wm2",
+        cloud: "cloud_fraction",
+        lid: "mixing_height_m",
+      }))
+        $(id).value = inputs.weather[key] ?? "";
+      $("daytime").value = inputs.weather.daytime ? "day" : "night";
+    }
+    $("thresholds").value = (inputs.thresholds || []).join(", ");
+    family();
+    weatherFields();
+  }
+  function payload() {
+    const num = (id) => Number($(id).value);
+    const preset = presets.find((p) => p.id === $("preset").value);
+    const source = {
+      type: preset.type,
+      location: [num("lon"), num("lat")],
+      emission_gs: num("q"),
+      height_m: num("height"),
+      diameter_m: num("diameter"),
+      exit_velocity_ms: num("velocity"),
+      exit_temperature_k: num("temperature"),
+      assumptions: "User-specified scenario; not measured emissions",
+    };
+    if (source.type !== "point") source.subdivisions = num("subdivisions");
+    if (source.type === "area") {
+      source.width_m = num("width");
+      source.length_m = num("length");
+    }
+    if (source.type === "line")
+      source.end_location = [num("end-lon"), num("end-lat")];
+    const body = {
+      ...(savedInputs?.city === city().slug ? savedInputs : {}),
+      name: "VayuSim source scenario",
+      city: city().slug,
+      centre:
+        savedInputs?.city === city().slug
+          ? savedInputs.centre
+          : city().location,
+      sources: [
+        source,
+        ...(savedInputs?.city === city().slug
+          ? savedInputs.sources.slice(1)
+          : []),
+      ],
+      weather_mode: $("weather-mode").value,
+      datetime:
+        $("date-hour").value +
+        ($("date-hour").value.length === 16 ? ":00" : "") +
+        "+05:30",
+      thresholds: $("thresholds").value.trim()
+        ? $("thresholds")
+            .value.split(",")
+            .map((v) => {
+              if (!v.trim())
+                throw new Error("Enter comma-separated finite thresholds");
+              return Number(v);
+            })
+        : [],
+    };
+    if (body.weather_mode === "real") delete body.weather;
+    else {
+      body.weather = {
+        wind_speed_ms: num("wind"),
+        wind_direction_deg: num("direction"),
+        temperature_k: num("ambient"),
+        solar_radiation_wm2: num("solar"),
+        cloud_fraction: num("cloud"),
+        daytime: $("daytime").value === "day",
+      };
+      if ($("lid").value !== "") body.weather.mixing_height_m = num("lid");
+    }
+    if (body.thresholds.some((v) => !Number.isFinite(v)))
+      throw new Error("Thresholds must be finite numbers");
+    return body;
+  }
+  async function grid(run) {
+    if (cache.has(run.run_id)) return cache.get(run.run_id);
+    const promise = (async () => {
+      const header = await api(run.grid_header_url);
+      const [response, overlay] = await Promise.all([
+        fetch(run.grid_url),
+        fetch(run.overlay_url),
+      ]);
+      if (!response.ok || !overlay.ok)
+        throw new Error("Grid or overlay unavailable");
+      const buffer = await response.arrayBuffer();
+      const count = header.shape[0] * header.shape[1];
+      if (
+        header.dtype !== "float32" ||
+        header.byte_order !== "little" ||
+        buffer.byteLength !== count * 4
+      )
+        throw new Error("Unsupported grid format");
+      const view = new DataView(buffer),
+        values = new Float32Array(count);
+      for (let i = 0; i < count; i++) values[i] = view.getFloat32(i * 4, true);
+      const active = [];
+      for (let i = 0; i < count; i++) if (values[i] > 1) active.push(i);
+      const imageUrl = URL.createObjectURL(await overlay.blob());
+      return { header, values, active, imageUrl };
+    })();
+    cache.set(run.run_id, promise);
+    if (cache.size > 52) {
+      const oldest = cache.keys().next().value;
+      cache
+        .get(oldest)
+        .then((field) => URL.revokeObjectURL(field.imageUrl))
+        .catch(() => {});
+      cache.delete(oldest);
+    }
+    try {
+      return await promise;
+    } catch (error) {
+      cache.delete(run.run_id);
+      throw error;
+    }
+  }
+  function summary(run) {
+    const s = run.summary,
+      input = savedInputs;
+    for (const id of [
+      "scene-validation",
+      "summary-validation",
+      "day-validation",
+    ])
+      $(id).textContent = statusText(run);
+    $("scene-title").textContent =
+      (cities.find((c) => c.slug === input?.city)?.name ||
+        run.city ||
+        "Stored scenario") +
+      " Â· Briggs " +
+      run.stability_class;
+    $("peak").replaceChildren(document.createTextNode(format(s.peak_ugm3)));
+    const small = document.createElement("small");
+    small.textContent = "Âµg/mÂ³ peak increment";
+    $("peak").append(small);
+    $("summary-stats").replaceChildren();
+    row(
+      $("summary-stats"),
+      "Distance to peak",
+      format(s.distance_to_peak_m, 0) + " m",
+    );
+    row(
+      $("summary-stats"),
+      "Peak lon, lat",
+      s.peak_location.map((v) => format(v, 5)).join(", "),
+    );
+    row(
+      $("summary-stats"),
+      "Stability / run",
+      run.stability_class + " / " + run.run_id,
+    );
+    row(
+      $("summary-stats"),
+      "IST hour",
+      s.weather_provenance.ist_hour_start || input?.datetime || "Unavailable",
+    );
+    $("population").replaceChildren();
+    if (s.exposure.available) {
+      for (const [threshold, value] of Object.entries(
+        s.exposure.population_above,
+      ))
+        row(
+          $("population"),
+          "> " + format(threshold) + " Âµg/mÂ³",
+          format(value, 0) + " people",
+        );
+      $("support").textContent =
+        "Known population support: " +
+        format(100 * s.exposure.population_support_fraction, 1) +
+        "% of grid area. Modelled footprint only; unknown cells excluded.";
+    } else {
+      $("population").textContent = "Unavailable";
+      $("support").textContent = s.exposure.reason;
+    }
+    $("flags").replaceChildren();
+    for (const flag of run.flags) {
+      const li = document.createElement("li");
+      li.textContent = flag;
+      $("flags").append(li);
+    }
+    if (!run.flags.length) $("flags").textContent = "No flags returned.";
+    $("source-notes").textContent = run.interpretation.sources
+      .map((s) => s.label + ": " + s.assumptions)
+      .join(" Â· ");
+    $("all-limits").textContent = run.limitations.join(" Â· ");
+    $("contour-values").textContent =
+      "Contours (Âµg/mÂ³): " + s.thresholds.map((v) => format(v)).join(" Â· ");
+    const resolution = Math.hypot(s.grid.affine[0], s.grid.affine[3]);
+    $("grid-detail").textContent =
+      format((s.grid.shape[1] * resolution) / 1000) +
+      " km field Â· " +
+      format(resolution, 0) +
+      " m cells Â· receptor " +
+      format(s.grid.receptor_height_m) +
+      " m";
+    $("wind-detail").textContent =
+      "Wind FROM " +
+      format(s.weather.wind_direction_deg, 0) +
+      "Â° Â· " +
+      format(s.weather.wind_speed_ms) +
+      " m/s Â· " +
+      s.weather_provenance.mode +
+      " weather";
+    $("export-link").href = run.export_url;
+    $("export-link").removeAttribute("aria-disabled");
+    $("share-link").href = "/vayusim/?scenario=" + run.scenario_slug;
+    $("grid-link").href = run.grid_header_url;
+  }
+  async function stations(run) {
+    const serial = ++lastStations;
+    try {
+      const input = savedInputs;
+      const data = await api(
+        "/api/vayusim/stations/?" +
+          new URLSearchParams({
+            city: input.city,
+            datetime:
+              run.summary.weather_provenance.ist_hour_start || input.datetime,
+          }),
+      );
+      if (serial !== lastStations) return;
+      $("stations").replaceChildren();
+      for (const station of data.stations)
+        row(
+          $("stations"),
+          station.name + " Â· " + format(station.distance_km, 1) + " km",
+          format(station.value_ugm3) + " Âµg/mÂ³",
+        );
+      if (!data.stations.length)
+        $("stations").textContent =
+          "No same-hour nearby quality-OK readings available.";
+      if (map?.getSource("stations"))
+        map.getSource("stations").setData({
+          type: "FeatureCollection",
+          features: data.stations.map((s) => ({
+            type: "Feature",
+            properties: { name: s.name, value: s.value_ugm3 },
+            geometry: { type: "Point", coordinates: s.location },
+          })),
+        });
+    } catch (error) {
+      $("stations").textContent = "Observations unavailable: " + error.message;
+    }
+  }
+  async function show(run, { focus = false, updateSource = true } = {}) {
+    const serial = ++renderSerial;
+    ++lastStations;
+    visibleRun = run;
+    currentField = null;
+    context.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+    if (updateSource) {
+      sourceRun = run;
+      baseline = null;
+      setMode("source");
+    }
+    for (const id of [
+      "section-button",
+      "view-source",
+      "view-baseline",
+      "view-difference",
+    ])
+      $(id).disabled = false;
+    summary(run);
+    $("section-values").textContent =
+      "Load the stored vertical grid for this run.";
+    clearSection();
+    await mapReady;
+    const field = await grid(run);
+    if (serial !== renderSerial) return;
+    currentField = field;
+    if (!map) $("fallback-image").src = field.imageUrl;
+    else {
+      const coordinates = field.header.corners;
+      if (map.getSource("plume"))
+        map
+          .getSource("plume")
+          .updateImage({ url: field.imageUrl, coordinates });
+      else {
+        map.addSource("plume", {
+          type: "image",
+          url: field.imageUrl,
+          coordinates,
+        });
+        map.addLayer({
+          id: "plume",
+          type: "raster",
+          source: "plume",
+          paint: { "raster-opacity": 0.8, "raster-fade-duration": 0 },
+        });
+      }
+      const contours = field.header.contours || {
+        type: "FeatureCollection",
+        features: [],
+      };
+      if (map.getSource("contours"))
+        map.getSource("contours").setData(contours);
+      else {
+        map.addSource("contours", { type: "geojson", data: contours });
+        map.addLayer({
+          id: "contours",
+          type: "line",
+          source: "contours",
+          paint: {
+            "line-color": "#f5eacb",
+            "line-width": 1.2,
+            "line-opacity": 0.85,
+          },
+        });
+      }
+      if (!map.getSource("stations")) {
+        map.addSource("stations", {
+          type: "geojson",
+          data: { type: "FeatureCollection", features: [] },
+        });
+        map.addLayer({
+          id: "stations",
+          type: "circle",
+          source: "stations",
+          paint: {
+            "circle-radius": 4,
+            "circle-color": "#8cbbf1",
+            "circle-stroke-width": 1,
+            "circle-stroke-color": "#132535",
+          },
+        });
+      }
+      if (focus) {
+        const bounds = new maplibregl.LngLatBounds();
+        coordinates.forEach((p) => bounds.extend(p));
+        map.fitBounds(bounds, { padding: 30, duration: 0 });
+      }
+      map.setLayoutProperty(
+        "contours",
+        "visibility",
+        $("contour-toggle").checked ? "visible" : "none",
+      );
+    }
+    stations(run);
+    draw(performance.now());
+    window.vayuState = {
+      runId: run.run_id,
+      validationStatus: run.validation_status,
+      cacheSize: cache.size,
+      renderTimes: frameTimes,
+    };
+  }
+  function draw(now) {
+    if (!map || !currentField) return;
+    const started = performance.now();
+    const width = particleCanvas.clientWidth,
+      height = particleCanvas.clientHeight;
+    if (particleCanvas.width !== width || particleCanvas.height !== height) {
+      particleCanvas.width = width;
+      particleCanvas.height = height;
+    }
+    context.clearRect(0, 0, width, height);
+    const { header, values } = currentField,
+      [rows, cols] = header.shape;
+    const corners = header.corners.map((p) => map.project(p));
+    const phase = motion ? Math.sin(now / 1400) * 0.22 : 0;
+    let drawn = 0;
+    const active =
+      currentField.active ||
+      Array.from(values.keys()).filter((i) => values[i] > 1);
+    const stride = Math.max(1, Math.ceil(active.length / 1500));
+    for (let sample = 0; sample < active.length; sample += stride) {
+      const i = active[sample];
+      const x = ((i % cols) + 0.5 + phase) / cols,
+        y = (Math.floor(i / cols) + 0.5) / rows;
+      const px =
+        (1 - y) * ((1 - x) * corners[0].x + x * corners[1].x) +
+        y * ((1 - x) * corners[3].x + x * corners[2].x);
+      const py =
+        (1 - y) * ((1 - x) * corners[0].y + x * corners[1].y) +
+        y * ((1 - x) * corners[3].y + x * corners[2].y);
+      context.fillStyle = color(values[i]);
+      context.globalAlpha = 0.8;
+      context.beginPath();
+      context.arc(px, py, 1.8, 0, 2 * Math.PI);
+      context.fill();
+      drawn++;
+    }
+    context.globalAlpha = 1;
+    const duration = performance.now() - started;
+    frameTimes.push(duration);
+    if (frameTimes.length > 300) frameTimes.shift();
+    if (window.vayuState) {
+      window.vayuState.drawnParticles = drawn;
+      window.vayuState.renderTimes = frameTimes;
+    }
+  }
+  function animate(now) {
+    if (motion && now - lastDraw >= 100) {
+      draw(now);
+      lastDraw = now;
+    }
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+  if (map) map.on("move", () => draw(performance.now()));
+  function setMode(mode) {
+    if (mode === "source" && sourceRun)
+      $("comparison-note").textContent = sourceRun.summary.label;
+    for (const id of ["source", "baseline", "difference"]) {
+      $("view-" + id).classList.toggle("active", id === mode);
+      $("view-" + id).setAttribute("aria-pressed", String(id === mode));
+    }
+  }
+  async function compare(mode) {
+    if (!sourceRun || !savedInputs) return;
+    try {
+      if (mode === "source") {
+        await show(sourceRun, { updateSource: false });
+        setMode(mode);
+        return;
+      }
+      if (!baseline) {
+        say("Storing the source-removed runâ€¦");
+        const input = structuredClone(savedInputs);
+        input.datetime =
+          sourceRun.summary.weather_provenance.ist_hour_start || input.datetime;
+        input.sources = input.sources.map((s) => ({ ...s, emission_gs: 0 }));
+        baseline = await api("/api/vayusim/run/", input);
+        const weather = sourceRun.summary.weather;
+        if (
+          Object.keys(baseline.summary.weather).length !==
+            Object.keys(weather).length ||
+          Object.entries(weather).some(
+            ([key, value]) => baseline.summary.weather[key] !== value,
+          )
+        ) {
+          baseline = null;
+          throw new Error(
+            "Weather snapshot changed; source comparison unavailable",
+          );
+        }
+      }
+      const [before, after] = await Promise.all([
+        grid(sourceRun),
+        grid(baseline),
+      ]);
+      if (
+        after.values.some((v) => v !== 0) ||
+        before.values.length !== after.values.length
+      )
+        throw new Error("Source-removed grid is not a matching zero field");
+      await show(mode === "baseline" ? baseline : sourceRun, {
+        updateSource: false,
+      });
+      if (mode === "difference")
+        currentField = {
+          header: before.header,
+          values: Float32Array.from(
+            before.values,
+            (v, i) => v - after.values[i],
+          ),
+        };
+      setMode(mode);
+      $("comparison-note").textContent =
+        "modelled increment from these sources only Â· stored runs " +
+        sourceRun.run_id +
+        " and " +
+        baseline.run_id +
+        (mode === "difference" ? " Â· source minus source-removed grid" : "");
+      say(
+        "Comparison uses two stored fields. Nearby measured totals remain separate.",
+      );
+    } catch (error) {
+      say(error.message);
+    }
+  }
+  async function selectHour(index) {
+    const run = day[index];
+    $("timeline").value = index;
+    $("timeline-label").textContent =
+      run.datetime +
+      (run.available
+        ? " Â· " + statusText(run)
+        : " Â· unavailable: " + run.reason);
+    if (!run.available) {
+      renderSerial++;
+      currentField = null;
+      context.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+      if (map?.getLayer("plume"))
+        map.setLayoutProperty("plume", "visibility", "none");
+      if (map?.getLayer("contours"))
+        map.setLayoutProperty("contours", "visibility", "none");
+      $("fallback-image").removeAttribute("src");
+      visibleRun = null;
+      ++lastStations;
+      sourceRun = null;
+      baseline = null;
+      for (const id of [
+        "scene-validation",
+        "summary-validation",
+        "day-validation",
+      ])
+        $(id).textContent = "Unavailable hour";
+      $("peak").textContent = "Unavailable";
+      for (const id of [
+        "summary-stats",
+        "population",
+        "flags",
+        "stations",
+        "source-notes",
+      ])
+        $(id).replaceChildren();
+      $("support").textContent = "No field or exposure estimate for this hour.";
+      $("scene-title").textContent = run.datetime + " Â· unavailable";
+      $("wind-detail").textContent = "No weather field shown for this hour";
+      $("grid-detail").textContent = "No grid available";
+      window.vayuState = {
+        runId: null,
+        validationStatus: null,
+        cacheSize: cache.size,
+        renderTimes: frameTimes,
+      };
+      for (const id of ["export-link", "share-link", "grid-link"]) {
+        $(id).href = "#";
+        $(id).setAttribute("aria-disabled", "true");
+      }
+      for (const id of [
+        "section-button",
+        "view-source",
+        "view-baseline",
+        "view-difference",
+      ])
+        $(id).disabled = true;
+      if (map?.getSource("stations"))
+        map
+          .getSource("stations")
+          .setData({ type: "FeatureCollection", features: [] });
+      clearSection();
+      say("No field for this hour. No zero has been substituted.");
+      return;
+    }
+    if (map?.getLayer("plume"))
+      map.setLayoutProperty("plume", "visibility", "visible");
+    await show(run);
+    say("Stored hourly frame loaded Â· " + statusText(run));
+  }
+  function stopPlay() {
+    clearInterval(playTimer);
+    playTimer = null;
+    $("play-button").textContent = "Play";
+    $("play-button").setAttribute("aria-pressed", "false");
+  }
+  async function loadDay() {
+    if (!savedInputs || savedInputs.weather_mode !== "real") {
+      say("Day mode requires archived hourly weather.");
+      return;
+    }
+    stopPlay();
+    $("day-button").disabled = true;
+    try {
+      say("Computing or reopening the 24 stored hourly runsâ€¦");
+      const input = structuredClone(savedInputs);
+      input.datetime =
+        $("date-hour").value +
+        ($("date-hour").value.length === 16 ? ":00" : "") +
+        "+05:30";
+      const result = await api("/api/vayusim/day/", input);
+      day = result.hours;
+      $("timeline").disabled = false;
+      let next = 0,
+        complete = 0;
+      // At most two artifact requests in flight; OSM tiles are never prefetched.
+      const worker = async () => {
+        while (next < day.length) {
+          const item = day[next++];
+          if (item.available) {
+            await grid(item);
+            complete++;
+            say(
+              "Prefetching stored fields: " +
+                complete +
+                " available hours cached.",
+            );
+          }
+        }
+      };
+      await Promise.all([worker(), worker()]);
+      $("play-button").disabled = false;
+      await selectHour(
+        Math.max(
+          0,
+          day.findIndex((h) => h.available),
+        ),
+      );
+      say(
+        "Day ready Â· " +
+          complete +
+          " available hourly fields cached. Missing hours stay missing.",
+      );
+      window.vayuDay = { available: complete, cacheSize: cache.size };
+    } catch (error) {
+      say("Day unavailable: " + error.message);
+    } finally {
+      $("day-button").disabled = false;
+    }
+  }
+  function clearSection() {
+    const c = $("section-canvas"),
+      ctx = c.getContext("2d");
+    ctx.clearRect(0, 0, c.width, c.height);
+  }
+  async function section() {
+    if (!visibleRun) return;
+    const run = visibleRun;
+    $("section-button").disabled = true;
+    try {
+      say("Opening or storing the supplementary vertical gridâ€¦");
+      let response = await fetch(run.section_url);
+      let data;
+      if (response.status === 404) data = await api(run.section_url, {});
+      else {
+        if (!response.ok) throw new Error("Vertical grid unavailable");
+        data = await response.json();
+      }
+      if (visibleRun.run_id !== run.run_id) return;
+      const canvas = $("section-canvas"),
+        ctx = canvas.getContext("2d");
+      canvas.width = canvas.clientWidth;
+      canvas.height = 210;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const left = 42,
+        top = 12,
+        width = canvas.width - 54,
+        height = 162;
+      const rows = data.height_m.length,
+        cols = data.distance_m.length;
+      for (let r = 0; r < rows; r++)
+        for (let c = 0; c < cols; c++) {
+          const value = data.values_ugm3[r][c];
+          if (value <= 1) continue;
+          ctx.fillStyle = color(value);
+          ctx.fillRect(
+            left + (c * width) / cols,
+            top + ((rows - 1 - r) * height) / rows,
+            Math.ceil(width / cols),
+            Math.ceil(height / rows),
+          );
+        }
+      ctx.fillStyle =
+        $("vayu").dataset.theme === "light" ? "#163d32" : "#c1d3ca";
+      ctx.font = "10px Segoe UI";
+      ctx.fillText(format(data.height_m.at(-1), 0) + " m", 0, 16);
+      ctx.fillText("0 m", 5, top + height);
+      ctx.fillText("0 m", left, 198);
+      ctx.fillText(
+        format(data.distance_m.at(-1), 0) + " m downwind",
+        Math.max(left, canvas.width - 130),
+        198,
+      );
+      $("section-values").textContent =
+        statusText(data) +
+        " Â· " +
+        data.label +
+        " Â· origin " +
+        data.origin.map((v) => format(v, 5)).join(", ") +
+        " Â· " +
+        data.height_m.length +
+        " heights Ã— " +
+        data.distance_m.length +
+        " distances. All retained sources contribute; transect starts at first source.";
+      say("Vertical cross-section read from the stored artifact.");
+    } catch (error) {
+      say(error.message);
+    } finally {
+      $("section-button").disabled = false;
+    }
+  }
+  $("preset").addEventListener("change", family);
+  $("weather-mode").addEventListener("change", weatherFields);
+  $("city").addEventListener("change", () => {
+    place(city().location);
+    map?.flyTo({ center: city().location, zoom: 11, duration: 0 });
+    say("City selected. Set assumptions and run to update the field.");
+  });
+  $("vayu-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    stopPlay();
+    $("run-button").disabled = true;
+    try {
+      const body = payload();
+      say("Computing dispersion and population footprintâ€¦");
+      const run = await api("/api/vayusim/run/", body);
+      savedInputs = body;
+      await show(run, { focus: true });
+      say(
+        (run.cached ? "Identical stored run reopened" : "New run stored") +
+          " Â· " +
+          statusText(run),
+      );
+    } catch (error) {
+      say("Scenario unavailable: " + error.message);
+    } finally {
+      $("run-button").disabled = false;
+    }
+  });
+  for (const mode of ["source", "baseline", "difference"])
+    $("view-" + mode).addEventListener("click", () => compare(mode));
+  $("day-button").addEventListener("click", loadDay);
+  $("timeline").addEventListener("input", () => {
+    stopPlay();
+    selectHour(Number($("timeline").value)).catch((e) => say(e.message));
+  });
+  $("play-button").addEventListener("click", () => {
+    if (playTimer) {
+      stopPlay();
+      return;
+    }
+    $("play-button").textContent = "Pause";
+    $("play-button").setAttribute("aria-pressed", "true");
+    let busy = false;
+    playTimer = setInterval(async () => {
+      if (busy) return;
+      busy = true;
+      try {
+        await selectHour((Number($("timeline").value) + 1) % day.length);
+      } catch (e) {
+        say(e.message);
+        stopPlay();
+      } finally {
+        busy = false;
+      }
+    }, 1000);
+  });
+  $("section-button").addEventListener("click", section);
+  $("contour-toggle").addEventListener("change", () => {
+    if (map?.getLayer("contours"))
+      map.setLayoutProperty(
+        "contours",
+        "visibility",
+        $("contour-toggle").checked ? "visible" : "none",
+      );
+  });
+  $("motion-toggle").textContent = motion
+    ? "Pause particles"
+    : "Show particles";
+  $("motion-toggle").setAttribute("aria-pressed", String(motion));
+  $("motion-toggle").addEventListener("click", () => {
+    motion = !motion;
+    $("motion-toggle").textContent = motion
+      ? "Pause particles"
+      : "Show particles";
+    $("motion-toggle").setAttribute("aria-pressed", String(motion));
+    draw(performance.now());
+  });
+  $("theme-toggle").addEventListener("click", () => {
+    const light = $("vayu").dataset.theme !== "light";
+    $("vayu").dataset.theme = light ? "light" : "dark";
+    $("theme-toggle").textContent = light ? "Dark mode" : "Light mode";
+    $("theme-toggle").setAttribute("aria-pressed", String(light));
+    if (map?.isStyleLoaded())
+      map.setPaintProperty(
+        "basemap",
+        "raster-brightness-max",
+        light ? 1 : 0.52,
+      );
+  });
+  (async () => {
+    try {
+      const data = await api("/api/vayusim/presets/");
+      presets = [
+        ...["point", "area", "line"].map((type) => ({
+          id: "stored-" + type,
+          name: "Custom / stored " + type + " source",
+          type,
+          citations: [],
+          note: "Explicit source assumptions. No facility family or source-backed default is inferred. Select a cited family below for its scope.",
+        })),
+        ...data.presets,
+      ];
+      for (const preset of presets) {
+        const o = document.createElement("option");
+        o.value = preset.id;
+        o.textContent = preset.name;
+        $("preset").append(o);
+      }
+      if (initial) {
+        hydrate(initial.inputs);
+        await show(initial, { focus: true });
+        say("Stored run " + initial.run_id + " Â· " + statusText(initial));
+      } else {
+        place(city().location);
+        family();
+        weatherFields();
+        say("Enter explicit source parameters and choose an hour.");
+      }
+    } catch (error) {
+      say("Could not load stored scenario: " + error.message);
+    }
+  })();
+})();
+body:has(#vayu) {
+  background: #0c151b;
+  color: #e5eee9;
+}
+body:has(#vayu) .page-container {
+  max-width: 1800px;
+  padding-top: 32px;
+}
+body:has(#vayu) .site-header {
+  background: #111e24;
+  border-color: #293a40;
+}
+body:has(#vayu) .brand,
+body:has(#vayu) .primary-nav a {
+  color: #dbe8e0;
+}
+body:has(#vayu) .site-footer {
+  border-color: #293a40;
+  color: #a9bbb3;
+}
+body:has(#vayu) .site-footer a {
+  color: #b4d9c4;
+}
+#vayu {
+  --surface: #152229;
+  --raised: #1c2b32;
+  --border: #2b3d43;
+  --text: #e6efea;
+  --soft: #a9bbb5;
+  --accent: #b4ddbc;
+  --warning: #ffd38e;
+  color: var(--text);
+}
+#vayu[data-theme="light"] {
+  --surface: #f9fcf8;
+  --raised: #e8eee6;
+  --border: #cbd8ca;
+  --text: #163d32;
+  --soft: #53675c;
+  --accent: #175d45;
+  --warning: #6c4100;
+  background: #f0f5ec;
+  border-radius: 16px;
+  padding: 20px;
+}
+#vayu * {
+  min-width: 0;
+}
+#vayu [hidden] {
+  display: none !important;
+}
+#vayu a {
+  color: var(--accent);
+}
+#vayu p {
+  margin-bottom: 12px;
+}
+#vayu h2 {
+  font-size: 26px;
+  letter-spacing: -0.6px;
+}
+#vayu h3 {
+  font-size: 14px;
+  margin: 24px 0 10px;
+}
+#vayu .eyebrow,
+#vayu .section-label {
+  color: var(--soft);
+  font-size: 10px;
+  letter-spacing: 1.7px;
+  font-weight: 600;
+}
+#vayu .v-help {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+#vayu button,
+#vayu input,
+#vayu select {
+  font: inherit;
+}
+#vayu button:focus-visible,
+#vayu a:focus-visible,
+#vayu input:focus-visible,
+#vayu select:focus-visible {
+  outline: 3px solid #e5a84c;
+  outline-offset: 3px;
+}
+.vayu-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin: 4px 0 26px;
+}
+.vayu-heading h1 {
+  font-weight: 450;
+  font-size: clamp(38px, 4vw, 62px);
+  letter-spacing: -2.4px;
+  margin: 8px 0 10px;
+}
+.vayu-heading > div > p:last-child {
+  color: var(--soft);
+  font-size: 16px;
+}
+.v-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--accent);
+  color: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  padding: 11px 15px;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+}
+.v-button.secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+.example-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.example-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 8px;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px 17px;
+  background: var(--surface);
+}
+.example-card > span:first-child {
+  font-size: 15px;
+  color: var(--text);
+}
+.example-card small {
+  font-size: 10px;
+  color: var(--soft);
+  grid-row: 2;
+}
+.example-card small strong {
+  display: none;
+}
+.example-card .branch-label {
+  grid-column: 2;
+  grid-row: 1/3;
+  align-self: center;
+}
+#vayu .branch-label {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid #806344;
+  border-radius: 5px;
+  padding: 4px 7px;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: 0.3px;
+  color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 6%, transparent);
+  white-space: normal;
+}
+.vayu-workspace {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 240px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.vayu-controls {
+  padding: 21px 19px;
+  border-right: 1px solid var(--border);
+}
+.section-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+#vayu label {
+  display: block;
+  font-size: 11px;
+  color: var(--soft);
+  margin: 14px 0 5px;
+}
+#vayu input:not([type="checkbox"]):not([type="range"]),
+#vayu select {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--raised);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 9px 8px;
+  font-size: 12px;
+  color-scheme: dark;
+}
+#vayu[data-theme="light"] input,
+#vayu[data-theme="light"] select {
+  color-scheme: light;
+}
+#vayu details {
+  padding: 13px 0 6px;
+  border-block: 1px solid var(--border);
+  margin: 14px 0;
+  font-size: 12px;
+}
+#vayu details summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+.v-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+#vayu fieldset {
+  border: 1px solid var(--border);
+  padding: 9px;
+  margin: 12px 0;
+}
+#run-button {
+  width: 100%;
+  margin-top: 12px;
+}
+.vayu-stage {
+  padding: 0 0 12px;
+  overflow: hidden;
+}
+.stage-top {
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 17px;
+  font-size: 12px;
+}
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 8px;
+}
+.map-frame {
+  position: relative;
+  height: 485px;
+  background: #111f29;
+  overflow: hidden;
+}
+#vayu-map,
+#plume-canvas,
+#fallback-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#plume-canvas {
+  pointer-events: none;
+}
+.map-title {
+  position: absolute;
+  left: 22px;
+  top: 24px;
+  pointer-events: none;
+  background: #0b171edb;
+  padding: 13px 17px;
+  border-radius: 8px;
+  color: #fff;
+  max-width: 75%;
+}
+.map-title p:not(.eyebrow) {
+  font-size: 21px;
+  letter-spacing: -0.6px;
+  margin: 0 !important;
+}
+.map-title small {
+  color: #c1cec9;
+  font-size: 10px;
+}
+.map-bottom {
+  position: absolute;
+  bottom: 28px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  font-size: 10px;
+}
+.map-bottom > span,
+.map-button {
+  background: #101e26e8;
+  border: 1px solid #485953;
+  border-radius: 5px;
+  padding: 8px;
+  color: #dce9df;
+  pointer-events: auto;
+}
+.map-button {
+  cursor: pointer;
+}
+.map-crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  color: #fff;
+  font-size: 26px;
+  opacity: 0.6;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+#fallback-image {
+  width: 100%;
+  height: 85%;
+  object-fit: contain;
+}
+#fallback-map p {
+  font-size: 12px;
+  text-align: center;
+  padding: 8px;
+}
+.stage-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 15px 3px;
+  flex-wrap: wrap;
+  font-size: 11px;
+}
+.stage-tools > div {
+  display: flex;
+  gap: 2px;
+  background: var(--raised);
+  border-radius: 5px;
+  padding: 3px;
+}
+.stage-tools button {
+  border: 0;
+  background: transparent;
+  color: var(--soft);
+  padding: 7px;
+  font-size: 10px;
+  border-radius: 4px;
+}
+.stage-tools button.active {
+  color: var(--surface);
+  background: var(--accent);
+}
+#vayu .stage-tools label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  font-size: 10px;
+}
+.stage-tools a {
+  font-size: 11px;
+}
+#comparison-note {
+  margin: 7px 17px 12px;
+}
+.timeline {
+  margin: 0 17px;
+  padding: 15px 0;
+  border-block: 1px solid var(--border);
+}
+.timeline-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.timeline-heading > div {
+  flex: 1;
+}
+.timeline-heading p {
+  font-size: 10px;
+  color: var(--soft);
+  margin: 2px 0 0 !important;
+}
+.timeline-heading .section-label {
+  margin: 0;
+}
+.timeline-heading .v-button {
+  padding: 7px 9px;
+  font-size: 10px;
+}
+#vayu #timeline {
+  width: 100%;
+  accent-color: #b4ddbc;
+  margin: 9px 0;
+}
+.timeline-ends {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  color: var(--soft);
+  gap: 10px;
+}
+.palette {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 17px;
+  font-size: 9px;
+  color: var(--soft);
+}
+.palette span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.palette i {
+  display: inline-block;
+  width: 12px;
+  height: 6px;
+  background: var(--category);
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+.palette-note {
+  margin: 0 17px !important;
+  font-size: 10px !important;
+}
+.vayu-summary {
+  padding: 22px 19px;
+  border-left: 1px solid var(--border);
+}
+#vayu #peak {
+  font-size: 42px;
+  font-weight: 450;
+  letter-spacing: -1.5px;
+  margin: 20px 0;
+}
+#peak small {
+  display: block;
+  color: var(--soft);
+  font-size: 11px;
+  letter-spacing: 0;
+  margin-top: 5px;
+}
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+}
+.stat-row span {
+  color: var(--soft);
+}
+.stat-row strong {
+  font-weight: 500;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+#flags {
+  padding-left: 14px;
+  font-size: 11px;
+  color: var(--warning);
+}
+#flags li {
+  margin-bottom: 8px;
+}
+.vayu-summary > a {
+  display: block;
+  font-size: 11px;
+  margin-top: 12px;
+}
+.vayu-bottom {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
+  margin-top: 20px;
+}
+.v-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+.v-panel .section-label {
+  margin-bottom: 9px;
+}
+#section-canvas {
+  display: block;
+  width: 100%;
+  height: 210px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--raised);
+}
+#stations {
+  max-height: 240px;
+  overflow: auto;
+}
+.v-limits {
+  padding: 26px 0 2px;
+  margin-top: 10px;
+}
+.v-limits > div {
+  display: flex;
+  gap: 12px 30px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text);
+  margin-bottom: 15px;
+}
+.v-limits > div > span:before {
+  content: "â†³";
+  color: var(--accent);
+  margin-right: 7px;
+}
+.vayu-marker {
+  width: 17px;
+  height: 17px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #153f30;
+  box-shadow: 0 0 0 8px #b4ddbc33;
+}
+.maplibregl-ctrl-attrib {
+  font-size: 9px !important;
+}
+@media (min-width: 1600px) {
+  .map-frame {
+    height: 560px;
+  }
+}
+@media (max-width: 1200px) {
+  .vayu-workspace {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .vayu-summary {
+    grid-column: 1/-1;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 26px;
+  }
+  .vayu-summary > .section-label,
+  .vayu-summary > #summary-validation,
+  .vayu-summary > #peak {
+    grid-column: 1/-1;
+  }
+  .example-card {
+    grid-template-columns: 1fr;
+  }
+  .example-card .branch-label {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .map-frame {
+    height: 500px;
+  }
+}
+@media (max-width: 700px) {
+  body:has(#vayu) .page-container {
+    padding: 24px 16px;
+  }
+  #vayu[data-theme="light"] {
+    padding: 12px;
+  }
+  .vayu-heading {
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .vayu-heading .v-button {
+    font-size: 10px;
+    padding: 8px;
+    white-space: nowrap;
+  }
+  .vayu-heading h1 {
+    font-size: 42px;
+  }
+  .vayu-heading > div > p:last-child {
+    font-size: 13px;
+  }
+  .example-strip {
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+  .example-card {
+    padding: 10px 8px;
+    gap: 6px;
+  }
+  .example-card > span:first-child {
+    font-size: 12px;
+  }
+  .example-card small {
+    font-size: 9px;
+  }
+  #vayu .example-card .branch-label {
+    font-size: 8px;
+    padding: 3px 4px;
+  }
+  .vayu-workspace {
+    display: flex;
+    flex-direction: column;
+  }
+  .vayu-controls {
+    order: 2;
+    border-right: 0;
+    border-top: 1px solid var(--border);
+    padding: 18px;
+  }
+  .vayu-stage {
+    order: 1;
+  }
+  .vayu-summary {
+    order: 3;
+    display: block;
+    padding: 20px;
+  }
+  .stage-top {
+    padding: 12px;
+    font-size: 11px;
+  }
+  .map-frame {
+    height: 440px;
+  }
+  .map-title {
+    left: 12px;
+    top: 16px;
+    padding: 11px;
+    max-width: 80%;
+  }
+  .map-title p:not(.eyebrow) {
+    font-size: 18px;
+  }
+  .map-bottom {
+    left: 10px;
+    right: 10px;
+    bottom: 25px;
+    align-items: flex-end;
+  }
+  .map-bottom > span {
+    max-width: 65%;
+  }
+  .stage-tools {
+    gap: 10px;
+    padding: 12px;
+  }
+  .timeline {
+    margin: 0 12px;
+  }
+  .timeline-heading {
+    flex-wrap: wrap;
+  }
+  .vayu-bottom {
+    grid-template-columns: 1fr;
+  }
+  .v-panel {
+    padding: 18px;
+  }
+  .v-limits {
+    padding-top: 18px;
+  }
+  .palette {
+    margin: 14px 12px;
+    font-size: 8px;
+    gap: 7px;
+  }
+  .timeline-ends {
+    font-size: 9px;
+  }
+  .vayu-summary h3 {
+    margin-top: 20px;
+  }
+  #vayu .vayu-summary .stat-row {
+    font-size: 12px;
+  }
+  #vayu .branch-label {
+    flex-shrink: 0;
+  }
+  .maplibregl-ctrl-top-right {
+    top: 105px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #vayu * {
+    scroll-behavior: auto !important;
+  }
+}
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 006-bridge-targets (2026-10-16T14:26:27.4349221+05:30; exit 0)</summary>
+
+```powershell
+rg -n 'async function show|async function compare|function setMode|async function selectHour|async function loadDay|async function section|async function grid|section_url' apps/vayusim/static/vayusim/cinematic.js
+Get-Content apps/vayusim/static/vayusim/cinematic.js -Encoding UTF8 | Select-Object -Skip 460 -First 340
+Get-Content apps/vayusim/volume.py -Encoding UTF8 | Select-Object -Skip 110 -First 125
+Get-Content apps/vayusim/physics/coordinates.py -Encoding UTF8 -ErrorAction SilentlyContinue
+```
+
+```text
+369:  async function grid(run) {
+539:  async function show(run, { focus = false, updateSource = true } = {}) {
+695:  function setMode(mode) {
+703:  async function compare(mode) {
+766:  async function selectHour(index) {
+842:  async function loadDay() {
+901:  async function section() {
+907:      let response = await fetch(run.section_url);
+909:      if (response.status === 404) data = await api(run.section_url, {});
+      $("support").textContent =
+        "Known population support: " +
+        format(100 * s.exposure.population_support_fraction, 1) +
+        "% of grid area. Modelled footprint only; unknown cells excluded.";
+    } else {
+      $("population").textContent = "Unavailable";
+      $("support").textContent = s.exposure.reason;
+    }
+    $("flags").replaceChildren();
+    for (const flag of run.flags) {
+      const li = document.createElement("li");
+      li.textContent = flag;
+      $("flags").append(li);
+    }
+    if (!run.flags.length) $("flags").textContent = "No flags returned.";
+    $("source-notes").textContent = run.interpretation.sources
+      .map((s) => s.label + ": " + s.assumptions)
+      .join(" · ");
+    $("all-limits").textContent = run.limitations.join(" · ");
+    $("contour-values").textContent =
+      "Contours (µg/m³): " + s.thresholds.map((v) => format(v)).join(" · ");
+    const resolution = Math.hypot(s.grid.affine[0], s.grid.affine[3]);
+    $("grid-detail").textContent =
+      format((s.grid.shape[1] * resolution) / 1000) +
+      " km field · " +
+      format(resolution, 0) +
+      " m cells · receptor " +
+      format(s.grid.receptor_height_m) +
+      " m";
+    $("wind-detail").textContent =
+      "Wind FROM " +
+      format(s.weather.wind_direction_deg, 0) +
+      "° · " +
+      format(s.weather.wind_speed_ms) +
+      " m/s · " +
+      s.weather_provenance.mode +
+      " weather";
+    $("export-link").href = run.export_url;
+    $("export-link").removeAttribute("aria-disabled");
+    $("share-link").href = "/vayusim/?scenario=" + run.scenario_slug;
+    $("grid-link").href = run.grid_header_url;
+  }
+  async function stations(run) {
+    const serial = ++lastStations;
+    try {
+      const input = savedInputs;
+      const data = await api(
+        "/api/vayusim/stations/?" +
+          new URLSearchParams({
+            city: input.city,
+            datetime:
+              run.summary.weather_provenance.ist_hour_start || input.datetime,
+          }),
+      );
+      if (serial !== lastStations) return;
+      $("stations").replaceChildren();
+      for (const station of data.stations)
+        row(
+          $("stations"),
+          station.name + " · " + format(station.distance_km, 1) + " km",
+          format(station.value_ugm3) + " µg/m³",
+        );
+      if (!data.stations.length)
+        $("stations").textContent =
+          "No same-hour nearby quality-OK readings available.";
+      if (map?.getSource("stations"))
+        map.getSource("stations").setData({
+          type: "FeatureCollection",
+          features: data.stations.map((s) => ({
+            type: "Feature",
+            properties: { name: s.name, value: s.value_ugm3 },
+            geometry: { type: "Point", coordinates: s.location },
+          })),
+        });
+    } catch (error) {
+      $("stations").textContent = "Observations unavailable: " + error.message;
+    }
+  }
+  async function show(run, { focus = false, updateSource = true } = {}) {
+    const serial = ++renderSerial;
+    ++lastStations;
+    visibleRun = run;
+    currentField = null;
+    context.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+    if (updateSource) {
+      sourceRun = run;
+      baseline = null;
+      setMode("source");
+    }
+    for (const id of [
+      "section-button",
+      "view-source",
+      "view-baseline",
+      "view-difference",
+    ])
+      $(id).disabled = false;
+    summary(run);
+    $("section-values").textContent =
+      "Load the stored vertical grid for this run.";
+    clearSection();
+    await mapReady;
+    const field = await grid(run);
+    if (serial !== renderSerial) return;
+    currentField = field;
+    if (!map) $("fallback-image").src = field.imageUrl;
+    else {
+      const coordinates = field.header.corners;
+      if (map.getSource("plume"))
+        map
+          .getSource("plume")
+          .updateImage({ url: field.imageUrl, coordinates });
+      else {
+        map.addSource("plume", {
+          type: "image",
+          url: field.imageUrl,
+          coordinates,
+        });
+        map.addLayer({
+          id: "plume",
+          type: "raster",
+          source: "plume",
+          paint: { "raster-opacity": 0.8, "raster-fade-duration": 0 },
+        });
+      }
+      const contours = field.header.contours || {
+        type: "FeatureCollection",
+        features: [],
+      };
+      if (map.getSource("contours"))
+        map.getSource("contours").setData(contours);
+      else {
+        map.addSource("contours", { type: "geojson", data: contours });
+        map.addLayer({
+          id: "contours",
+          type: "line",
+          source: "contours",
+          paint: {
+            "line-color": "#f5eacb",
+            "line-width": 1.2,
+            "line-opacity": 0.85,
+          },
+        });
+      }
+      if (!map.getSource("stations")) {
+        map.addSource("stations", {
+          type: "geojson",
+          data: { type: "FeatureCollection", features: [] },
+        });
+        map.addLayer({
+          id: "stations",
+          type: "circle",
+          source: "stations",
+          paint: {
+            "circle-radius": 4,
+            "circle-color": "#8cbbf1",
+            "circle-stroke-width": 1,
+            "circle-stroke-color": "#132535",
+          },
+        });
+      }
+      if (focus) {
+        const bounds = new maplibregl.LngLatBounds();
+        coordinates.forEach((p) => bounds.extend(p));
+        map.fitBounds(bounds, { padding: 30, duration: 0 });
+      }
+      map.setLayoutProperty(
+        "contours",
+        "visibility",
+        $("contour-toggle").checked ? "visible" : "none",
+      );
+    }
+    stations(run);
+    draw(performance.now());
+    window.vayuState = {
+      runId: run.run_id,
+      validationStatus: run.validation_status,
+      cacheSize: cache.size,
+      renderTimes: frameTimes,
+    };
+  }
+  function draw(now) {
+    if (!map || !currentField) return;
+    const started = performance.now();
+    const width = particleCanvas.clientWidth,
+      height = particleCanvas.clientHeight;
+    if (particleCanvas.width !== width || particleCanvas.height !== height) {
+      particleCanvas.width = width;
+      particleCanvas.height = height;
+    }
+    context.clearRect(0, 0, width, height);
+    const { header, values } = currentField,
+      [rows, cols] = header.shape;
+    const corners = header.corners.map((p) => map.project(p));
+    const phase = motion ? Math.sin(now / 1400) * 0.22 : 0;
+    let drawn = 0;
+    const active =
+      currentField.active ||
+      Array.from(values.keys()).filter((i) => values[i] > 1);
+    const stride = Math.max(1, Math.ceil(active.length / 1500));
+    for (let sample = 0; sample < active.length; sample += stride) {
+      const i = active[sample];
+      const x = ((i % cols) + 0.5 + phase) / cols,
+        y = (Math.floor(i / cols) + 0.5) / rows;
+      const px =
+        (1 - y) * ((1 - x) * corners[0].x + x * corners[1].x) +
+        y * ((1 - x) * corners[3].x + x * corners[2].x);
+      const py =
+        (1 - y) * ((1 - x) * corners[0].y + x * corners[1].y) +
+        y * ((1 - x) * corners[3].y + x * corners[2].y);
+      context.fillStyle = color(values[i]);
+      context.globalAlpha = 0.8;
+      context.beginPath();
+      context.arc(px, py, 1.8, 0, 2 * Math.PI);
+      context.fill();
+      drawn++;
+    }
+    context.globalAlpha = 1;
+    const duration = performance.now() - started;
+    frameTimes.push(duration);
+    if (frameTimes.length > 300) frameTimes.shift();
+    if (window.vayuState) {
+      window.vayuState.drawnParticles = drawn;
+      window.vayuState.renderTimes = frameTimes;
+    }
+  }
+  function animate(now) {
+    if (motion && now - lastDraw >= 100) {
+      draw(now);
+      lastDraw = now;
+    }
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+  if (map) map.on("move", () => draw(performance.now()));
+  function setMode(mode) {
+    if (mode === "source" && sourceRun)
+      $("comparison-note").textContent = sourceRun.summary.label;
+    for (const id of ["source", "baseline", "difference"]) {
+      $("view-" + id).classList.toggle("active", id === mode);
+      $("view-" + id).setAttribute("aria-pressed", String(id === mode));
+    }
+  }
+  async function compare(mode) {
+    if (!sourceRun || !savedInputs) return;
+    try {
+      if (mode === "source") {
+        await show(sourceRun, { updateSource: false });
+        setMode(mode);
+        return;
+      }
+      if (!baseline) {
+        say("Storing the source-removed run…");
+        const input = structuredClone(savedInputs);
+        input.datetime =
+          sourceRun.summary.weather_provenance.ist_hour_start || input.datetime;
+        input.sources = input.sources.map((s) => ({ ...s, emission_gs: 0 }));
+        baseline = await api("/api/vayusim/run/", input);
+        const weather = sourceRun.summary.weather;
+        if (
+          Object.keys(baseline.summary.weather).length !==
+            Object.keys(weather).length ||
+          Object.entries(weather).some(
+            ([key, value]) => baseline.summary.weather[key] !== value,
+          )
+        ) {
+          baseline = null;
+          throw new Error(
+            "Weather snapshot changed; source comparison unavailable",
+          );
+        }
+      }
+      const [before, after] = await Promise.all([
+        grid(sourceRun),
+        grid(baseline),
+      ]);
+      if (
+        after.values.some((v) => v !== 0) ||
+        before.values.length !== after.values.length
+      )
+        throw new Error("Source-removed grid is not a matching zero field");
+      await show(mode === "baseline" ? baseline : sourceRun, {
+        updateSource: false,
+      });
+      if (mode === "difference")
+        currentField = {
+          header: before.header,
+          values: Float32Array.from(
+            before.values,
+            (v, i) => v - after.values[i],
+          ),
+        };
+      setMode(mode);
+      $("comparison-note").textContent =
+        "modelled increment from these sources only · stored runs " +
+        sourceRun.run_id +
+        " and " +
+        baseline.run_id +
+        (mode === "difference" ? " · source minus source-removed grid" : "");
+      say(
+        "Comparison uses two stored fields. Nearby measured totals remain separate.",
+      );
+    } catch (error) {
+      say(error.message);
+    }
+  }
+  async function selectHour(index) {
+    const run = day[index];
+    $("timeline").value = index;
+    $("timeline-label").textContent =
+      run.datetime +
+      (run.available
+        ? " · " + statusText(run)
+        : " · unavailable: " + run.reason);
+    if (!run.available) {
+      renderSerial++;
+      currentField = null;
+      context.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+      if (map?.getLayer("plume"))
+        map.setLayoutProperty("plume", "visibility", "none");
+      if (map?.getLayer("contours"))
+        map.setLayoutProperty("contours", "visibility", "none");
+      $("fallback-image").removeAttribute("src");
+      visibleRun = null;
+      ++lastStations;
+      sourceRun = null;
+      baseline = null;
+      for (const id of [
+        "scene-validation",
+        "summary-validation",
+        "day-validation",
+      ])
+        $(id).textContent = "Unavailable hour";
+      $("peak").textContent = "Unavailable";
+      for (const id of [
+        "summary-stats",
+        "population",
+        "flags",
+        "stations",
+        "source-notes",
+      ])
+            "sampling_note": "3D XY sampling is capped at 100 cells per side; "
+            "volume peaks can differ from the unchanged native ground grid.",
+            "flags": sorted(flags),
+            "limitations": run.summary["limitations"],
+            "binary_url": f"/api/vayusim/runs/{run.pk}/volume.bin",
+            "binary_sha256": hashlib.sha256(binary).hexdigest(),
+            "bytes": len(binary),
+        }
+        header_path.parent.mkdir(parents=True, exist_ok=True)
+        binary_temp = binary_path.with_suffix(".tmp")
+        binary_temp.write_bytes(binary)
+        binary_temp.replace(binary_path)
+        header_temp = header_path.with_suffix(".tmp")
+        header_temp.write_text(json.dumps(header, allow_nan=False), encoding="utf-8")
+        header_temp.replace(header_path)
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 007-coordinate-contract (2026-10-16T14:26:34.5286505+05:30; exit 0)</summary>
+
+```powershell
+Get-Content apps/vayusim/static/vayusim/cinematic.js -Encoding UTF8 | Select-Object -Skip 800 -First 160
+Get-Content apps/vayusim/section.py -Encoding UTF8
+Get-Content apps/vayusim/volume.py -Encoding UTF8 -TotalCount 120
+rg -n 'def project_sources|east_m|downwind|crosswind' apps/vayusim/physics
+```
+
+```text
+        $(id).replaceChildren();
+      $("support").textContent = "No field or exposure estimate for this hour.";
+      $("scene-title").textContent = run.datetime + " · unavailable";
+      $("wind-detail").textContent = "No weather field shown for this hour";
+      $("grid-detail").textContent = "No grid available";
+      window.vayuState = {
+        runId: null,
+        validationStatus: null,
+        cacheSize: cache.size,
+        renderTimes: frameTimes,
+      };
+      for (const id of ["export-link", "share-link", "grid-link"]) {
+        $(id).href = "#";
+        $(id).setAttribute("aria-disabled", "true");
+      }
+      for (const id of [
+        "section-button",
+        "view-source",
+        "view-baseline",
+        "view-difference",
+      ])
+        $(id).disabled = true;
+      if (map?.getSource("stations"))
+        map
+          .getSource("stations")
+          .setData({ type: "FeatureCollection", features: [] });
+      clearSection();
+      say("No field for this hour. No zero has been substituted.");
+      return;
+    }
+    if (map?.getLayer("plume"))
+      map.setLayoutProperty("plume", "visibility", "visible");
+    await show(run);
+    say("Stored hourly frame loaded · " + statusText(run));
+  }
+  function stopPlay() {
+    clearInterval(playTimer);
+    playTimer = null;
+    $("play-button").textContent = "Play";
+    $("play-button").setAttribute("aria-pressed", "false");
+  }
+  async function loadDay() {
+    if (!savedInputs || savedInputs.weather_mode !== "real") {
+      say("Day mode requires archived hourly weather.");
+      return;
+    }
+    stopPlay();
+    $("day-button").disabled = true;
+    try {
+      say("Computing or reopening the 24 stored hourly runs…");
+      const input = structuredClone(savedInputs);
+      input.datetime =
+        $("date-hour").value +
+        ($("date-hour").value.length === 16 ? ":00" : "") +
+        "+05:30";
+      const result = await api("/api/vayusim/day/", input);
+      day = result.hours;
+      $("timeline").disabled = false;
+      let next = 0,
+        complete = 0;
+      // At most two artifact requests in flight; OSM tiles are never prefetched.
+      const worker = async () => {
+        while (next < day.length) {
+          const item = day[next++];
+          if (item.available) {
+            await grid(item);
+            complete++;
+            say(
+              "Prefetching stored fields: " +
+                complete +
+                " available hours cached.",
+            );
+          }
+        }
+      };
+      await Promise.all([worker(), worker()]);
+      $("play-button").disabled = false;
+      await selectHour(
+        Math.max(
+          0,
+          day.findIndex((h) => h.available),
+        ),
+      );
+      say(
+        "Day ready · " +
+          complete +
+          " available hourly fields cached. Missing hours stay missing.",
+      );
+      window.vayuDay = { available: complete, cacheSize: cache.size };
+    } catch (error) {
+      say("Day unavailable: " + error.message);
+    } finally {
+      $("day-button").disabled = false;
+    }
+  }
+  function clearSection() {
+    const c = $("section-canvas"),
+      ctx = c.getContext("2d");
+    ctx.clearRect(0, 0, c.width, c.height);
+  }
+  async function section() {
+    if (!visibleRun) return;
+    const run = visibleRun;
+    $("section-button").disabled = true;
+    try {
+      say("Opening or storing the supplementary vertical grid…");
+      let response = await fetch(run.section_url);
+      let data;
+      if (response.status === 404) data = await api(run.section_url, {});
+      else {
+        if (!response.ok) throw new Error("Vertical grid unavailable");
+        data = await response.json();
+      }
+      if (visibleRun.run_id !== run.run_id) return;
+      const canvas = $("section-canvas"),
+        ctx = canvas.getContext("2d");
+      canvas.width = canvas.clientWidth;
+      canvas.height = 210;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const left = 42,
+        top = 12,
+        width = canvas.width - 54,
+        height = 162;
+      const rows = data.height_m.length,
+        cols = data.distance_m.length;
+      for (let r = 0; r < rows; r++)
+        for (let c = 0; c < cols; c++) {
+          const value = data.values_ugm3[r][c];
+          if (value <= 1) continue;
+          ctx.fillStyle = color(value);
+          ctx.fillRect(
+            left + (c * width) / cols,
+            top + ((rows - 1 - r) * height) / rows,
+            Math.ceil(width / cols),
+            Math.ceil(height / rows),
+          );
+        }
+      ctx.fillStyle =
+        $("vayu").dataset.theme === "light" ? "#163d32" : "#c1d3ca";
+      ctx.font = "10px Segoe UI";
+      ctx.fillText(format(data.height_m.at(-1), 0) + " m", 0, 16);
+      ctx.fillText("0 m", 5, top + height);
+      ctx.fillText("0 m", left, 198);
+      ctx.fillText(
+        format(data.distance_m.at(-1), 0) + " m downwind",
+        Math.max(left, canvas.width - 130),
+        198,
+      );
+      $("section-values").textContent =
+        statusText(data) +
+        " · " +
+        data.label +
+        " · origin " +
+        data.origin.map((v) => format(v, 5)).join(", ") +
+        " · " +
+        data.height_m.length +
+        " heights × " +
+        data.distance_m.length +
+        " distances. All retained sources contribute; transect starts at first source.";
+      say("Vertical cross-section read from the stored artifact.");
+Get-Content : Cannot find path 'D:\EnviroInsights-India\apps\vayusim\section.py' because it does not exist.
+At line:2 char:1
++ Get-Content apps/vayusim/section.py -Encoding UTF8
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\EnviroInsigh...usim\section.py:String) [Get-Content], ItemNotFoundEx
+   ception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+
+"""Bounded supplementary XYZ fields from retained inputs and the unchanged engine."""
+
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+from django.conf import settings
+from django.db import connection, transaction
+from rest_framework.exceptions import ValidationError
+
+from .grid import build_grid, project_sources
+from .physics import ENGINE_VERSION, simulate
+from .service import validation_status
+
+VOLUME_VERSION = "xyz-1"
+MAX_SIDE = 100
+
+
+def volume_paths(run):
+    directory = Path(settings.BASE_DIR) / "data/results/vayusim" / str(run.pk)
+    return directory / "volume-v1.json", directory / "volume-v1.bin"
+
+
+def volume_geometry(inputs):
+    native = inputs["grid"]
+    side = min(MAX_SIDE, round(native["width_m"] / native["resolution_m"]))
+    resolution = native["width_m"] / side
+    grid = build_grid(
+        inputs["centre"],
+        inputs["weather_values"]["wind_direction_deg"],
+        width_m=native["width_m"],
+        resolution_m=resolution,
+    )
+    sources = project_sources(inputs["sources"], grid)
+    source_heights = [source["height_m"] for source in sources]
+    ceiling = max(1000.0, max(source_heights) * 2)
+    heights = np.unique(
+        np.concatenate(
+            [
+                np.linspace(0, 300, 25),
+                np.linspace(300, ceiling, 13),
+                [inputs["receptor_height"], *source_heights],
+            ]
+        )
+    )
+    return grid, sources, heights, resolution
+
+
+def store_volume(run):
+    header_path, binary_path = volume_paths(run)
+    with transaction.atomic():
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT pg_advisory_xact_lock(%s)", [int(run.inputs_hash[:15], 16)])
+        if header_path.is_file() and binary_path.is_file():
+            return
+        if run.engine_version != ENGINE_VERSION:
+            raise ValidationError("No retained 3D volume for this historical engine version")
+        inputs = run.inputs
+        grid, sources, heights, resolution = volume_geometry(inputs)
+        layers, flags = [], set()
+        for height in heights:
+            values, warnings = simulate(
+                grid["east"],
+                grid["north"],
+                sources,
+                inputs["weather_values"],
+                float(height),
+                inputs["environment"],
+            )
+            layers.append(values)
+            flags.update(warnings)
+        values = np.asarray(layers, dtype="<f4")
+        if not np.isfinite(values).all() or (values < 0).any():
+            raise ValidationError("The engine returned an invalid supplementary volume")
+        binary = values.tobytes(order="C")
+        stations = []
+        for station in run.summary.get("background", {}).get("stations", []):
+            east, north = grid["forward"].transform(*station["location"])
+            stations.append({**station, "east_m": east, "north_m": north})
+        peak = np.unravel_index(int(values.argmax()), values.shape)
+        header = {
+            "version": VOLUME_VERSION,
+            "run_id": run.pk,
+            "inputs_hash": run.inputs_hash,
+            "engine_version": run.engine_version,
+            "validation_status": validation_status(run),
+            "label": "Supplementary 3D modelled increment from these sources only",
+            "method": "Retained inputs, unchanged engine evaluated at each declared height; "
+            "not an extrusion or inference from the ground-level image",
+            "units": "µg/m³",
+            "dtype": "float32",
+            "byte_order": "little",
+            "axis_order": ["height", "row", "column"],
+            "shape": list(values.shape),
+            "height_m": heights.tolist(),
+            "resolution_m": resolution,
+            "width_m": inputs["grid"]["width_m"],
+            "affine": list(grid["affine"])[:6],
+            "corners": grid["corners"],
+            "centre": inputs["centre"],
+            "crs": grid["crs"].to_wkt(),
+            "projected_sources": sources,
+            "stations": stations,
+            "weather": inputs["weather_values"],
+            "peak_ugm3": float(values[peak]),
+            "peak_height_m": float(heights[peak[0]]),
+            "native_ground_peak_ugm3": run.summary["peak_ugm3"],
+            "native_receptor_height_m": inputs["receptor_height"],
+            "ground_slice_index": int(np.flatnonzero(heights == inputs["receptor_height"])[0]),
+            "sampling_note": "3D XY sampling is capped at 100 cells per side; "
+            "volume peaks can differ from the unchanged native ground grid.",
+            "flags": sorted(flags),
+            "limitations": run.summary["limitations"],
+            "binary_url": f"/api/vayusim/runs/{run.pk}/volume.bin",
+            "binary_sha256": hashlib.sha256(binary).hexdigest(),
+            "bytes": len(binary),
+        }
+        header_path.parent.mkdir(parents=True, exist_ok=True)
+        binary_temp = binary_path.with_suffix(".tmp")
+apps/vayusim/physics\engine.py:62:                (xx.ravel() + source["east_m"], yy.ravel() + source["north_m"])
+apps/vayusim/physics\engine.py:68:                    source["east_m"] + fraction * (source["end_east_m"] - source["east_m"]),
+apps/vayusim/physics\engine.py:78:                "east_m": float(e),
+apps/vayusim/physics\engine.py:107:                "east_m",
+apps/vayusim/physics\engine.py:121:        de, dn = east - columns["east_m"], north - columns["north_m"]
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 008-template-and-bridge (2026-10-16T14:28:24.5007465+05:30; exit 2)</summary>
+
+```powershell
+python .tools/vayusim3d/bridge.py
+rg -n 'def .*section|height_m|distance_m|wind_direction' apps/vayusim/cross_section.py apps/vayusim/grid.py
+```
+
+```text
+Template: three accessible tabs, shared scenario controls, local 3D bundle; vertical panel moved into stage.
+2D bridge: shared run, comparison and hour; upright section cache; lazy 3D; no OSM prefetch when hidden.
+rg : rg: apps/vayusim/cross_section.py: The system cannot find the file specified. (os error 2)
+At line:2 char:1
++ rg -n 'def .*section|height_m|distance_m|wind_direction' apps/vayusim ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (rg: apps/vayusi...d. (os error 2):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+apps/vayusim/grid.py:8:def build_grid(centre, wind_direction, width_m=10000, resolution_m=50):
+apps/vayusim/grid.py:12:    theta = np.deg2rad((wind_direction + 180) % 360)
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 009-build-and-check (2026-10-16T14:31:20.2879242+05:30; exit 0)</summary>
+
+```powershell
+npm.cmd --prefix frontend/vayusim3d run build
+Get-Content apps/vayusim/grid.py -Encoding UTF8 -TotalCount 90
+rg -n 'distance_m|values_ugm3|height_m' apps/vayusim -g '*.py'
+docker compose exec -T web python manage.py check
+docker compose exec -T web ruff check apps/vayusim tests/test_vayusim_volume.py
+```
+
+```text
+
+> build
+> node build.mjs
+
+Built local VayuSim 3D bundle (Three.js 0.186.1); no runtime CDN dependency.
+"""Geographic adapters; the NumPy engine has no projection or Django imports."""
+
+import numpy as np
+from affine import Affine
+from pyproj import CRS, Transformer
+
+
+def build_grid(centre, wind_direction, width_m=10000, resolution_m=50):
+    crs = CRS.from_proj4(f"+proj=aeqd +lat_0={centre[1]} +lon_0={centre[0]} +datum=WGS84 +units=m")
+    forward = Transformer.from_crs(4326, crs, always_xy=True)
+    inverse = Transformer.from_crs(crs, 4326, always_xy=True)
+    theta = np.deg2rad((wind_direction + 180) % 360)
+    ne, nn = np.sin(theta), np.cos(theta)
+    pe, pn = -nn, ne
+    affine = Affine(
+        ne * resolution_m,
+        -pe * resolution_m,
+        -width_m / 2 * ne + width_m / 2 * pe,
+        nn * resolution_m,
+        -pn * resolution_m,
+        -width_m / 2 * nn + width_m / 2 * pn,
+    )
+    size = int(round(width_m / resolution_m))
+    columns, rows = np.meshgrid(np.arange(size) + 0.5, np.arange(size) + 0.5)
+    east, north = affine @ (columns, rows)
+    corners = [
+        list(inverse.transform(*(affine @ pixel)))
+        for pixel in [(0, 0), (size, 0), (size, size), (0, size)]
+    ]
+    return {
+        "east": east,
+        "north": north,
+        "crs": crs,
+        "affine": affine,
+        "forward": forward,
+        "inverse": inverse,
+        "corners": corners,
+    }
+
+
+def project_sources(sources, grid):
+    result = []
+    for source in sources:
+        east, north = grid["forward"].transform(*source["location"])
+        item = {**source, "east_m": east, "north_m": north}
+        if source["type"] == "line":
+            item["end_east_m"], item["end_north_m"] = grid["forward"].transform(
+                *source["end_location"]
+            )
+        result.append(item)
+    return result
+apps/vayusim\presets.py:55:    fields = ["height_m", "diameter_m", "exit_velocity_ms", "exit_temperature_k", "emission_gs"]
+apps/vayusim\presentation.py:37:        heights = np.linspace(0, max(1000, max(s["height_m"] for s in sources) * 2), 61)
+apps/vayusim\presentation.py:57:            "distance_m": distances.tolist(),
+apps/vayusim\presentation.py:58:            "height_m": heights.tolist(),
+apps/vayusim\presentation.py:59:            "values_ugm3": values,
+apps/vayusim\service.py:151:                "receptor_height_m": inputs["receptor_height"],
+apps/vayusim\volume.py:36:    source_heights = [source["height_m"] for source in sources]
+apps/vayusim\volume.py:96:            "height_m": heights.tolist(),
+apps/vayusim\volume.py:107:            "peak_height_m": float(heights[peak[0]]),
+apps/vayusim\volume.py:109:            "native_receptor_height_m": inputs["receptor_height"],
+apps/vayusim\management\commands\verify_vayusim_references.py:77:                        height=case["effective_height_m"],
+apps/vayusim\physics\meteorology.py:42:def wind_at_height(wind_ms, height_m, stability, environment="urban"):
+apps/vayusim\physics\meteorology.py:45:    return np.maximum(1.0, wind_ms * (np.maximum(height_m, 0.0) / 10.0) ** exponent)
+apps/vayusim\weather.py:77:            observation.boundary_layer_height_m is not None
+apps/vayusim\weather.py:78:            and observation.boundary_layer_height_m > 0
+apps/vayusim\weather.py:80:            weather["mixing_height_m"] = observation.boundary_layer_height_m
+apps/vayusim\weather.py:95:    if "mixing_height_m" not in weather:
+apps/vayusim\weather.py:96:        weather["mixing_height_m"] = fallback_mixing_height(
+apps/vayusim\weather.py:111:            "value_m": weather["mixing_height_m"],
+apps/vayusim\physics\rise.py:14:    height_m,
+apps/vayusim\physics\rise.py:30:    v, d, ts, ta, u, height_m = np.broadcast_arrays(v, d, ts, ta, u, height_m)
+apps/vayusim\physics\rise.py:32:    tip = np.where(v / u < 1.5, np.maximum(0.0, height_m + 2 * d * (v / u - 1.5)), height_m)
+apps/vayusim\physics\rise.py:58:    return np.where(enabled, tip + rise, height_m)
+apps/vayusim\physics\engine.py:96:    if weather.get("mixing_height_m") is not None and receptor_height > weather["mixing_height_m"]:
+apps/vayusim\physics\engine.py:110:                "height_m",
+apps/vayusim\physics\engine.py:128:            weather["wind_speed_ms"], columns["height_m"], weather["stability_class"], environment
+apps/vayusim\physics\engine.py:134:            columns["height_m"],
+apps/vayusim\physics\engine.py:142:        lid = weather.get("mixing_height_m")
+apps/vayusim\serializers.py:47:    height_m = serializers.FloatField(min_value=0, max_value=1000)
+apps/vayusim\serializers.py:78:    mixing_height_m = serializers.FloatField(min_value=2, max_value=10000, required=False)
+apps/vayusim\management\commands\verify_vayusim.py:40:                "height_m": 50.0,
+apps/vayusim\management\commands\verify_vayusim.py:74:            "height_m": 50.0,
+apps/vayusim\management\commands\verify_vayusim.py:84:            "mixing_height_m": 1000.0,
+System check identified no issues (0 silenced).
+All checks passed!
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 010-browser-smoke (2026-10-16T14:31:52.6599568+05:30; exit 0)</summary>
+
+```powershell
+node .tools/vayusim3d/smoke.cjs
+```
+
+```text
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+{"errors":[],"state":{"view":"3d","runId":62,"sourceRunId":62,"baselineRunId":null,"mode":"source","shape":[38,100,100],"heightM":1.5,"displayedPoints":16866,"cacheSize":1,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[2.5000000000000004,2.449999999999999,3.0000000000000004,0,0.15000000000000002,0],"zeroField":false,"volumePeak":10.941841125488281,"nativeGroundPeak":15.641839027404785},"status":"Stored XYZ field ready · With sources · unvalidated branch. Height, quality and camera controls use cached data.","error":"","overflow":false}
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 011-documentation-contracts (2026-10-16T14:32:11.5130849+05:30; exit 2)</summary>
+
+```powershell
+Get-Content apps/vayusim/presentation.py -Encoding UTF8 -TotalCount 90
+Get-Content .tools/vayusim3d/identity.py -Encoding UTF8 -TotalCount 65
+rg -n 'VayuSim|vayusim|3D' README.md docs/ARCHITECTURE.md docs/DATA_MODEL.md docs/API.md
+```
+
+```text
+"""Stored supplementary artifacts; no alternative physics or fitted parameters."""
+
+import io
+import json
+from pathlib import Path
+
+import numpy as np
+from django.conf import settings
+from django.db import connection, transaction
+from PIL import Image, ImageDraw, PngImagePlugin
+from rest_framework.exceptions import ValidationError
+
+from .artifacts import overlay_png
+from .grid import build_grid, project_sources
+from .physics import ENGINE_VERSION, simulate
+from .service import ensure_grid, validation_status
+
+
+def section_path(run):
+    return Path(settings.BASE_DIR) / "data/results/vayusim" / str(run.pk) / "section-v1.json"
+
+
+def store_section(run):
+    path = section_path(run)
+    with transaction.atomic():
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT pg_advisory_xact_lock(%s)", [int(run.inputs_hash[:15], 16)])
+        if path.exists():
+            return
+        if run.engine_version != ENGINE_VERSION:
+            raise ValidationError("No retained vertical grid for this historical engine version")
+        inputs = run.inputs
+        weather = inputs["weather_values"]
+        grid = build_grid(inputs["centre"], weather["wind_direction_deg"], **inputs["grid"])
+        sources = project_sources(inputs["sources"], grid)
+        distances = np.arange(0, inputs["grid"]["width_m"] / 2 + 1, inputs["grid"]["resolution_m"])
+        heights = np.linspace(0, max(1000, max(s["height_m"] for s in sources) * 2), 61)
+        theta = np.deg2rad((weather["wind_direction_deg"] + 180) % 360)
+        east = sources[0]["east_m"] + distances * np.sin(theta)
+        north = sources[0]["north_m"] + distances * np.cos(theta)
+        values = [
+            simulate(east, north, sources, weather, float(z), inputs["environment"])[0].tolist()
+            for z in heights
+        ]
+        body = {
+            "run_id": run.pk,
+            "inputs_hash": run.inputs_hash,
+            "engine_version": run.engine_version,
+            "validation_status": validation_status(run),
+            "label": "Vertical cross-section from stored grid data only",
+            "method": (
+                "Supplementary grid from retained inputs; unchanged engine; "
+                "not inferred from the single-height horizontal grid"
+            ),
+            "origin": inputs["sources"][0]["location"],
+            "direction_from_deg": weather["wind_direction_deg"],
+            "distance_m": distances.tolist(),
+            "height_m": heights.tolist(),
+            "values_ugm3": values,
+            "limitations": run.summary["limitations"],
+        }
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = path.with_suffix(".tmp")
+        temporary.write_text(json.dumps(body, allow_nan=False), encoding="utf-8")
+        temporary.replace(path)
+
+
+def export_png(run):
+    ensure_grid(run)
+    path = Path(settings.BASE_DIR) / run.grid_file_path
+    values = np.fromfile(path, dtype="<f4").reshape(run.summary["grid"]["shape"])
+    overlay = Image.open(io.BytesIO(overlay_png(values))).convert("RGBA")
+    canvas = Image.new("RGB", (900, 980), "#101e26")
+    canvas.paste(
+        overlay.resize((560, 560), Image.Resampling.NEAREST),
+        (170, 112),
+        overlay.resize((560, 560), Image.Resampling.NEAREST),
+    )
+    draw = ImageDraw.Draw(canvas)
+    status = validation_status(run).replace("_", " ")
+    lines = [
+        ("VayuSim | " + run.scenario.city.name + " | stored run " + str(run.pk), "white"),
+        (
+            status.upper()
+            + " | "
+            + run.inputs.get("environment", "urban")
+            + " Briggs "
+            + run.stability_class,
+            "#ffc267",
+        ),
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+root=Path(__file__).resolve().parents[2]
+folder=root/'data/results/vayusim3d';folder.mkdir(parents=True,exist_ok=True)
+def sha(path):
+    digest=hashlib.sha256()
+    with path.open('rb') as handle:
+        for block in iter(lambda:handle.read(1024*1024),b''):digest.update(block)
+    return digest.hexdigest()
+groups={}
+for name,directory in [('phase3a2','data/results/7'),('phase4','data/results/21'),('phase5','data/eval')]:
+    groups[name]={p.relative_to(root).as_posix():sha(p) for p in sorted((root/directory).rglob('*')) if p.is_file() and p.suffix in {'.json','.jsonl','.csv'}}
+groups['phase4_all_artifacts']={p.relative_to(root).as_posix():sha(p) for p in sorted((root/'data/results/21').rglob('*')) if p.is_file()}
+for name,directory in [('existing_tests','tests'),('historical_results','docs/results')]:
+    paths=subprocess.check_output(['git','ls-tree','-r','--name-only','768d796',directory],cwd=root,text=True).splitlines()
+    groups[name]={p:sha(root/p) for p in paths if p!='docs/results/WRITEUP.md'}
+groups['physics_and_presets']={p.relative_to(root).as_posix():sha(p) for p in [*sorted((root/'apps/vayusim/physics').glob('*.py')),root/'apps/vayusim/presets.py']}
+summary={k:{'files':len(v),'aggregate_sha256':hashlib.sha256(json.dumps(v,sort_keys=True,separators=(',',':')).encode()).hexdigest()} for k,v in groups.items()}
+assert summary['phase3a2']['aggregate_sha256']=='c64f5280ed274fe25dd6556028d7e924da6b5c2196c4214f1fc11d7da944c350'
+assert summary['phase4']['aggregate_sha256']=='35ea23dbb976c1ddf5cb176c6f095d9226063e891bca23ba355087369945b8b4'
+assert groups['phase5']['data/eval/rag_eval.jsonl']=='f9e6d1eb712a772d4fac98479a98676b54ab9e7fb05219df8a1ecf667ee960b4'
+summary['phase5_questions_sha256']=groups['phase5']['data/eval/rag_eval.jsonl']
+stage=sys.argv[1]
+if stage=='before':assert not (folder/'identity-before.json').exists()
+else:assert groups==json.loads((folder/'identity-before.json').read_text(encoding='utf-8'))
+(folder/f'identity-{stage}.json').write_text(json.dumps(groups,indent=2)+'\n',encoding='utf-8')
+(folder/f'identity-{stage}-summary.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8')
+print(json.dumps({'stage':stage,**summary},indent=2))
+rg : rg: docs/API.md: The system cannot find the file specified. (os error 2)
+At line:3 char:1
++ rg -n 'VayuSim|vayusim|3D' README.md docs/ARCHITECTURE.md docs/DATA_M ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (rg: docs/API.md...d. (os error 2):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+docs/DATA_MODEL.md:337:Dataset citations for `vayusim_run` reference the actual ScenarioRun, input hash,
+docs/DATA_MODEL.md:340:scenario questions live in separate `data/eval/vayusim_eval.jsonl`.
+docs/DATA_MODEL.md:359:Textbook references in `tests/fixtures/vayusim-textbook-audit.json` now distinguish
+docs/DATA_MODEL.md:377:`data/results/vayusim/<id>/section-v1.json` is an atomic, versioned supplementary
+docs/ARCHITECTURE.md:27:| vayusim | Empty app shell for later dispersion simulation |
+docs/ARCHITECTURE.md:197:and the new `vayusim_run(run_id)` tool are explicitly whitelisted.
+docs/ARCHITECTURE.md:217:`apps/vayusim/physics/` imports NumPy only: stability tables, power-profile wind,
+docs/ARCHITECTURE.md:235:`data/results/vayusim/<run_id>/`. Day mode stores24 summaries, marks missing
+docs/ARCHITECTURE.md:276:The independent-reference command `verify_vayusim_references` reads a separate,
+docs/ARCHITECTURE.md:292:`/vayusim/` and the compatible `/simulator/` route serve one Django page. Initial
+docs/ARCHITECTURE.md:313:POST `/api/vayusim/runs/<id>/section/` atomically stores a supplementary vertical
+docs/ARCHITECTURE.md:336:visible. VayuSim examples retain their hypothetical-source and urban C/F warnings.
+README.md:10:citations, and VayuSim. The dated warehouse snapshot contains **17,504,928 combined
+README.md:29:| [VayuSim](http://127.0.0.1:8000/vayusim/) | Hypothetical increments; urban C/F warnings |
+README.md:94:1. **VayuSim urban C/F are unvalidated branches.** The Delhi, Mumbai and Hyderabad
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 012-doc-sections (2026-10-16T14:32:18.9044334+05:30; exit 0)</summary>
+
+````powershell
+rg --files docs | Select-String -Pattern 'API|api'
+Get-Content README.md -Encoding UTF8 -TotalCount 140
+Get-Content docs/ARCHITECTURE.md -Encoding UTF8 | Select-Object -Skip 288 -First 44
+Get-Content docs/DATA_MODEL.md -Encoding UTF8 | Select-Object -Skip 365 -First 33
+````
+
+````text
+
+docs\results\phase7-verify-api-mumbai-390.png
+docs\results\phase7-verify-api-mumbai-1440.png
+docs\results\phase7-verify-api-missing-390.png
+docs\results\phase7-verify-api-missing-1440.png
+docs\results\phase7-verify-api-delhi-390.png
+docs\results\phase7-verify-api-delhi-1440.png
+docs\results\phase7-fix-api-390.png
+docs\results\phase7-fix-api-1440.png
+# EnviroInsights-India
+
+EnviroInsights-India is a Django research project for inspecting Indian air-quality
+observations, weather associations, daily PM2.5 forecasts, cited documents and
+educational source-dispersion scenarios. It separates observations, fitted
+estimates and evidence that is missing.
+
+Working: a provenance-aware warehouse, stored-results dashboard, retrospective
+analytics, archived-replay forecasting, extractive retrieval with verified
+citations, and VayuSim. The dated warehouse snapshot contains **17,504,928 combined
+rows**: **16,266,240 concentration rows**, including missing/flagged rows, and
+**1,238,688 weather observations**. It is not complete national coverage.
+[Source](docs/results/PHASE7_DATA.json).
+
+Not established: urban C/F plume performance, causal BS-VI attribution, fire
+effects, useful local-LLM answer quality, interval coverage everywhere, or live
+forecast operation without fresh keyed observations. Serving uses persistence for the nine city-horizon combinations where Phase 4 found that the model lost to persistence; the model is used for the others. This serving override was added after Phase 7; it does not revise the Phase 4 backtest. [Fix record](docs/results/PHASE7_FIX.md).
+
+## Open the project
+
+| Page | Purpose |
+| --- | --- |
+| [Dashboard](http://127.0.0.1:8000/dashboard/) | Stored figures, source files and failure flags |
+| [Overview](http://127.0.0.1:8000/) | Navigation and dated stored outlooks |
+| [Forecasts](http://127.0.0.1:8000/forecasts/) | Replay dates, bounds and model provenance |
+| [Research](http://127.0.0.1:8000/research/) | Cohorts, descriptive comparisons and uncertainty |
+| [Library](http://127.0.0.1:8000/library/) | Stored documents and source passages |
+| [Ask](http://127.0.0.1:8000/ask/) | Extractive retrieval with verified citations |
+| [VayuSim](http://127.0.0.1:8000/vayusim/) | Hypothetical increments; urban C/F warnings |
+| [Health](http://127.0.0.1:8000/api/health/) | Database/extensions, Redis and Celery |
+
+Each dashboard figure links to a stored evidence file. Original raw bodies, large
+results, model weights and the database are not bundled in Git. A fresh checkout
+can display the committed dashboard snapshot; historical interactive queries and
+saved scenarios require the retained data/database. [Restoration](docs/DEPLOYMENT.md).
+
+## Windows quick start
+
+Use Docker Desktop with **WSL 2 and Linux containers**. Install WSL with
+`wsl --install` if absent, enable “Use WSL 2 based engine”, restart when required,
+and wait for the engine. Check `docker version`, `docker info` (`OSType: linux`)
+and `docker run --rm hello-world`.
+
+Work from `D:\EnviroInsights-India`. The recorded 16 GiB laptop has
+`[wsl2] memory=9GB` in `%UserProfile%\.wslconfig`: 60% of memory, rounded down.
+That is machine-specific, not proof that a model fits. A pre-change original
+configuration could not be recovered. [Audit](docs/results/PHASE6A.md#fix-pass).
+
+```powershell
+Set-Location -LiteralPath 'D:\EnviroInsights-India'
+if (-not (Test-Path -LiteralPath '.env')) { Copy-Item '.env.example' '.env' }
+# Fill the secrets below before starting.
+.\scripts\dev.ps1 up
+.\scripts\dev.ps1 migrate
+.\scripts\dev.ps1 seed
+.\scripts\dev.ps1 health
+.\scripts\dev.ps1 verify-worker
+.\scripts\dev.ps1 test
+.\scripts\dev.ps1 lint
+```
+
+Set a random `DJANGO_SECRET_KEY` of at least 50 characters, `POSTGRES_PASSWORD`,
+the matching URL-encoded password in `DATABASE_URL`, and `FLOWER_BASIC_AUTH`.
+Inside Compose the database is **db:5432**; host clients use **127.0.0.1:5433**.
+Keep `.env` out of Git. No paid key is required for the default application.
+Defaults: `LLM_PROVIDER=extractive`, `OLLAMA_ENABLED=false`, empty
+`COMPOSE_PROFILES`. The experimental Ollama `llm` profile is opt-in.
+
+Other wrapper targets: `down`, `logs`, `shell`, `superuser`, `schema`, and
+`manage <command>`. `down` preserves volumes; avoid `down -v` on retained data.
+The seed creates reference metadata, not observations or model artifacts.
+Compose runs a development server. A deployment-settings check is not hosting.
+
+## Data sources and recorded access
+
+These are recorded licence/access declarations; review terms for a different
+use. Detailed provenance is in [DATA_SOURCES.md](docs/DATA_SOURCES.md).
+
+| Source | Recorded licence/access | Used | Skipped or limited |
+| --- | --- | --- | --- |
+| Princeton CPCB / XKDR | CC BY 4.0 metadata; original delivery needs Globus | XKDR historical PM2.5 alternative, 2015–2019 | Original bodies unavailable; other historical pollutants absent |
+| OpenCity / CPCB boards | Catalogue “Other (Public Domain)”; retain resource terms | 2024–2025 concentration exports | Older AQI matrices excluded; never inverted to concentrations |
+| Open-Meteo / ERA5 | Recorded CC BY 4.0; public non-commercial API | Historical city-grid weather | Not instrument meteorology; null BLH stays explicit |
+| Open-Meteo Previous Runs | Public archive, documented lead semantics | GFS lead-offset forecast weather | Stitched near-valid-time history excluded from headline features |
+| Datameet | CC BY 4.0 | Census-vintage boundaries | Not a current surveyed boundary guarantee |
+| WorldPop | CC BY 4.0; release-specific attribution | Registered 2025 raster | Not a census or citywide health-impact estimate |
+| OpenAQ | API key and provider terms | Adapter/tests only | Keyed live ingestion skipped; live forecasting unverified |
+| NASA FIRMS | MAP_KEY and product attribution | Adapter/tests only | Keyed retrieval skipped; no fire-effect estimate |
+| CDS ERA5 | Token and accepted dataset licence | Adapter/tests only | Keyed retrieval skipped; public Open-Meteo alternative used |
+| Research PDFs/plans | Publisher-specific rights | Retained Phase 5 corpus and source passages | Missing downloads recorded; public access is not a blanket reuse licence |
+
+## Limitations, in claim order
+
+1. **VayuSim urban C/F are unvalidated branches.** The Delhi, Mumbai and Hyderabad
+   examples use hypothetical 1 g/s releases. Unchanged peaks are 15.641839,
+   11.536741 and 18.990891 µg/m³. Primary PM2.5, flat terrain and steady hourly
+   conditions apply. These are educational estimates, not regulatory assessments
+   or AQI. [Examples](docs/results/PHASE6B_METRICS.json).
+2. **Briggs–Martin comparison exceeds tolerance.** Differences of 14.13% in σy,
+   15.60% in σz and 10.66% in concentration are scheme differences, not validation
+   errors or a passing comparison. Formula checks and the limited rural-D numeric
+   case do not establish urban performance. Turner physical pages are unverified.
+   [Audit](docs/results/PHASE6A.md#independent-validation).
+3. **The assistant is extractive retrieval with verified citations.** Exact-support
+   and numeric matching scores are not comprehensive semantic answer-quality
+   evidence. The opt-in local LLM failed its quality gate: 2/80 literature answers
+   and 0/30 available-data answers retained. [Phase 5](docs/results/PHASE5.md),
+   [later provider record](docs/results/PHASE6A.md).
+4. **Forecast skill is uneven.** Delhi next-day RMSE improves on persistence by
+   12.6% in the rolling backtest. Nine policies lose; the versioned serving override now uses persistence for them. This does not establish prospective fallback skill. Fourteen selected interval levels fail the five-point
+   coverage gate. Replay is not live operation, and post-evaluation interval
+   selection is not independent evidence. [Phase 4](docs/results/PHASE4.md),
+   [coverage](docs/results/PHASE6A.md).
+5. **Frozen evaluations are unchanged.** Before/after hashes cover Phase 3A.2,
+   Phase 4 and Phase 5. Delhi's fixed-panel difference is −17.59 µg/m³ with refit
+   interval [−35.07, +1.66], so direction is inconclusive under this procedure.
+   Hyderabad's 0 versus 53 exceedance days depends on cohort. The archive gap
+   blocks BS-VI attribution; missing FIRMS data block the fire question.
+   [Phase 3B](docs/results/PHASE3B.md).
+
+## Results and handoff
+
+- [Phase 3A](docs/results/PHASE3A.md), [Phase 3A.2](docs/results/PHASE3A2.md),
+  [Phase 3B](docs/results/PHASE3B.md).
+- [Phase 4](docs/results/PHASE4.md), [protocol](docs/results/PHASE4_PROTOCOL.md),
+  [bias investigation](docs/results/PHASE4_BIAS.md).
+- [Phase 5](docs/results/PHASE5.md), [Phase 6A](docs/results/PHASE6A.md),
+  [Phase 6B](docs/results/PHASE6B.md), [Phase 7](docs/results/PHASE7.md),
+  [serving fix](docs/results/PHASE7_FIX.md).
+- [Write-up](docs/results/WRITEUP.md), [five-minute demo](docs/DEMO.md),
+  [resume lines](docs/RESUME.md), [deployment](docs/DEPLOYMENT.md).
+- [Architecture](docs/ARCHITECTURE.md), [data model](docs/DATA_MODEL.md),
+  [command journal](docs/VALIDATION.md).
+
+Source repository: [Andryandurai/Pranavayu](https://github.com/Andryandurai/Pranavayu)
+(private; GitHub access required). Earlier phase reports retain the remote state
+at their audit dates. Git contains the source, tests and committed evidence;
+the retained database, large artifacts and local secrets need separate backups.
+
+## Phase 6B presentation
+
+`/vayusim/` and the compatible `/simulator/` route serve one Django page. Initial
+example and shared-run labels are server-rendered. Builder inputs are taken
+from the retained run snapshot, even if its Scenario is subsequently edited.
+Native Canvas particles sample the little-endian binary field; MapLibre draws
+the registered PNG and returned GeoJSON over attributed OSM raster tiles.
+Only OSM tiles leave the origin; scripts, CSS and fonts are local/system assets.
+Particles are display shimmer, not a time-dependent transport simulation.
+
+The browser prefetches available model grids/headers with two concurrent tasks,
+caches at most 52 run fields in memory, and advances independent hourly frames
+at one-second intervals. Missing hours clear the field and summary rather than
+substituting zeros. It never prefetches tiles. Source removal stores another run
+with identical geometry and zero emission rates and checks the weather values
+and zero binary field before offering a difference. CPCB measured totals stay
+separate. Light/dark modes and a static PNG path require no additional library.
+
+Run/header/scenario/day responses expose `validation_status`, derived from
+retained environment/class. Urban C/F is `unvalidated_branch`; all other
+branches are `formula_check_only`. A separate `/runs/<id>/export.png` adds
+visible branch text and limits without altering the geographic overlay.
+
+POST `/api/vayusim/runs/<id>/section/` atomically stores a supplementary vertical
+grid from retained inputs using the unchanged engine. GET only reads that file
+and returns 404 until it exists. A run-hash advisory lock makes creation
+idempotent. Historical engines without that artifact cannot be recomputed.
+This is a new receptor grid, not a vertical reconstruction from a single-height
+field. No schema migration, physics/preset change or historical summary rewrite
+is required. See [PHASE6B](results/PHASE6B.md).
+
+## Phase 7 evidence dashboard
+
+`/dashboard/` reads the committed `docs/results/PHASE7_DATA.json` snapshot.
+It performs no warehouse aggregation, ingestion, forecast issuance or model
+inference on page load. The snapshot combines a dated read-only warehouse count
+with retained Phase 3B/4/5/6 result files and their source SHA256s. Displayed
+numbers link to a fixed evidence-file allowlist under `/evidence/<key>/`.
+Unknown keys and unavailable files return 404; a missing/corrupt dashboard
+snapshot produces an explicit 503 state without fabricated figures.
+
+The dashboard separates combined observation counts from concentration-only
+quality flags, reports inconclusive and cohort-dependent analytics, distinguishes
+numerical summaries or frozen Phase 3A.2/4/5 evaluation records.
+
+## Phase 6B stored presentation artifacts
+
+No model or schema change. `validation_status` is response metadata derived
+from `ScenarioRun.inputs.environment` and `stability_class`, never a mutable
+Scenario. Values are `unvalidated_branch` for urban C/F and `formula_check_only`
+otherwise. The same status accompanies shared scenarios, day entries, grid
+headers, supplementary sections and annotated exports. Original numerical
+summary values, input hashes and geographic grid/PNG formats are retained.
+
+`data/results/vayusim/<id>/section-v1.json` is an atomic, versioned supplementary
+vertical grid: run ID, input hash, engine version, status, origin, wind FROM,
+distance/height axes, row-major concentration matrix in µg/m³ and limitations.
+POST creates it once from the retained run snapshot; GET reads stored bytes.
+It samples the same engine at additional heights, not an inferred vertical
+extension of the original horizontal field. The transect begins at the first
+retained source, with all retained sources contributing. Sidecars do not mutate
+the parent run's numerical summary or original binary field. Source-removal
+comparisons use another normal ScenarioRun with all source rates explicitly zero.
+
+## Phase 7 presentation snapshot
+
+No schema migration. `docs/results/PHASE7_DATA.json` stores the dated evidence
+dashboard projection: warehouse counts/quality flags, matched-network summaries,
+archived forecast scores, both interval methods/selected-family gates, actual
+latest issuance algorithms, historical assistant metrics and unchanged example
+run identifiers/values. Source paths and SHA256s retain the underlying record
+identity. It is an export, not a new analysis or a claim that data were restored
+on a fresh machine. `PHASE7_CHECKS.json` stores actual repeated test results and
+deployment-check output. Neither file rewrites earlier results or frozen labels.
+
+
+
+````
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 013-camera-and-domain-check (2026-10-16T14:33:07.9364102+05:30; exit 0)</summary>
+
+```powershell
+npm.cmd --prefix frontend/vayusim3d run build
+node .tools/vayusim3d/smoke.cjs
+```
+
+```text
+
+> build
+> node build.mjs
+
+Built local VayuSim 3D bundle (Three.js 0.186.1); no runtime CDN dependency.
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+{"errors":[],"state":{"view":"3d","runId":62,"sourceRunId":62,"baselineRunId":null,"mode":"source","shape":[38,100,100],"heightM":1.5,"displayedPoints":16866,"cacheSize":1,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[3.3739981361812132,5.603876257625085,3.8496463009303596,-2.193347215652466,1.149999976158142,-1.7176990509033203],"zeroField":false,"volumePeak":10.941841125488281,"nativeGroundPeak":15.641839027404785},"status":"Stored XYZ field ready · With sources · unvalidated branch. Height, quality and camera controls use cached data.","error":"","overflow":false}
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 014-test-review (2026-10-16T14:33:40.1510466+05:30; exit 0)</summary>
+
+```powershell
+Get-Content tests/test_vayusim_volume.py -Encoding UTF8
+Get-Content tests/test_vayusim_frontend.py -Encoding UTF8 -TotalCount 90
+Get-Content config/settings/prod.py -Encoding UTF8 -TotalCount 90
+```
+
+```text
+import copy
+import hashlib
+from pathlib import Path
+from unittest.mock import patch
+
+import numpy as np
+import pytest
+
+from apps.vayusim.models import ScenarioRun
+from apps.vayusim.physics import simulate
+from apps.vayusim.volume import volume_geometry, volume_paths
+from tests.test_vayusim_api import inputs as inputs
+from tests.test_vayusim_frontend import submit
+
+
+def binary(client, header):
+    response = client.get(header["binary_url"])
+    assert response.status_code == 200
+    return b"".join(response.streaming_content)
+
+
+@pytest.mark.django_db
+def test_volume_is_stored_idempotent_and_get_never_computes(client, inputs, settings, tmp_path):
+    value = submit(client, inputs, settings, tmp_path)
+    run = ScenarioRun.objects.get(pk=value["run_id"])
+    summary, original_inputs = copy.deepcopy(run.summary), copy.deepcopy(run.inputs)
+    original_grid = (Path(settings.BASE_DIR) / run.grid_file_path).read_bytes()
+    url = f"/api/vayusim/runs/{run.pk}/volume/"
+    assert client.get(url).status_code == 404
+    assert client.get(f"/api/vayusim/runs/{run.pk}/volume.bin").status_code == 404
+    first = client.post(url, {}, content_type="application/json")
+    assert first.status_code == 200, first.content
+    header = first.json()
+    raw = binary(client, header)
+    assert hashlib.sha256(raw).hexdigest() == header["binary_sha256"]
+    assert len(raw) == int(np.prod(header["shape"])) * 4 == header["bytes"]
+    with patch("apps.vayusim.volume.simulate", side_effect=AssertionError("must read cache")):
+        assert client.get(url).json() == header
+        assert client.post(url, {}, content_type="application/json").json() == header
+        assert binary(client, header) == raw
+    run.refresh_from_db()
+    assert run.summary == summary and run.inputs == original_inputs
+    assert (Path(settings.BASE_DIR) / run.grid_file_path).read_bytes() == original_grid
+    assert ScenarioRun.objects.count() == 1
+
+
+@pytest.mark.django_db
+def test_volume_values_match_unchanged_engine_at_declared_coordinates(
+    client, inputs, settings, tmp_path
+):
+    run_id = submit(client, inputs, settings, tmp_path)["run_id"]
+    run = ScenarioRun.objects.get(pk=run_id)
+    header = client.post(f"/api/vayusim/runs/{run_id}/volume/", {}).json()
+    data = np.frombuffer(binary(client, header), dtype="<f4").reshape(header["shape"])
+    grid, sources, heights, resolution = volume_geometry(run.inputs)
+    assert np.isfinite(data).all() and (data >= 0).all()
+    assert header["axis_order"] == ["height", "row", "column"]
+    assert heights[header["ground_slice_index"]] == run.inputs["receptor_height"]
+    assert header["resolution_m"] == resolution
+    for index in [0, header["ground_slice_index"], len(heights) // 2, len(heights) - 1]:
+        expected, _ = simulate(
+            grid["east"],
+            grid["north"],
+            sources,
+            run.inputs["weather_values"],
+            float(heights[index]),
+            run.inputs["environment"],
+        )
+        np.testing.assert_array_equal(data[index], expected)
+    assert float(data.max()) == header["peak_ugm3"]
+
+
+@pytest.mark.django_db
+def test_source_removed_volume_is_matching_stored_zero_field(client, inputs, settings, tmp_path):
+    first = submit(client, inputs, settings, tmp_path)["run_id"]
+    inputs["sources"][0]["emission_gs"] = 0
+    second = submit(client, inputs, settings, tmp_path)["run_id"]
+    headers = [client.post(f"/api/vayusim/runs/{pk}/volume/", {}).json() for pk in [first, second]]
+    for key in ["shape", "affine", "height_m", "centre", "engine_version", "resolution_m"]:
+        assert headers[0][key] == headers[1][key]
+    source = np.frombuffer(binary(client, headers[0]), dtype="<f4")
+    removed = np.frombuffer(binary(client, headers[1]), dtype="<f4")
+    assert source.max() > 0 and not removed.any()
+    np.testing.assert_array_equal(source - removed, source)
+
+
+@pytest.mark.django_db
+def test_historical_engine_without_volume_is_not_silently_recomputed(
+    client, inputs, settings, tmp_path
+):
+    pk = submit(client, inputs, settings, tmp_path)["run_id"]
+    run = ScenarioRun.objects.get(pk=pk)
+    run.engine_version = "historical-unavailable"
+    run.save(update_fields=["engine_version"])
+    assert client.post(f"/api/vayusim/runs/{pk}/volume/", {}).status_code == 400
+    assert not volume_paths(run)[0].exists()
+
+
+@pytest.mark.parametrize(
+    "grid", [{"width_m": 10000, "resolution_m": 25}, {"width_m": 1000, "resolution_m": 500}]
+)
+def test_volume_grid_is_bounded_and_keeps_requested_extent(grid):
+    spec = {
+        "centre": [77.2, 28.6],
+        "grid": grid,
+        "weather_values": {"wind_direction_deg": 270},
+        "receptor_height": 1.5,
+        "sources": [{"type": "point", "location": [77.2, 28.6], "height_m": 50}],
+    }
+    actual, _, heights, resolution = volume_geometry(spec)
+    assert max(actual["east"].shape) <= 100
+    assert len(heights) <= 58
+    assert actual["east"].shape[0] * resolution == grid["width_m"]
+    assert 1.5 in heights and 50 in heights
+
+
+@pytest.mark.django_db
+def test_volume_routes_return_404_for_unknown_run(client):
+    assert client.get("/api/vayusim/runs/999999/volume/").status_code == 404
+    assert client.post("/api/vayusim/runs/999999/volume/", {}).status_code == 404
+    assert client.get("/api/vayusim/runs/999999/volume.bin").status_code == 404
+"""Offline Phase 6B contracts; all fields originate in actual synthetic stored runs."""
+
+import copy
+import io
+import json
+from unittest.mock import patch
+
+import numpy as np
+import pytest
+from PIL import Image
+
+from apps.vayusim.models import ScenarioRun
+from apps.vayusim.service import run_response
+from tests import test_vayusim_api
+from tests.factories import CityFactory
+
+inputs = test_vayusim_api.inputs
+
+
+def submit(client, inputs, settings, tmp_path):
+    settings.BASE_DIR = tmp_path
+    response = client.post("/api/vayusim/run/", inputs, content_type="application/json")
+    assert response.status_code == 200, response.content
+    return response.json()
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    ("environment", "stability", "expected"),
+    [
+        ("urban", "C", "unvalidated_branch"),
+        ("urban", "F", "unvalidated_branch"),
+        ("urban", "D", "formula_check_only"),
+        ("rural", "C", "formula_check_only"),
+        ("rural", "F", "formula_check_only"),
+    ],
+)
+def test_status_on_run_scenario_header_and_export(
+    client, inputs, settings, tmp_path, environment, stability, expected
+):
+    inputs["environment"] = environment
+    run_data = submit(client, inputs, settings, tmp_path)
+    run = ScenarioRun.objects.get(pk=run_data["run_id"])
+    run.stability_class = stability
+    run.save(update_fields=["stability_class"])
+    before = copy.deepcopy(run.summary)
+    # Mutable scenario must not control the retained run's disclosure.
+    run.scenario.inputs["environment"] = "rural" if environment == "urban" else "urban"
+    run.scenario.save(update_fields=["inputs"])
+    detail = client.get(f"/api/vayusim/runs/{run.pk}/").json()
+    assert detail["validation_status"] == expected
+    assert detail["summary"] == {k: v for k, v in before.items() if k != "contours"}
+    assert client.get(detail["grid_header_url"]).json()["validation_status"] == expected
+    shared = client.get(f"/api/vayusim/scenarios/{run.scenario.share_slug}/").json()
+    assert shared["validation_status"] == shared["runs"][0]["validation_status"] == expected
+    page = client.get(f"/vayusim/?run={run.pk}").content.decode()
+    snapshot = json.loads(
+        page.split('id="vayu-initial" type="application/json">')[1].split("</script>")[0]
+    )
+    assert snapshot["inputs"]["environment"] == environment
+    image_response = client.get(detail["export_url"])
+    assert image_response.status_code == 200
+    image = Image.open(io.BytesIO(image_response.content))
+    assert image.info["validation_status"] == expected
+    assert expected.replace("_", " ").upper() in image.info["Description"]
+    # Annotation occupies actual image pixels as well as PNG metadata.
+    pixels = np.asarray(image)
+    assert np.unique(pixels[40:68, 24:800].reshape(-1, 3), axis=0).shape[0] > 10
+    run.refresh_from_db()
+    assert run.summary == before
+
+
+@pytest.mark.django_db
+def test_vertical_grid_is_stored_idempotent_and_get_never_computes(
+    client, inputs, settings, tmp_path
+):
+    value = submit(client, inputs, settings, tmp_path)
+    url = value["section_url"]
+    assert client.get(url).status_code == 404
+    response = client.post(url, {}, content_type="application/json")
+    assert response.status_code == 200
+    section = response.json()
+    assert section["inputs_hash"] == value["inputs_hash"]
+    assert section["validation_status"] == value["validation_status"]
+    assert len(section["values_ugm3"]) == len(section["height_m"])
+    assert len(section["values_ugm3"][0]) == len(section["distance_m"])
+    assert np.max(section["values_ugm3"]) > 0
+    with patch(
+        "apps.vayusim.presentation.simulate", side_effect=AssertionError("must read stored grid")
+    ):
+Get-Content : Cannot find path 'D:\EnviroInsights-India\config\settings\prod.py' because it does not exist.
+At line:3 char:1
++ Get-Content config/settings/prod.py -Encoding UTF8 -TotalCount 90
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\EnviroInsigh...ettings\prod.py:String) [Get-Content], ItemNotFoundEx
+   ception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 015-volume-and-page-tests (2026-10-16T14:34:36.2375740+05:30; exit 0)</summary>
+
+```powershell
+docker compose exec -T web ruff format tests/test_vayusim_volume.py
+docker compose exec -T web ruff check apps/vayusim tests/test_vayusim_volume.py
+docker compose exec -T web pytest tests/test_vayusim_volume.py tests/test_vayusim_frontend.py
+```
+
+```text
+1 file reformatted
+All checks passed!
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.1.1, pluggy-1.6.0
+cachedir: /tmp/pytest-cache
+django: version: 5.2.18, settings: enviroinsights.settings.dev (from env)
+rootdir: /app
+configfile: pyproject.toml
+plugins: platformdirs-4.12.3, hypothesis-6.169.1, django-4.14.0, anyio-4.15.1, Faker-40.41.0
+collected 20 items
+
+tests/test_vayusim_volume.py .......                                     [ 35%]
+tests/test_vayusim_frontend.py ...........                               [ 90%]
+tests/test_vayusim_volume.py ..                                          [100%]
+
+============================= 20 passed in 17.33s ==============================
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 017-preservation-and-settings-read (2026-10-16T14:35:06.6597023+05:30; exit 0)</summary>
+
+```powershell
+rg --files | Select-String -Pattern 'settings.prod|settings/prod|API_REFERENCE|api-reference|api.md'
+Get-Content .tools/phase7/preserve_examples.py -Encoding UTF8 -TotalCount 100
+Get-Content scripts/dev.ps1 -Encoding UTF8 | Select-Object -First 90
+```
+
+```text
+
+enviroinsights\settings\prod.py
+import hashlib
+import json
+import os
+import sys
+from pathlib import Path
+
+root = Path('/app')
+sys.path.insert(0, str(root))
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'enviroinsights.settings.dev')
+import django
+django.setup()
+from apps.vayusim.models import ScenarioRun
+
+old = json.loads((root / 'data/results/phase6b/example-snapshot-before.json').read_text(encoding='utf-8'))
+records = []
+for key, expected in old.items():
+    run = ScenarioRun.objects.get(pk=int(key))
+    assert run.inputs_hash == expected['inputs_hash'], key
+    assert run.summary == expected['summary'], key
+    path = Path(run.grid_file_path)
+    if not path.is_absolute():
+        path = root / path
+    actual = hashlib.sha256(path.read_bytes()).hexdigest()
+    assert actual == expected['grid_sha256'], key
+    records.append({'run_id': int(key), 'inputs_hash': run.inputs_hash,
+                    'grid_sha256': actual, 'peak_ugm3': run.summary['peak_ugm3'],
+                    'summary_unchanged': True})
+manifests = []
+for relative in ['data/results/phase6b/manifest.json', 'data/results/vayusim/verification/manifest.json']:
+    location = root / relative
+    if not location.is_file():
+        continue
+    manifest = json.loads(location.read_text(encoding='utf-8'))
+    files = manifest.get('artifact_files', {})
+    for relative_file, proof in files.items():
+        path = location.parent / relative_file
+        expected = proof['sha256'] if isinstance(proof, dict) else proof
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, str(path)
+    manifests.append({'manifest': relative, 'artifact_files_unchanged': len(files)})
+result = {'original_example_runs': records, 'prior_manifests': manifests}
+(root / 'data/results/phase7/examples-preserved.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+print(json.dumps(result, indent=2))
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory = $true, Position = 0)]
+    [ValidateSet('up', 'down', 'migrate', 'seed', 'test', 'lint', 'logs', 'shell',
+        'superuser', 'health', 'verify-worker', 'schema', 'manage')]
+    [string]$Target,
+    [Parameter(ValueFromRemainingArguments = $true)]
+    [string[]]$CommandArguments
+)
+
+$ErrorActionPreference = 'Stop'
+$projectRoot = Split-Path -Parent $PSScriptRoot
+$dockerCommand = Get-Command docker -ErrorAction SilentlyContinue
+if ($dockerCommand) {
+    $dockerExecutable = $dockerCommand.Source
+} else {
+    $candidates = @(
+        (Join-Path $env:LOCALAPPDATA 'Programs\DockerDesktop\resources\bin\docker.exe'),
+        (Join-Path $env:ProgramFiles 'Docker\Docker\resources\bin\docker.exe')
+    )
+    $dockerExecutable = $candidates | Where-Object { Test-Path -LiteralPath $_ } |
+        Select-Object -First 1
+}
+if (-not $dockerExecutable) {
+    throw 'Docker CLI is unavailable. Install Docker Desktop with its WSL 2 backend.'
+}
+
+# The CLI may be installed since this terminal opened. Its credential helper must
+# also be discoverable, without permanently changing the user's PATH.
+$originalPath = $env:PATH
+$originalTemp = $env:TEMP
+$originalTmp = $env:TMP
+$env:PATH = "$(Split-Path -Parent $dockerExecutable);$env:PATH"
+$projectTemp = Join-Path $projectRoot '.tools\temp'
+New-Item -ItemType Directory -Path $projectTemp -Force | Out-Null
+$env:TEMP = $projectTemp
+$env:TMP = $projectTemp
+
+function Invoke-Compose {
+    param([string[]]$DockerArguments)
+    # PowerShell 5.1 turns redirected native stderr (including INFO logs) into
+    # error records. Keep that output visible and use the real process exit code.
+    $previousErrorPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = 'Continue'
+        & $dockerExecutable compose @DockerArguments
+        $composeExitCode = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $previousErrorPreference
+    }
+    if ($composeExitCode -ne 0) {
+        throw "docker compose $($DockerArguments -join ' ') failed (exit $composeExitCode)."
+    }
+}
+
+Push-Location -LiteralPath $projectRoot
+try {
+    switch ($Target) {
+        'up' { Invoke-Compose @('up', '-d', '--build') }
+        'down' { Invoke-Compose @('down') }
+        'migrate' { Invoke-Compose @('exec', 'web', 'python', 'manage.py', 'migrate', '--noinput') }
+        'seed' { Invoke-Compose @('exec', 'web', 'python', 'manage.py', 'seed_reference') }
+        'test' {
+            Invoke-Compose @('exec', '-T', 'web', 'python', 'manage.py', 'check',
+                '--settings=enviroinsights.settings.test')
+            Invoke-Compose @('exec', '-T', 'web', 'python', 'manage.py', 'makemigrations',
+                '--check', '--dry-run', '--settings=enviroinsights.settings.test')
+            Invoke-Compose @('exec', '-T', '-e', 'OLLAMA_ENABLED=false', '-e',
+                'LLM_PROVIDER=extractive', '-e', 'HYPOTHESIS_STORAGE_DIRECTORY=/tmp/hypothesis',
+                'web', 'pytest', '--ds=enviroinsights.settings.test')
+        }
+        'lint' {
+            Invoke-Compose @('exec', '-T', 'web', 'ruff', 'check', '.')
+            Invoke-Compose @('exec', '-T', 'web', 'ruff', 'format', '--check', '.')
+        }
+        'logs' { Invoke-Compose @('logs', '-f', '--tail=100') }
+        'shell' { Invoke-Compose @('exec', 'web', 'python', 'manage.py', 'shell') }
+        'superuser' { Invoke-Compose @('exec', 'web', 'python', 'manage.py', 'createsuperuser') }
+        'health' {
+            $healthCode = 'import json, urllib.request; print(json.dumps(json.load(urllib.request.urlopen("http://localhost:8000/api/health/")), indent=2))'
+            # PowerShell 5.1's legacy native quoting drops embedded quote marks;
+            # passing Python via stdin works identically in PowerShell 5.1 and 7.
+            $healthCode | & $dockerExecutable compose exec -T web python -
+            if ($LASTEXITCODE -ne 0) { throw "Health check failed (exit $LASTEXITCODE)." }
+        }
+        'verify-worker' { Invoke-Compose @('exec', '-T', 'web', 'python', 'manage.py', 'verify_worker') }
+        'schema' {
+            Invoke-Compose @('exec', '-T', 'web', 'python', 'manage.py', 'spectacular',
+                '--validate', '--fail-on-warn')
+        }
+
+
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 016-browser-end-to-end (2026-10-16T14:34:56.1801460+05:30; exit 0)</summary>
+
+```powershell
+node .tools/vayusim3d/browser.cjs
+```
+
+```text
+Delhi initial 3D {"state":{"view":"3d","runId":62,"sourceRunId":62,"baselineRunId":null,"mode":"source","shape":[38,100,100],"heightM":1.5,"displayedPoints":16866,"cacheSize":1,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[3.3739981361812132,5.603876257625085,3.8496463009303596,-2.193347215652466,1.149999976158142,-1.7176990509033203],"zeroField":false,"volumePeak":10.941841125488281,"nativeGroundPeak":15.641839027404785},"osmRequests":0}
+Height and detail use cache {"heightM":237.5,"extraRequests":0,"cameraUnchanged":true}
+Upright section {"sectionVisible":true}
+Sources removed {"state":{"view":"3d","runId":162,"sourceRunId":62,"baselineRunId":162,"mode":"baseline","shape":[38,100,100],"heightM":237.5,"displayedPoints":0,"cacheSize":2,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[3.3739981361812132,5.603876257625085,3.8496463009303596,-2.193347215652466,1.149999976158142,-1.7176990509033203],"zeroField":true,"volumePeak":0,"nativeGroundPeak":0},"cameraUnchanged":true}
+Source difference {"state":{"view":"3d","runId":62,"sourceRunId":62,"baselineRunId":162,"mode":"difference","shape":[38,100,100],"heightM":237.5,"displayedPoints":16866,"cacheSize":2,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[3.3739981361812132,5.603876257625085,3.8496463009303596,-2.193347215652466,1.149999976158142,-1.7176990509033203],"zeroField":false,"volumePeak":10.941841125488281,"nativeGroundPeak":15.641839027404785},"cameraUnchanged":true}
+Accessible camera controls {"keyboardOrbit":true,"topSideReset":true}
+Sidebar and theme {"sidebarCollapsed":true,"theme":"light"}
+Vertical tab {"text":"unvalidated branch · Vertical cross-section from stored grid data only · origin 77.209, 28.6139 · 61 heights × 101 distances. All retained sources contribute; transect starts at first source."}
+Original 2D map {"visible":true}
+Stored example 63 {"state":{"view":"3d","runId":63,"sourceRunId":63,"baselineRunId":null,"mode":"source","shape":[38,100,100],"heightM":1.5,"displayedPoints":15812,"cacheSize":1,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[7.454058730017696,4.935567159185055,3.426005327117,2.0658497810363774,0.6250000000000001,-1.962203621864319],"zeroField":false,"volumePeak":8.070226669311523,"nativeGroundPeak":11.536741256713867}}
+Stored example 64 {"state":{"view":"3d","runId":64,"sourceRunId":64,"baselineRunId":null,"mode":"source","shape":[38,100,100],"heightM":1.5,"displayedPoints":3824,"cacheSize":1,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[2.886226461508155,4.299313391191388,6.828571365454079,-2.370727777481079,0.09375,1.5716171264648438],"zeroField":false,"volumePeak":35.7042236328125,"nativeGroundPeak":18.990890502929688}}
+Preparing real archived 24-hour playback; this computes supplementary artifacts on first use.
+Day volume preparation {"day":{"available":24,"cacheSize":24},"state":{"view":"3d","runId":163,"sourceRunId":163,"baselineRunId":null,"mode":"source","shape":[38,100,100],"heightM":1.5,"displayedPoints":0,"cacheSize":24,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[3.3739981361812132,5.603876257625085,3.8496463009303596,-2.193347215652466,1.149999976158142,-1.7176990509033203],"zeroField":true,"volumePeak":0,"nativeGroundPeak":0}}
+Hourly playback {"extraVolumeRequests":0,"state":{"view":"3d","runId":166,"sourceRunId":166,"baselineRunId":null,"mode":"source","shape":[38,100,100],"heightM":1.5,"displayedPoints":0,"cacheSize":24,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[3.3739981361812132,5.603876257625085,3.8496463009303596,-2.193347215652466,1.149999976158142,-1.7176990509033203],"zeroField":true,"volumePeak":0,"nativeGroundPeak":0},"timeline":"2025-01-15T03:00:00+05:30 · formula check only"}
+Phone layout {"width":390,"overflow":false,"tabsVisible":true}
+Missing input {"fieldCleared":true,"text":"No field for this hour. Missing data have not been replaced with zero."}
+Tab keyboard and reduced motion {"selected":"section","reducedMotion":true}
+No WebGL fallback {"static2D":true}
+BROWSER CHECKS PASSED 17
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 019-change-inventory (2026-10-16T14:36:23.8308876+05:30; exit 0)</summary>
+
+```powershell
+Get-Content enviroinsights/settings/prod.py -Encoding UTF8 -TotalCount 110
+git status --short --untracked-files=normal
+```
+
+```text
+from django.core.exceptions import ImproperlyConfigured
+
+from .base import *
+
+if len(SECRET_KEY) < 50 or SECRET_KEY.startswith("replace-"):
+    raise ImproperlyConfigured("Set a random DJANGO_SECRET_KEY of at least 50 characters")
+SECURE_SSL_REDIRECT = True
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
+SECURE_HSTS_SECONDS = 31536000
+SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+SECURE_HSTS_PRELOAD = True
+SECURE_CONTENT_TYPE_NOSNIFF = True
+X_FRAME_OPTIONS = "DENY"
+# Set only when an explicitly trusted proxy strips untrusted forwarding headers.
+if env.bool("DJANGO_TRUST_PROXY", default=False):
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+ M .gitignore
+ M apps/vayusim/api.py
+ M apps/vayusim/static/vayusim/cinematic.js
+ M apps/vayusim/templates/vayusim/cinematic.html
+ M apps/vayusim/urls.py
+ M docs/VALIDATION.md
+?? apps/vayusim/static/vayusim/vendor/
+?? apps/vayusim/static/vayusim/volume.css
+?? apps/vayusim/templates/vayusim/volume_panel.html
+?? apps/vayusim/volume.py
+?? data/raw/forecast/live/bengaluru/2026-10-14_2026-10-18.json.manifest.json
+?? data/raw/forecast/live/chennai/2026-10-14_2026-10-18.json.manifest.json
+?? data/raw/forecast/live/delhi/2026-10-14_2026-10-18.json.manifest.json
+?? data/raw/forecast/live/hyderabad/2026-10-14_2026-10-18.json.manifest.json
+?? data/raw/forecast/live/kolkata/2026-10-14_2026-10-18.json.manifest.json
+?? data/raw/forecast/live/mumbai/2026-10-14_2026-10-18.json.manifest.json
+?? data/raw/forecast/live/pune/2026-10-14_2026-10-18.json.manifest.json
+?? data/raw/openmeteo/ahmedabad/2026-10-03_2026-10-05.json.manifest.json
+?? data/raw/openmeteo/ahmedabad/2026-10-05_2026-10-07.json.manifest.json
+?? data/raw/openmeteo/ahmedabad/2026-10-07_2026-10-09.json.manifest.json
+?? data/raw/openmeteo/ahmedabad/2026-10-08_2026-10-10.json.manifest.json
+?? data/raw/openmeteo/bengaluru/2026-10-03_2026-10-05.json.manifest.json
+?? data/raw/openmeteo/bengaluru/2026-10-05_2026-10-07.json.manifest.json
+?? data/raw/openmeteo/bengaluru/2026-10-07_2026-10-09.json.manifest.json
+?? data/raw/openmeteo/bengaluru/2026-10-08_2026-10-10.json.manifest.json
+?? data/raw/openmeteo/chennai/2026-10-03_2026-10-05.json.manifest.json
+?? data/raw/openmeteo/chennai/2026-10-05_2026-10-07.json.manifest.json
+?? data/raw/openmeteo/chennai/2026-10-07_2026-10-09.json.manifest.json
+?? data/raw/openmeteo/chennai/2026-10-08_2026-10-10.json.manifest.json
+?? data/raw/openmeteo/delhi/2026-10-03_2026-10-05.json.manifest.json
+?? data/raw/openmeteo/delhi/2026-10-05_2026-10-07.json.manifest.json
+?? data/raw/openmeteo/delhi/2026-10-07_2026-10-09.json.manifest.json
+?? data/raw/openmeteo/delhi/2026-10-08_2026-10-10.json.manifest.json
+?? data/raw/openmeteo/hyderabad/2026-10-03_2026-10-05.json.manifest.json
+?? data/raw/openmeteo/hyderabad/2026-10-05_2026-10-07.json.manifest.json
+?? data/raw/openmeteo/hyderabad/2026-10-07_2026-10-09.json.manifest.json
+?? data/raw/openmeteo/hyderabad/2026-10-08_2026-10-10.json.manifest.json
+?? data/raw/openmeteo/jaipur/2026-10-03_2026-10-05.json.manifest.json
+?? data/raw/openmeteo/jaipur/2026-10-05_2026-10-07.json.manifest.json
+?? data/raw/openmeteo/jaipur/2026-10-07_2026-10-09.json.manifest.json
+?? data/raw/openmeteo/jaipur/2026-10-08_2026-10-10.json.manifest.json
+?? data/raw/openmeteo/kanpur/2026-10-03_2026-10-05.json.manifest.json
+?? data/raw/openmeteo/kanpur/2026-10-05_2026-10-07.json.manifest.json
+?? data/raw/openmeteo/kanpur/2026-10-07_2026-10-09.json.manifest.json
+?? data/raw/openmeteo/kanpur/2026-10-08_2026-10-10.json.manifest.json
+?? data/raw/openmeteo/kolkata/2026-10-03_2026-10-05.json.manifest.json
+?? data/raw/openmeteo/kolkata/2026-10-05_2026-10-07.json.manifest.json
+?? data/raw/openmeteo/kolkata/2026-10-07_2026-10-09.json.manifest.json
+?? data/raw/openmeteo/kolkata/2026-10-08_2026-10-10.json.manifest.json
+?? data/raw/openmeteo/lucknow/2026-10-03_2026-10-05.json.manifest.json
+?? data/raw/openmeteo/lucknow/2026-10-05_2026-10-07.json.manifest.json
+?? data/raw/openmeteo/lucknow/2026-10-07_2026-10-09.json.manifest.json
+?? data/raw/openmeteo/lucknow/2026-10-08_2026-10-10.json.manifest.json
+?? data/raw/openmeteo/mumbai/2026-10-03_2026-10-05.json.manifest.json
+?? data/raw/openmeteo/mumbai/2026-10-05_2026-10-07.json.manifest.json
+?? data/raw/openmeteo/mumbai/2026-10-07_2026-10-09.json.manifest.json
+?? data/raw/openmeteo/mumbai/2026-10-08_2026-10-10.json.manifest.json
+?? data/raw/openmeteo/patna/2026-10-03_2026-10-05.json.manifest.json
+?? data/raw/openmeteo/patna/2026-10-05_2026-10-07.json.manifest.json
+?? data/raw/openmeteo/patna/2026-10-07_2026-10-09.json.manifest.json
+?? data/raw/openmeteo/patna/2026-10-08_2026-10-10.json.manifest.json
+?? data/raw/openmeteo/pune/2026-10-03_2026-10-05.json.manifest.json
+?? data/raw/openmeteo/pune/2026-10-05_2026-10-07.json.manifest.json
+?? data/raw/openmeteo/pune/2026-10-07_2026-10-09.json.manifest.json
+?? data/raw/openmeteo/pune/2026-10-08_2026-10-10.json.manifest.json
+?? data/results/phase6b/
+?? data/results/phase7/
+?? data/results/phase7fix/
+?? data/results/phase7verify/
+?? docs/results/vayusim3d-desktop-dark.png
+?? docs/results/vayusim3d-desktop-light.png
+?? docs/results/vayusim3d-difference.png
+?? docs/results/vayusim3d-height-slice.png
+?? docs/results/vayusim3d-missing-hour.png
+?? docs/results/vayusim3d-phone-dark.png
+?? docs/results/vayusim3d-phone-light.png
+?? docs/results/vayusim3d-playback.png
+?? docs/results/vayusim3d-sources-removed.png
+?? docs/results/vayusim3d-upright-section.png
+?? docs/results/vayusim3d-vertical-tab.png
+?? docs/results/vayusim3d-webgl-fallback.png
+?? frontend/
+?? tests/test_vayusim_volume.py
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 020-night-frame-sanity (2026-10-16T14:36:48.7271545+05:30; exit 0)</summary>
+
+```powershell
+$runCheck = @"
+import json, urllib.request
+for run_id in [62,163,166,175]:
+    d=json.load(urllib.request.urlopen('http://localhost:8000/api/vayusim/runs/'+str(run_id)+'/'))
+    print(json.dumps({'run':run_id,'datetime':d['inputs']['datetime'],'rates':[s['emission_gs'] for s in d['inputs']['sources']],'weather':d['summary']['weather'],'peak':d['summary']['peak_ugm3'],'flags':d['flags']}))
+"@
+$runCheck | docker compose exec -T web python -
+npm.cmd --prefix frontend/vayusim3d run build
+```
+
+```text
+docker : Traceback (most recent call last):
+At line:7 char:13
++ $runCheck | docker compose exec -T web python -
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  File "<stdin>", line 4, in <module>
+KeyError: 'inputs'
+
+> build
+> node build.mjs
+
+Built local VayuSim 3D bundle (Three.js 0.186.1); no runtime CDN dependency.
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 021-retained-frame-inspection (2026-10-16T14:37:01.2348248+05:30; exit 0)</summary>
+
+```powershell
+$runCheck = @"
+import os, json, sys
+sys.path.insert(0,'/app');os.environ.setdefault('DJANGO_SETTINGS_MODULE','enviroinsights.settings.dev')
+import django;django.setup()
+from apps.vayusim.models import ScenarioRun
+for run in ScenarioRun.objects.filter(pk__in=[62,163,166,175]):
+    print(json.dumps({'run':run.pk,'datetime':run.inputs['datetime'],'rates':[s['emission_gs'] for s in run.inputs['sources']],'weather':run.summary['weather'],'peak':run.summary['peak_ugm3'],'flags':run.summary.get('flags')}))
+"@
+$runCheck | docker compose exec -T web python -
+```
+
+```text
+{"run": 62, "datetime": "2025-01-15T06:30:00+00:00", "rates": [1.0], "weather": {"daytime": true, "temperature_k": 285.65, "wind_speed_ms": 3.26, "cloud_fraction": 0.71, "mixing_height_m": 815.0, "stability_class": "C", "wind_direction_deg": 126.0, "solar_radiation_wm2": 501.0}, "peak": 15.641839027404785, "flags": null}
+{"run": 163, "datetime": "2025-01-14T18:30:00+00:00", "rates": [1.0], "weather": {"daytime": false, "temperature_k": 283.15, "wind_speed_ms": 2.36, "cloud_fraction": 0.18, "mixing_height_m": 25.0, "stability_class": "F", "wind_direction_deg": 122.0, "solar_radiation_wm2": 0.0}, "peak": 0.0, "flags": null}
+{"run": 166, "datetime": "2025-01-14T21:30:00+00:00", "rates": [1.0], "weather": {"daytime": false, "temperature_k": 282.45, "wind_speed_ms": 0.61, "cloud_fraction": 1.0, "mixing_height_m": 10.0, "stability_class": "D", "wind_direction_deg": 99.0, "solar_radiation_wm2": 0.0}, "peak": 0.0, "flags": null}
+{"run": 175, "datetime": "2025-01-15T07:30:00+00:00", "rates": [1.0], "weather": {"daytime": true, "temperature_k": 288.15, "wind_speed_ms": 3.57, "cloud_fraction": 0.56, "mixing_height_m": 940.0, "stability_class": "C", "wind_direction_deg": 121.0, "solar_radiation_wm2": 545.0}, "peak": 14.283584594726562, "flags": null}
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 018-full-validation (2026-10-16T14:35:25.2844135+05:30; exit 0)</summary>
+
+```powershell
+.\scripts\dev.ps1 lint
+.\scripts\dev.ps1 test
+docker compose exec -T web python manage.py check --deploy --settings=enviroinsights.settings.prod
+.\scripts\dev.ps1 health
+```
+
+```text
+All checks passed!
+284 files already formatted
+System check identified no issues (0 silenced).
+No changes detected
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.1.1, pluggy-1.6.0
+cachedir: /tmp/pytest-cache
+django: version: 5.2.18, settings: enviroinsights.settings.test (from option)
+rootdir: /app
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.12.3, hypothesis-6.169.1, django-4.14.0, anyio-4.15.1, Faker-40.41.0
+collected 331 items
+
+tests/test_admin.py ..                                                   [  0%]
+tests/test_analytics.py ....                                             [  1%]
+tests/test_api.py ...                                                    [  2%]
+tests/test_database.py ......                                            [  4%]
+tests/test_deweather_diagnostics.py ...                                  [  5%]
+tests/test_forecast_operations.py ..                                     [  6%]
+tests/test_forecast_persistence_equivalence.py ..                        [  6%]
+tests/test_forecast_serving_policy.py ........................           [ 13%]
+tests/test_forecasting.py .                                              [ 14%]
+tests/test_ingest_api.py ....                                            [ 15%]
+tests/test_ingest_sources.py ...................                         [ 21%]
+tests/test_phase7_dashboard.py .                                         [ 21%]
+tests/test_rag_audit.py .                                                [ 21%]
+tests/test_rag_pipeline.py .......................                       [ 28%]
+tests/test_research_api.py .                                             [ 29%]
+tests/test_research_clocks.py ..                                         [ 29%]
+tests/test_seed.py .                                                     [ 29%]
+tests/test_vayusim_api.py ..............                                 [ 34%]
+tests/test_vayusim_frontend.py ...........                               [ 37%]
+tests/test_vayusim_volume.py .......                                     [ 39%]
+tests/test_vectors.py ..                                                 [ 40%]
+tests/test_database.py .                                                 [ 40%]
+tests/test_vayusim_api.py .                                              [ 40%]
+tests/test_worker.py .                                                   [ 41%]
+tests/test_analytics.py ...................                              [ 46%]
+tests/test_dashboard_evidence.py ..                                      [ 47%]
+tests/test_deweather_diagnostics.py ....                                 [ 48%]
+tests/test_forecast_intervals.py .                                       [ 48%]
+tests/test_forecast_operations.py ...                                    [ 49%]
+tests/test_forecast_persistence_equivalence.py ..........                [ 52%]
+tests/test_forecast_serving_policy.py ..                                 [ 53%]
+tests/test_forecasting.py .................                              [ 58%]
+tests/test_foundation.py .....................                           [ 64%]
+tests/test_ingest_sources.py ......                                      [ 66%]
+tests/test_ingest_units.py .....................                         [ 73%]
+tests/test_phase6a_audit.py .......                                      [ 75%]
+tests/test_phase6a_fix.py ...                                            [ 76%]
+tests/test_phase7_dashboard.py ............                              [ 79%]
+tests/test_rag_pipeline.py ...........                                   [ 83%]
+tests/test_rag_resident_worker.py .                                      [ 83%]
+tests/test_research_methods.py .....                                     [ 84%]
+tests/test_vayusim_api.py ....                                           [ 86%]
+tests/test_vayusim_independent_references.py ........                    [ 88%]
+tests/test_vayusim_physics.py ....................................       [ 99%]
+tests/test_vayusim_volume.py ..                                          [100%]
+
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:47
+  /usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:47: PendingDeprecationWarning: The set_bad function will be deprecated in a future version. Use cmap.with_extremes(bad=...) or Colormap(bad=...) instead.
+    red_blue.set_bad(gray_rgb.tolist(), 1.0)
+
+../usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:48
+  /usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:48: PendingDeprecationWarning: The set_over function will be deprecated in a future version. Use cmap.with_extremes(over=...) or Colormap(over=...) instead.
+    red_blue.set_over(gray_rgb.tolist(), 1.0)
+
+../usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:49
+  /usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:49: PendingDeprecationWarning: The set_under function will be deprecated in a future version. Use cmap.with_extremes(under=...) or Colormap(under=...) instead.
+    red_blue.set_under(gray_rgb.tolist(), 1.0)  # "under" is incorrectly used instead of "bad" in the scatter plot
+
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 16 from C header, got 96 from PyObject
+
+tests/test_forecast_operations.py: 96 warnings
+tests/test_forecasting.py: 32 warnings
+  /app/tests/test_forecasting.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    "available_by": issue_end(day.date()) - pd.Timedelta(hours=12),
+
+tests/test_forecast_operations.py::test_sarimax_state_never_assimilates_future_target_labels
+  /usr/local/lib/python3.12/site-packages/statsmodels/tsa/statespace/mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+    mlefit = super().fit(
+
+tests/test_forecasting.py::test_every_feature_available_by_issue_end_and_future_pm_has_no_effect
+  /app/tests/test_forecasting.py:91: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    bad["weather_available_by"] = cutoff + pd.Timedelta(hours=1)
+
+tests/test_forecasting.py::test_rolling_origins_and_tuning_calibration_labels_are_purged
+  /app/tests/test_forecasting.py:102: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    {"issued_for_date": dates, "target_date": dates + pd.Timedelta(days=3), "y": 20.0},
+
+tests/test_research_methods.py: 12 warnings
+  /app/tests/test_research_methods.py:84: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    first - pd.Timedelta(hours=24), first + pd.Timedelta(days=8), inclusive="left"
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================ 331 passed, 147 warnings in 133.41s (0:02:13) =================
+System check identified no issues (0 silenced).
+{
+  "ok": true,
+  "checks": {
+    "database": {
+      "ok": true
+    },
+    "extensions": {
+      "postgis": {
+        "ok": true,
+        "version": "3.6.4"
+      },
+      "timescaledb": {
+        "ok": true,
+        "version": "2.30.2"
+      },
+      "vector": {
+        "ok": true,
+        "version": "0.8.7"
+      }
+    },
+    "redis": {
+      "ok": true
+    },
+    "celery": {
+      "ok": true
+    }
+  }
+}
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 023-examples-and-dependency-audit (2026-10-16T14:40:11.2581183+05:30; exit 0)</summary>
+
+```powershell
+$preservationScript = (Get-Content .tools/phase7/preserve_examples.py -Encoding UTF8 -Raw).Replace('data/results/phase7/examples-preserved.json','data/results/vayusim3d/examples-preserved.json')
+[IO.File]::WriteAllText((Join-Path $PWD '.tools/vayusim3d/preserve.py'), $preservationScript, [Text.UTF8Encoding]::new($false))
+docker compose exec -T web python .tools/vayusim3d/preserve.py
+npm.cmd --prefix frontend/vayusim3d audit --omit=dev --audit-level=moderate
+```
+
+```text
+{
+  "original_example_runs": [
+    {
+      "run_id": 62,
+      "inputs_hash": "492de71df7303cc0f71468f5acc9f74fd53c6cf9a818bb0bc511e2fd1a0ed4c4",
+      "grid_sha256": "d1aaf3e80b3890463af41998244f9c8136f549b0e649c814389968cd45ad9592",
+      "peak_ugm3": 15.641839027404785,
+      "summary_unchanged": true
+    },
+    {
+      "run_id": 63,
+      "inputs_hash": "bf7cda428744e8aab1e69de374b9838f9ce05742e41be720348fb3c2b79238ca",
+      "grid_sha256": "6adfb341ceda54cf51e39be0a9a71a81cff112979cb662a6311caa46976f150c",
+      "peak_ugm3": 11.536741256713867,
+      "summary_unchanged": true
+    },
+    {
+      "run_id": 64,
+      "inputs_hash": "c2807c34a76bc3e9a5d6e6bf9b1ed5fe2cb9e308ebd539e6dc033eb070808e84",
+      "grid_sha256": "528d6c0080dab5c48dd2bf7716529d4d26e0f49f1b0ce07d2292b54e1f562663",
+      "peak_ugm3": 18.990890502929688,
+      "summary_unchanged": true
+    }
+  ],
+  "prior_manifests": [
+    {
+      "manifest": "data/results/phase6b/manifest.json",
+      "artifact_files_unchanged": 131
+    }
+  ]
+}
+found 0 vulnerabilities
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 024-frozen-identities (2026-10-16T14:41:05.4394555+05:30; exit 0)</summary>
+
+```powershell
+Get-Content .dockerignore -Encoding UTF8
+Get-ChildItem apps/vayusim/static/vayusim/vendor | Select-Object Name, Length
+python .tools/vayusim3d/identity.py after
+```
+
+```text
+.git
+.env
+.env.*
+!.env.example
+.venv
+.tools
+__pycache__
+.pytest_cache
+.ruff_cache
+media
+staticfiles
+*.pyc
+data/raw
+data/results
+data/models
+data/mlflow
+
+Name                  Length
+----                  ------
+README.md                751
+three-LICENSE.txt       1081
+volume3d.js           590142
+volume3d.js.LEGAL.txt    188
+{
+  "stage": "after",
+  "phase3a2": {
+    "files": 316,
+    "aggregate_sha256": "c64f5280ed274fe25dd6556028d7e924da6b5c2196c4214f1fc11d7da944c350"
+  },
+  "phase4": {
+    "files": 776,
+    "aggregate_sha256": "35ea23dbb976c1ddf5cb176c6f095d9226063e891bca23ba355087369945b8b4"
+  },
+  "phase5": {
+    "files": 4,
+    "aggregate_sha256": "51c3354d68206b082d1f2c240c76c8c230da06ffc23754c2a147e624b6ec0d23"
+  },
+  "phase4_all_artifacts": {
+    "files": 967,
+    "aggregate_sha256": "302ad61bf22f1d9e617d052a113f027c4c5ce80064d6e99c99766c8b8bc97335"
+  },
+  "existing_tests": {
+    "files": 58,
+    "aggregate_sha256": "d6a82fb3b766b6661c9092d4b753a7ad13e5d7bb28f5a4b673b74fa17a63fefa"
+  },
+  "historical_results": {
+    "files": 94,
+    "aggregate_sha256": "f801003cc8a8602871e043b2733cb444e2fcbcf1352bc7856fc3fc48ba5c374c"
+  },
+  "physics_and_presets": {
+    "files": 6,
+    "aggregate_sha256": "60f44bf7573b84522f49d5dc3fba3a2e97483b1995ccd6d2765e429deb815a0e"
+  },
+  "phase5_questions_sha256": "f9e6d1eb712a772d4fac98479a98676b54ab9e7fb05219df8a1ecf667ee960b4"
+}
+
+
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 022-final-browser-regression (2026-10-16T14:39:56.5498703+05:30; exit 0)</summary>
+
+```powershell
+npm.cmd --prefix frontend/vayusim3d run build
+node .tools/vayusim3d/browser.cjs
+```
+
+```text
+
+> build
+> node build.mjs
+
+Built local VayuSim 3D bundle (Three.js 0.186.1); no runtime CDN dependency.
+Delhi initial 3D {"state":{"view":"3d","runId":62,"sourceRunId":62,"baselineRunId":null,"mode":"source","shape":[38,100,100],"heightM":1.5,"displayedPoints":16866,"eligiblePoints":16866,"cacheSize":1,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[3.3739981361812132,5.603876257625085,3.8496463009303596,-2.193347215652466,1.149999976158142,-1.7176990509033203],"zeroField":false,"volumePeak":10.941841125488281,"nativeGroundPeak":15.641839027404785},"osmRequests":0}
+Height and detail use cache {"heightM":237.5,"extraRequests":0,"cameraUnchanged":true}
+Upright section {"sectionVisible":true}
+Sources removed {"state":{"view":"3d","runId":162,"sourceRunId":62,"baselineRunId":162,"mode":"baseline","shape":[38,100,100],"heightM":237.5,"displayedPoints":0,"eligiblePoints":0,"cacheSize":2,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[3.3739981361812132,5.603876257625085,3.8496463009303596,-2.193347215652466,1.149999976158142,-1.7176990509033203],"zeroField":true,"volumePeak":0,"nativeGroundPeak":0},"cameraUnchanged":true}
+Source difference {"state":{"view":"3d","runId":62,"sourceRunId":62,"baselineRunId":162,"mode":"difference","shape":[38,100,100],"heightM":237.5,"displayedPoints":16866,"eligiblePoints":16866,"cacheSize":2,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[3.3739981361812132,5.603876257625085,3.8496463009303596,-2.193347215652466,1.149999976158142,-1.7176990509033203],"zeroField":false,"volumePeak":10.941841125488281,"nativeGroundPeak":15.641839027404785},"cameraUnchanged":true}
+Accessible camera controls {"keyboardOrbit":true,"topSideReset":true}
+Sidebar and theme {"sidebarCollapsed":true,"theme":"light"}
+Vertical tab {"text":"unvalidated branch · Vertical cross-section from stored grid data only · origin 77.209, 28.6139 · 61 heights × 101 distances. All retained sources contribute; transect starts at first source."}
+Original 2D map {"visible":true}
+Stored example 63 {"state":{"view":"3d","runId":63,"sourceRunId":63,"baselineRunId":null,"mode":"source","shape":[38,100,100],"heightM":1.5,"displayedPoints":15812,"eligiblePoints":15812,"cacheSize":1,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[7.454058730017696,4.935567159185055,3.426005327117,2.0658497810363774,0.6250000000000001,-1.962203621864319],"zeroField":false,"volumePeak":8.070226669311523,"nativeGroundPeak":11.536741256713867}}
+Stored example 64 {"state":{"view":"3d","runId":64,"sourceRunId":64,"baselineRunId":null,"mode":"source","shape":[38,100,100],"heightM":1.5,"displayedPoints":3824,"eligiblePoints":3824,"cacheSize":1,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[2.886226461508155,4.299313391191388,6.828571365454079,-2.370727777481079,0.09375,1.5716171264648438],"zeroField":false,"volumePeak":35.7042236328125,"nativeGroundPeak":18.990890502929688}}
+Preparing real archived 24-hour playback; this computes supplementary artifacts on first use.
+Day volume preparation {"day":{"available":24,"cacheSize":24},"state":{"view":"3d","runId":163,"sourceRunId":163,"baselineRunId":null,"mode":"source","shape":[38,100,100],"heightM":1.5,"displayedPoints":0,"eligiblePoints":0,"cacheSize":24,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[3.3739981361812132,5.603876257625085,3.8496463009303596,-2.193347215652466,1.149999976158142,-1.7176990509033203],"zeroField":true,"volumePeak":0,"nativeGroundPeak":0}}
+Hourly playback {"extraVolumeRequests":0,"state":{"view":"3d","runId":177,"sourceRunId":177,"baselineRunId":null,"mode":"source","shape":[38,100,100],"heightM":1.5,"displayedPoints":18104,"eligiblePoints":18104,"cacheSize":24,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[3.3739981361812132,5.603876257625085,3.8496463009303596,-2.193347215652466,1.149999976158142,-1.7176990509033203],"zeroField":false,"volumePeak":12.428711891174316,"nativeGroundPeak":17.767385482788086},"timeline":"2025-01-15T15:00:00+05:30 · unvalidated branch"}
+Phone layout {"width":390,"overflow":false,"tabsVisible":true}
+Missing input {"browserResponseFixture":true,"fieldCleared":true,"comparisonDisabled":true,"text":"No field for this hour. Missing data have not been replaced with zero."}
+Tab keyboard and reduced motion {"selected":"section","reducedMotion":true}
+No WebGL fallback {"static2D":true}
+BROWSER CHECKS PASSED 17
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 025-tooling-format-read (2026-10-16T14:41:56.9300424+05:30; exit 0)</summary>
+
+```powershell
+Get-Content frontend/vayusim3d/package.json -Encoding UTF8
+Get-Content .dockerignore -Encoding UTF8 -TotalCount 10
+Get-Content apps/vayusim/api.py -Encoding UTF8 -TotalCount 80
+```
+
+```text
+{
+  "name": "enviroinsights-vayusim3d",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "three": "0.186.1" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}
+.git
+.env
+.env.*
+!.env.example
+.venv
+.tools
+__pycache__
+.pytest_cache
+.ruff_cache
+media
+from datetime import datetime, timedelta
+from pathlib import Path
+
+import numpy as np
+from django.conf import settings
+from django.http import FileResponse, HttpResponse
+from django.shortcuts import get_object_or_404
+from drf_spectacular.utils import OpenApiTypes, extend_schema
+from rest_framework import serializers
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from apps.warehouse.models import City
+
+from .artifacts import overlay_png
+from .models import Scenario, ScenarioRun
+from .presentation import export_png, section_path, store_section
+from .presets import presets
+from .serializers import RunSerializer
+from .service import ensure_grid, interpretation, run_response, run_scenario, validation_status
+from .volume import store_volume, volume_paths
+from .weather import IST, background_stations
+
+
+class RunView(APIView):
+    @extend_schema(request=RunSerializer, responses=OpenApiTypes.OBJECT)
+    def post(self, request):
+        serializer = RunSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        run, cached = run_scenario(serializer.validated_data)
+        return Response(run_response(run, cached))
+
+
+class RunDetailView(APIView):
+    @extend_schema(responses=OpenApiTypes.OBJECT)
+    def get(self, request, run_id):
+        return Response(
+            run_response(
+                get_object_or_404(ScenarioRun.objects.select_related("scenario"), pk=run_id)
+            )
+        )
+
+
+class GridView(APIView):
+    @extend_schema(responses=OpenApiTypes.BINARY)
+    def get(self, request, run_id, kind):
+        run = get_object_or_404(ScenarioRun, pk=run_id)
+        ensure_grid(run)
+        path = Path(settings.BASE_DIR) / run.grid_file_path
+        if kind == "json":
+            return Response(
+                {
+                    "run_id": run.pk,
+                    "validation_status": validation_status(run),
+                    "engine_version": run.engine_version,
+                    "inputs_hash": run.inputs_hash,
+                    **run.summary["grid"],
+                    "units": "µg/m³",
+                    "label": run.summary["label"],
+                    "nodata": None,
+                    "limitations": run.summary["limitations"],
+                    "flags": run.flags,
+                    "contours": run.summary.get("contours"),
+                    "interpretation": interpretation(run.inputs),
+                }
+            )
+        if kind == "png":
+            values = np.fromfile(path, dtype="<f4").reshape(run.summary["grid"]["shape"])
+            return HttpResponse(overlay_png(values), content_type="image/png")
+        response = FileResponse(path.open("rb"), content_type="application/octet-stream")
+        response["X-Grid-Header"] = f"/api/vayusim/grid/{run.pk}.json"
+        return response
+
+
+class ScenarioView(APIView):
+    @extend_schema(responses=OpenApiTypes.OBJECT)
+    def get(self, request, slug):
+        scenario = get_object_or_404(Scenario, share_slug=slug)
+        runs = list(scenario.runs.order_by("id"))
+        return Response(
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 026-reproducible-browser-tooling (2026-10-16T14:42:10.6657149+05:30; exit 0)</summary>
+
+```powershell
+$browserCheck = Get-Content .tools/vayusim3d/browser.cjs -Encoding UTF8 -Raw
+$browserCheck = $browserCheck.Replace("require('../ui-preview/node_modules/playwright')", "require('playwright')")
+$browserCheck = $browserCheck.Replace("const output='data/results/vayusim3d/browser.json';", "process.chdir(require('node:path').resolve(__dirname, '../..'));`nfs.mkdirSync('data/results/vayusim3d', {recursive:true});`nconst output='data/results/vayusim3d/browser.json';")
+[IO.File]::WriteAllText((Join-Path $PWD 'frontend/vayusim3d/verify.cjs'), $browserCheck, [Text.UTF8Encoding]::new($false))
+npm.cmd --prefix frontend/vayusim3d install --ignore-scripts --no-audit --no-fund
+npm.cmd --prefix frontend/vayusim3d run build
+rg -A 46 'class VolumeView' apps/vayusim/api.py
+```
+
+```text
+
+added 2 packages in 13s
+
+> build
+> node build.mjs
+
+Built local VayuSim 3D bundle (Three.js 0.186.1); no runtime CDN dependency.
+class VolumeView(APIView):
+    @extend_schema(responses=OpenApiTypes.OBJECT)
+    def get(self, request, run_id):
+        import json
+
+        run = get_object_or_404(ScenarioRun, pk=run_id)
+        header, binary = volume_paths(run)
+        if not header.is_file() or not binary.is_file():
+            return Response({"detail": "No stored 3D volume; POST here to create it"}, status=404)
+        return Response(json.loads(header.read_text(encoding="utf-8")))
+
+    @extend_schema(request=None, responses=OpenApiTypes.OBJECT)
+    def post(self, request, run_id):
+        run = get_object_or_404(ScenarioRun, pk=run_id)
+        store_volume(run)
+        return self.get(request, run_id)
+
+
+class VolumeBinaryView(APIView):
+    @extend_schema(responses=OpenApiTypes.BINARY)
+    def get(self, request, run_id):
+        run = get_object_or_404(ScenarioRun, pk=run_id)
+        header, binary = volume_paths(run)
+        if not header.is_file() or not binary.is_file():
+            return Response(
+                {"detail": "No stored 3D volume; create it with POST /volume/"}, status=404
+            )
+        response = FileResponse(binary.open("rb"), content_type="application/octet-stream")
+        response["X-Volume-Header"] = f"/api/vayusim/runs/{run_id}/volume/"
+        return response
+
+
+class DayView(APIView):
+    @extend_schema(request=RunSerializer, responses=OpenApiTypes.OBJECT)
+    def post(self, request):
+        serializer = RunSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        inputs = serializer.validated_data
+        if inputs["weather_mode"] != "real":
+            raise serializers.ValidationError("Day mode requires real hourly weather")
+        start = (
+            inputs["datetime"].astimezone(IST).replace(hour=0, minute=0, second=0, microsecond=0)
+        )
+        hours = []
+        for hour in range(24):
+            moment = start + timedelta(hours=hour)
+            try:
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 027-committed-browser-check (2026-10-16T14:43:32.6817437+05:30; exit 0)</summary>
+
+```powershell
+npm.cmd --prefix frontend/vayusim3d run verify
+npm.cmd --prefix frontend/vayusim3d audit --audit-level=moderate
+```
+
+```text
+
+> verify
+> node verify.cjs
+
+Delhi initial 3D {"state":{"view":"3d","runId":62,"sourceRunId":62,"baselineRunId":null,"mode":"source","shape":[38,100,100],"heightM":1.5,"displayedPoints":16866,"eligiblePoints":16866,"cacheSize":1,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[3.3739981361812132,5.603876257625085,3.8496463009303596,-2.193347215652466,1.149999976158142,-1.7176990509033203],"zeroField":false,"volumePeak":10.941841125488281,"nativeGroundPeak":15.641839027404785},"osmRequests":0}
+Height and detail use cache {"heightM":237.5,"extraRequests":0,"cameraUnchanged":true}
+Upright section {"sectionVisible":true}
+Sources removed {"state":{"view":"3d","runId":162,"sourceRunId":62,"baselineRunId":162,"mode":"baseline","shape":[38,100,100],"heightM":237.5,"displayedPoints":0,"eligiblePoints":0,"cacheSize":2,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[3.3739981361812132,5.603876257625085,3.8496463009303596,-2.193347215652466,1.149999976158142,-1.7176990509033203],"zeroField":true,"volumePeak":0,"nativeGroundPeak":0},"cameraUnchanged":true}
+Source difference {"state":{"view":"3d","runId":62,"sourceRunId":62,"baselineRunId":162,"mode":"difference","shape":[38,100,100],"heightM":237.5,"displayedPoints":16866,"eligiblePoints":16866,"cacheSize":2,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[3.3739981361812132,5.603876257625085,3.8496463009303596,-2.193347215652466,1.149999976158142,-1.7176990509033203],"zeroField":false,"volumePeak":10.941841125488281,"nativeGroundPeak":15.641839027404785},"cameraUnchanged":true}
+Accessible camera controls {"keyboardOrbit":true,"canvasKeyboardOrbit":true,"pointerOrbit":true,"pointerZoom":true,"pointerPan":true,"topSideReset":true}
+Sidebar and theme {"sidebarCollapsed":true,"theme":"light"}
+Vertical tab {"text":"unvalidated branch · Vertical cross-section from stored grid data only · origin 77.209, 28.6139 · 61 heights × 101 distances. All retained sources contribute; transect starts at first source."}
+Original 2D map {"visible":true}
+Stored example 63 {"state":{"view":"3d","runId":63,"sourceRunId":63,"baselineRunId":null,"mode":"source","shape":[38,100,100],"heightM":1.5,"displayedPoints":15812,"eligiblePoints":15812,"cacheSize":1,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[7.454058730017696,4.935567159185055,3.426005327117,2.0658497810363774,0.6250000000000001,-1.962203621864319],"zeroField":false,"volumePeak":8.070226669311523,"nativeGroundPeak":11.536741256713867}}
+Stored example 64 {"state":{"view":"3d","runId":64,"sourceRunId":64,"baselineRunId":null,"mode":"source","shape":[38,100,100],"heightM":1.5,"displayedPoints":3824,"eligiblePoints":3824,"cacheSize":1,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[2.886226461508155,4.299313391191388,6.828571365454079,-2.370727777481079,0.09375,1.5716171264648438],"zeroField":false,"volumePeak":35.7042236328125,"nativeGroundPeak":18.990890502929688}}
+Preparing real archived 24-hour playback; this computes supplementary artifacts on first use.
+Day volume preparation {"day":{"available":24,"cacheSize":24},"state":{"view":"3d","runId":163,"sourceRunId":163,"baselineRunId":null,"mode":"source","shape":[38,100,100],"heightM":1.5,"displayedPoints":0,"eligiblePoints":0,"cacheSize":24,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[3.3739981361812132,5.603876257625085,3.8496463009303596,-2.193347215652466,1.149999976158142,-1.7176990509033203],"zeroField":true,"volumePeak":0,"nativeGroundPeak":0}}
+Hourly playback {"extraVolumeRequests":0,"state":{"view":"3d","runId":177,"sourceRunId":177,"baselineRunId":null,"mode":"source","shape":[38,100,100],"heightM":1.5,"displayedPoints":18104,"eligiblePoints":18104,"cacheSize":24,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[3.3739981361812132,5.603876257625085,3.8496463009303596,-2.193347215652466,1.149999976158142,-1.7176990509033203],"zeroField":false,"volumePeak":12.428711891174316,"nativeGroundPeak":17.767385482788086},"timeline":"2025-01-15T15:00:00+05:30 · unvalidated branch"}
+Phone layout {"width":390,"overflow":false,"tabsVisible":true}
+Additional responsive widths {"widths":[320,768,1920],"overflow":false}
+Missing input {"browserResponseFixture":true,"fieldCleared":true,"comparisonDisabled":true,"text":"No field for this hour. Missing data have not been replaced with zero."}
+Tab keyboard and reduced motion {"selected":"section","reducedMotion":true}
+No WebGL fallback {"static2D":true}
+BROWSER CHECKS PASSED 18
+found 0 vulnerabilities
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 028-final-diff-review (2026-10-16T14:44:22.9782276+05:30; exit 0)</summary>
+
+```powershell
+git diff --stat
+git diff --check
+Get-Content frontend/vayusim3d/build.mjs -Encoding UTF8
+```
+
+```text
+ .dockerignore                                 |    1 +
+ .gitignore                                    |    1 +
+ README.md                                     |   38 +
+ apps/vayusim/api.py                           |   33 +
+ apps/vayusim/static/vayusim/cinematic.js      |   57 +-
+ apps/vayusim/templates/vayusim/cinematic.html |   17 +-
+ apps/vayusim/urls.py                          |    4 +
+ docs/ARCHITECTURE.md                          |   28 +
+ docs/DATA_MODEL.md                            |   19 +
+ docs/VALIDATION.md                            | 4717 +++++++++++++++++++++++++
+ 10 files changed, 4891 insertions(+), 24 deletions(-)
+import { build } from "esbuild";
+import { copyFile, mkdir } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+const source = fileURLToPath(new URL("./scene.js", import.meta.url));
+const target = fileURLToPath(new URL("../../apps/vayusim/static/vayusim/vendor/", import.meta.url));
+await mkdir(target, { recursive: true });
+await build({
+  entryPoints: [source], outfile: target + "/volume3d.js", bundle: true,
+  format: "iife", target: "es2022", minify: true, legalComments: "linked",
+  banner: { js: "/* VayuSim 3D: Three.js 0.186.1; MIT license in three-LICENSE.txt. Source: frontend/vayusim3d/scene.js. */" },
+});
+await copyFile(new URL("./node_modules/three/LICENSE", import.meta.url), target + "/three-LICENSE.txt");
+console.log("Built local VayuSim 3D bundle (Three.js 0.186.1); no runtime CDN dependency.");
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 029-report-and-artifact-record (2026-10-16T14:45:53.9015299+05:30; exit 0)</summary>
+
+```powershell
+python .tools/vayusim3d/report.py
+```
+
+```text
+{
+  "tests": {
+    "passed": 331,
+    "warnings": 147,
+    "seconds": 133.41,
+    "new_tests": 9
+  },
+  "browser_checks": 18,
+  "screenshots": 12,
+  "manifest_files": 73,
+  "protected_groups_match": true
+}
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 030-final-contract-checks (2026-10-16T14:46:59.6254988+05:30; exit 0)</summary>
+
+```powershell
+docker compose exec -T web python manage.py spectacular --validate --fail-on-warn --file /tmp/vayusim3d-schema.yaml
+docker compose exec -T web ruff check .
+docker compose exec -T web ruff format --check .
+docker compose exec -T web pytest --ds=enviroinsights.settings.test tests/test_vayusim_volume.py tests/test_vayusim_frontend.py
+node --check apps/vayusim/static/vayusim/cinematic.js
+node --check frontend/vayusim3d/verify.cjs
+git diff --check
+```
+
+```text
+All checks passed!
+287 files already formatted
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.1.1, pluggy-1.6.0
+cachedir: /tmp/pytest-cache
+django: version: 5.2.18, settings: enviroinsights.settings.test (from option)
+rootdir: /app
+configfile: pyproject.toml
+plugins: platformdirs-4.12.3, hypothesis-6.169.1, django-4.14.0, anyio-4.15.1, Faker-40.41.0
+collected 20 items
+
+tests/test_vayusim_volume.py .......                                     [ 35%]
+tests/test_vayusim_frontend.py ...........                               [ 90%]
+tests/test_vayusim_volume.py ..                                          [100%]
+
+============================= 20 passed in 14.45s ==============================
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 031-final-code-and-frozen-review (2026-10-16T14:47:44.6112551+05:30; exit 0)</summary>
+
+```powershell
+python .tools/vayusim3d/identity.py after
+git diff -- apps/vayusim/api.py apps/vayusim/urls.py apps/vayusim/static/vayusim/cinematic.js
+```
+
+```text
+{
+  "stage": "after",
+  "phase3a2": {
+    "files": 316,
+    "aggregate_sha256": "c64f5280ed274fe25dd6556028d7e924da6b5c2196c4214f1fc11d7da944c350"
+  },
+  "phase4": {
+    "files": 776,
+    "aggregate_sha256": "35ea23dbb976c1ddf5cb176c6f095d9226063e891bca23ba355087369945b8b4"
+  },
+  "phase5": {
+    "files": 4,
+    "aggregate_sha256": "51c3354d68206b082d1f2c240c76c8c230da06ffc23754c2a147e624b6ec0d23"
+  },
+  "phase4_all_artifacts": {
+    "files": 967,
+    "aggregate_sha256": "302ad61bf22f1d9e617d052a113f027c4c5ce80064d6e99c99766c8b8bc97335"
+  },
+  "existing_tests": {
+    "files": 58,
+    "aggregate_sha256": "d6a82fb3b766b6661c9092d4b753a7ad13e5d7bb28f5a4b673b74fa17a63fefa"
+  },
+  "historical_results": {
+    "files": 94,
+    "aggregate_sha256": "f801003cc8a8602871e043b2733cb444e2fcbcf1352bc7856fc3fc48ba5c374c"
+  },
+  "physics_and_presets": {
+    "files": 6,
+    "aggregate_sha256": "60f44bf7573b84522f49d5dc3fba3a2e97483b1995ccd6d2765e429deb815a0e"
+  },
+  "phase5_questions_sha256": "f9e6d1eb712a772d4fac98479a98676b54ab9e7fb05219df8a1ecf667ee960b4"
+}
+diff --git a/apps/vayusim/api.py b/apps/vayusim/api.py
+index c6f039c..6dcb395 100644
+--- a/apps/vayusim/api.py
++++ b/apps/vayusim/api.py
+@@ -18,6 +18,7 @@ from .presentation import export_png, section_path, store_section
+ from .presets import presets
+ from .serializers import RunSerializer
+ from .service import ensure_grid, interpretation, run_response, run_scenario, validation_status
++from .volume import store_volume, volume_paths
+ from .weather import IST, background_stations
+
+
+@@ -117,6 +118,38 @@ class SectionView(APIView):
+         return self.get(request, run_id)
+
+
++class VolumeView(APIView):
++    @extend_schema(responses=OpenApiTypes.OBJECT)
++    def get(self, request, run_id):
++        import json
++
++        run = get_object_or_404(ScenarioRun, pk=run_id)
++        header, binary = volume_paths(run)
++        if not header.is_file() or not binary.is_file():
++            return Response({"detail": "No stored 3D volume; POST here to create it"}, status=404)
++        return Response(json.loads(header.read_text(encoding="utf-8")))
++
++    @extend_schema(request=None, responses=OpenApiTypes.OBJECT)
++    def post(self, request, run_id):
++        run = get_object_or_404(ScenarioRun, pk=run_id)
++        store_volume(run)
++        return self.get(request, run_id)
++
++
++class VolumeBinaryView(APIView):
++    @extend_schema(responses=OpenApiTypes.BINARY)
++    def get(self, request, run_id):
++        run = get_object_or_404(ScenarioRun, pk=run_id)
++        header, binary = volume_paths(run)
++        if not header.is_file() or not binary.is_file():
++            return Response(
++                {"detail": "No stored 3D volume; create it with POST /volume/"}, status=404
++            )
++        response = FileResponse(binary.open("rb"), content_type="application/octet-stream")
++        response["X-Volume-Header"] = f"/api/vayusim/runs/{run_id}/volume/"
++        return response
++
++
+ class DayView(APIView):
+     @extend_schema(request=RunSerializer, responses=OpenApiTypes.OBJECT)
+     def post(self, request):
+diff --git a/apps/vayusim/static/vayusim/cinematic.js b/apps/vayusim/static/vayusim/cinematic.js
+index 96ec892..390280d 100644
+--- a/apps/vayusim/static/vayusim/cinematic.js
++++ b/apps/vayusim/static/vayusim/cinematic.js
+@@ -64,6 +64,7 @@
+     baseline = null,
+     day = [],
+     currentField = null;
++  let comparisonMode = "source";
+   let motion = !matchMedia("(prefers-reduced-motion: reduce)").matches,
+     playTimer = null;
+   let renderSerial = 0,
+@@ -128,6 +129,7 @@
+             id: "basemap",
+             type: "raster",
+             source: "osm",
++            layout: { visibility: window.VayuVolume?.view === "map" ? "visible" : "none" },
+             paint: {
+               "raster-saturation": -0.85,
+               "raster-brightness-max": 0.52,
+@@ -169,7 +171,10 @@
+       place([event.lngLat.lng, event.lngLat.lat]);
+       say("Source placed. Run scenario to compute the new field.");
+     });
+-    map.once("load", readyResolve);
++    map.once("load", () => {
++      map.setLayoutProperty("basemap", "visibility", window.VayuVolume?.view === "map" && !basemapFailed ? "visible" : "none");
++      readyResolve();
++    });
+     map.getCanvas().addEventListener("webglcontextlost", (e) => {
+       e.preventDefault();
+       fallback();
+@@ -497,7 +502,7 @@
+       " weather";
+     $("export-link").href = run.export_url;
+     $("export-link").removeAttribute("aria-disabled");
+-    $("share-link").href = "/vayusim/?scenario=" + run.scenario_slug;
++    $("share-link").href = "/vayusim/?scenario=" + run.scenario_slug + "&view=" + (window.VayuVolume?.view || "map");
+     $("grid-link").href = run.grid_header_url;
+   }
+   async function stations(run) {
+@@ -536,7 +541,7 @@
+       $("stations").textContent = "Observations unavailable: " + error.message;
+     }
+   }
+-  async function show(run, { focus = false, updateSource = true } = {}) {
++  async function show(run, { focus = false, updateSource = true, volume = true } = {}) {
+     const serial = ++renderSerial;
+     ++lastStations;
+     visibleRun = run;
+@@ -637,9 +642,10 @@
+       cacheSize: cache.size,
+       renderTimes: frameTimes,
+     };
++    if (volume) await syncVolume();
+   }
+   function draw(now) {
+-    if (!map || !currentField) return;
++    if (!map || !currentField || window.VayuVolume?.view !== "map") return;
+     const started = performance.now();
+     const width = particleCanvas.clientWidth,
+       height = particleCanvas.clientHeight;
+@@ -692,7 +698,11 @@
+   }
+   requestAnimationFrame(animate);
+   if (map) map.on("move", () => draw(performance.now()));
++  async function syncVolume() {
++    await window.VayuVolume?.sync({ run: visibleRun, sourceRun, baseline, mode: comparisonMode });
++  }
+   function setMode(mode) {
++    comparisonMode = mode;
+     if (mode === "source" && sourceRun)
+       $("comparison-note").textContent = sourceRun.summary.label;
+     for (const id of ["source", "baseline", "difference"]) {
+@@ -704,8 +714,9 @@
+     if (!sourceRun || !savedInputs) return;
+     try {
+       if (mode === "source") {
+-        await show(sourceRun, { updateSource: false });
++        await show(sourceRun, { updateSource: false, volume: false });
+         setMode(mode);
++        await syncVolume();
+         return;
+       }
+       if (!baseline) {
+@@ -740,6 +751,7 @@
+         throw new Error("Source-removed grid is not a matching zero field");
+       await show(mode === "baseline" ? baseline : sourceRun, {
+         updateSource: false,
++        volume: false,
+       });
+       if (mode === "difference")
+         currentField = {
+@@ -750,6 +762,7 @@
+           ),
+         };
+       setMode(mode);
++      await syncVolume();
+       $("comparison-note").textContent =
+         "modelled increment from these sources only · stored runs " +
+         sourceRun.run_id +
+@@ -825,12 +838,15 @@
+           .getSource("stations")
+           .setData({ type: "FeatureCollection", features: [] });
+       clearSection();
++      window.VayuVolume?.clear("No field for this hour. Missing data have not been replaced with zero.");
+       say("No field for this hour. No zero has been substituted.");
+       return;
+     }
+     if (map?.getLayer("plume"))
+       map.setLayoutProperty("plume", "visibility", "visible");
+-    await show(run);
++    const mode = comparisonMode;
++    await show(run, { volume: mode === "source" });
++    if (mode !== "source") await compare(mode);
+     say("Stored hourly frame loaded · " + statusText(run));
+   }
+   function stopPlay() {
+@@ -874,6 +890,7 @@
+         }
+       };
+       await Promise.all([worker(), worker()]);
++      if (window.VayuVolume?.active) await window.VayuVolume.prepareDay(day);
+       $("play-button").disabled = false;
+       await selectHour(
+         Math.max(
+@@ -904,23 +921,17 @@
+     $("section-button").disabled = true;
+     try {
+       say("Opening or storing the supplementary vertical grid…");
+-      let response = await fetch(run.section_url);
+-      let data;
+-      if (response.status === 404) data = await api(run.section_url, {});
+-      else {
+-        if (!response.ok) throw new Error("Vertical grid unavailable");
+-        data = await response.json();
+-      }
+-      if (visibleRun.run_id !== run.run_id) return;
++      const data = await window.VayuVolume.fetchSection(run);
++      if (visibleRun?.run_id !== run.run_id) return;
+       const canvas = $("section-canvas"),
+         ctx = canvas.getContext("2d");
+       canvas.width = canvas.clientWidth;
+-      canvas.height = 210;
++      canvas.height = canvas.clientHeight || 210;
+       ctx.clearRect(0, 0, canvas.width, canvas.height);
+       const left = 42,
+         top = 12,
+         width = canvas.width - 54,
+-        height = 162;
++        height = canvas.height - 48;
+       const rows = data.height_m.length,
+         cols = data.distance_m.length;
+       for (let r = 0; r < rows; r++)
+@@ -940,11 +951,11 @@
+       ctx.font = "10px Segoe UI";
+       ctx.fillText(format(data.height_m.at(-1), 0) + " m", 0, 16);
+       ctx.fillText("0 m", 5, top + height);
+-      ctx.fillText("0 m", left, 198);
++      ctx.fillText("0 m", left, canvas.height - 12);
+       ctx.fillText(
+         format(data.distance_m.at(-1), 0) + " m downwind",
+         Math.max(left, canvas.width - 130),
+-        198,
++        canvas.height - 12,
+       );
+       $("section-values").textContent =
+         statusText(data) +
+@@ -1053,6 +1064,18 @@
+         light ? 1 : 0.52,
+       );
+   });
++  window.VayuVolume?.attach({
++    onSection: section,
++    onView: (view) => {
++      $("export-link").textContent = view === "3d" ? "Export ground grid PNG ↗" : "Export image ↗";
++      if (visibleRun) $("share-link").href = "/vayusim/?scenario=" + visibleRun.scenario_slug + "&view=" + view;
++      if (map?.isStyleLoaded()) {
++        map.setLayoutProperty("basemap", "visibility", view === "map" && !basemapFailed ? "visible" : "none");
++        if (view === "map") map.resize();
++      }
++    },
++    getDay: () => day,
++  });
+   (async () => {
+     try {
+       const data = await api("/api/vayusim/presets/");
+diff --git a/apps/vayusim/urls.py b/apps/vayusim/urls.py
+index 2fc2717..1a71e7f 100644
+--- a/apps/vayusim/urls.py
++++ b/apps/vayusim/urls.py
+@@ -10,6 +10,8 @@ from .api import (
+     ScenarioView,
+     SectionView,
+     StationsView,
++    VolumeBinaryView,
++    VolumeView,
+ )
+
+ urlpatterns = [
+@@ -17,6 +19,8 @@ urlpatterns = [
+     path("runs/<int:run_id>/", RunDetailView.as_view(), name="vayusim-run-detail"),
+     path("runs/<int:run_id>/export.png", ExportView.as_view(), name="vayusim-export"),
+     path("runs/<int:run_id>/section/", SectionView.as_view(), name="vayusim-section"),
++    path("runs/<int:run_id>/volume/", VolumeView.as_view(), name="vayusim-volume"),
++    path("runs/<int:run_id>/volume.bin", VolumeBinaryView.as_view(), name="vayusim-volume-bin"),
+     path("grid/<int:run_id>.bin", GridView.as_view(), {"kind": "bin"}, name="vayusim-grid"),
+     path(
+         "grid/<int:run_id>.json", GridView.as_view(), {"kind": "json"}, name="vayusim-grid-header"
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 032-playback-label-review (2026-10-16T14:48:52.1796445+05:30; exit 0)</summary>
+
+```powershell
+Get-Content apps/vayusim/api.py -Encoding UTF8 | Select-Object -Skip 157 -First 70
+rg -n 'scene-title|city|def run_response' apps/vayusim/service.py apps/vayusim/static/vayusim/cinematic.js | Select-Object -First 26
+```
+
+```text
+        inputs = serializer.validated_data
+        if inputs["weather_mode"] != "real":
+            raise serializers.ValidationError("Day mode requires real hourly weather")
+        start = (
+            inputs["datetime"].astimezone(IST).replace(hour=0, minute=0, second=0, microsecond=0)
+        )
+        hours = []
+        for hour in range(24):
+            moment = start + timedelta(hours=hour)
+            try:
+                run, cached = run_scenario({**inputs, "datetime": moment}, materialize=False)
+                hours.append(
+                    {"datetime": moment.isoformat(), "available": True, **run_response(run, cached)}
+                )
+            except serializers.ValidationError as exc:
+                hours.append(
+                    {"datetime": moment.isoformat(), "available": False, "reason": str(exc.detail)}
+                )
+        return Response(
+            {
+                "date": start.date().isoformat(),
+                "timezone": "Asia/Kolkata",
+                "hours": hours,
+                "label": "24 independent hourly increments; not daily/annual exposure",
+                "grids": "Materialised on first grid request",
+            }
+        )
+
+
+class PresetsView(APIView):
+    @extend_schema(responses=OpenApiTypes.OBJECT)
+    def get(self, request):
+        return Response({"presets": presets()})
+
+
+class StationsView(APIView):
+    @extend_schema(responses=OpenApiTypes.OBJECT)
+    def get(self, request):
+        city = get_object_or_404(City, slug=request.query_params.get("city"))
+        try:
+            moment = datetime.fromisoformat(
+                request.query_params.get("datetime", "").replace("Z", "+00:00")
+            )
+            if moment.tzinfo is None:
+                raise ValueError
+        except ValueError:
+            raise serializers.ValidationError("Provide timezone-aware datetime") from None
+        return Response(background_stations(city, moment, [city.location.x, city.location.y]))
+apps/vayusim/static/vayusim/cinematic.js:80:  const city = () =>
+apps/vayusim/static/vayusim/cinematic.js:81:    cities.find((c) => c.slug === $("city").value) || cities[0];
+apps/vayusim/static/vayusim/cinematic.js:270:    $("city").value = inputs.city;
+apps/vayusim/static/vayusim/cinematic.js:279:      velocity: "exit_velocity_ms",
+apps/vayusim/static/vayusim/cinematic.js:318:      exit_velocity_ms: num("velocity"),
+apps/vayusim/static/vayusim/cinematic.js:330:      ...(savedInputs?.city === city().slug ? savedInputs : {}),
+apps/vayusim/static/vayusim/cinematic.js:332:      city: city().slug,
+apps/vayusim/static/vayusim/cinematic.js:334:        savedInputs?.city === city().slug
+apps/vayusim/static/vayusim/cinematic.js:336:          : city().location,
+apps/vayusim/static/vayusim/cinematic.js:339:        ...(savedInputs?.city === city().slug
+apps/vayusim/static/vayusim/cinematic.js:425:    $("scene-title").textContent =
+apps/vayusim/static/vayusim/cinematic.js:426:      (cities.find((c) => c.slug === input?.city)?.name ||
+apps/vayusim/static/vayusim/cinematic.js:427:        run.city ||
+apps/vayusim/static/vayusim/cinematic.js:515:            city: input.city,
+apps/vayusim/static/vayusim/cinematic.js:587:          paint: { "raster-opacity": 0.8, "raster-fade-duration": 0 },
+apps/vayusim/static/vayusim/cinematic.js:605:            "line-opacity": 0.85,
+apps/vayusim/static/vayusim/cinematic.js:816:      $("scene-title").textContent = run.datetime + " · unavailable";
+apps/vayusim/static/vayusim/cinematic.js:980:  $("city").addEventListener("change", () => {
+apps/vayusim/static/vayusim/cinematic.js:981:    place(city().location);
+apps/vayusim/static/vayusim/cinematic.js:982:    map?.flyTo({ center: city().location, zoom: 11, duration: 0 });
+apps/vayusim/static/vayusim/cinematic.js:1103:        place(city().location);
+apps/vayusim/service.py:26:    "Steady state within the hour; uniform city-grid meteorology",
+apps/vayusim/service.py:59:    city = City.objects.get(slug=inputs["city"])
+apps/vayusim/service.py:60:    weather, provenance, flags = weather_for(inputs, city)
+apps/vayusim/service.py:142:            "background": background_stations(city, inputs["datetime"], inputs["centre"]),
+apps/vayusim/service.py:161:            city=city,
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 033-playback-label-regression (2026-10-16T14:49:19.4357600+05:30; exit 0)</summary>
+
+```powershell
+npm.cmd --prefix frontend/vayusim3d run build
+npm.cmd --prefix frontend/vayusim3d run verify
+python .tools/vayusim3d/report.py
+```
+
+```text
+
+> build
+> node build.mjs
+
+Built local VayuSim 3D bundle (Three.js 0.186.1); no runtime CDN dependency.
+
+> verify
+> node verify.cjs
+
+Delhi initial 3D {"state":{"view":"3d","runId":62,"sourceRunId":62,"baselineRunId":null,"mode":"source","shape":[38,100,100],"heightM":1.5,"displayedPoints":16866,"eligiblePoints":16866,"cacheSize":1,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[3.3739981361812132,5.603876257625085,3.8496463009303596,-2.193347215652466,1.149999976158142,-1.7176990509033203],"zeroField":false,"volumePeak":10.941841125488281,"nativeGroundPeak":15.641839027404785},"osmRequests":0}
+Height and detail use cache {"heightM":237.5,"extraRequests":0,"cameraUnchanged":true}
+Upright section {"sectionVisible":true}
+Sources removed {"state":{"view":"3d","runId":162,"sourceRunId":62,"baselineRunId":162,"mode":"baseline","shape":[38,100,100],"heightM":237.5,"displayedPoints":0,"eligiblePoints":0,"cacheSize":2,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[3.3739981361812132,5.603876257625085,3.8496463009303596,-2.193347215652466,1.149999976158142,-1.7176990509033203],"zeroField":true,"volumePeak":0,"nativeGroundPeak":0},"cameraUnchanged":true}
+Source difference {"state":{"view":"3d","runId":62,"sourceRunId":62,"baselineRunId":162,"mode":"difference","shape":[38,100,100],"heightM":237.5,"displayedPoints":16866,"eligiblePoints":16866,"cacheSize":2,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[3.3739981361812132,5.603876257625085,3.8496463009303596,-2.193347215652466,1.149999976158142,-1.7176990509033203],"zeroField":false,"volumePeak":10.941841125488281,"nativeGroundPeak":15.641839027404785},"cameraUnchanged":true}
+Accessible camera controls {"keyboardOrbit":true,"canvasKeyboardOrbit":true,"pointerOrbit":true,"pointerZoom":true,"pointerPan":true,"topSideReset":true}
+Sidebar and theme {"sidebarCollapsed":true,"theme":"light"}
+Vertical tab {"text":"unvalidated branch · Vertical cross-section from stored grid data only · origin 77.209, 28.6139 · 61 heights × 101 distances. All retained sources contribute; transect starts at first source."}
+Original 2D map {"visible":true}
+Stored example 63 {"state":{"view":"3d","runId":63,"sourceRunId":63,"baselineRunId":null,"mode":"source","shape":[38,100,100],"heightM":1.5,"displayedPoints":15812,"eligiblePoints":15812,"cacheSize":1,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[7.454058730017696,4.935567159185055,3.426005327117,2.0658497810363774,0.6250000000000001,-1.962203621864319],"zeroField":false,"volumePeak":8.070226669311523,"nativeGroundPeak":11.536741256713867}}
+Stored example 64 {"state":{"view":"3d","runId":64,"sourceRunId":64,"baselineRunId":null,"mode":"source","shape":[38,100,100],"heightM":1.5,"displayedPoints":3824,"eligiblePoints":3824,"cacheSize":1,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[2.886226461508155,4.299313391191388,6.828571365454079,-2.370727777481079,0.09375,1.5716171264648438],"zeroField":false,"volumePeak":35.7042236328125,"nativeGroundPeak":18.990890502929688}}
+Preparing real archived 24-hour playback; this computes supplementary artifacts on first use.
+Day volume preparation {"day":{"available":24,"cacheSize":24},"state":{"view":"3d","runId":163,"sourceRunId":163,"baselineRunId":null,"mode":"source","shape":[38,100,100],"heightM":1.5,"displayedPoints":0,"eligiblePoints":0,"cacheSize":24,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[3.3739981361812132,5.603876257625085,3.8496463009303596,-2.193347215652466,1.149999976158142,-1.7176990509033203],"zeroField":true,"volumePeak":0,"nativeGroundPeak":0}}
+Hourly playback {"extraVolumeRequests":0,"state":{"view":"3d","runId":177,"sourceRunId":177,"baselineRunId":null,"mode":"source","shape":[38,100,100],"heightM":1.5,"displayedPoints":18104,"eligiblePoints":18104,"cacheSize":24,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[3.3739981361812132,5.603876257625085,3.8496463009303596,-2.193347215652466,1.149999976158142,-1.7176990509033203],"zeroField":false,"volumePeak":12.428711891174316,"nativeGroundPeak":17.767385482788086},"sceneTitle":"Delhi · With sources · run 177","timeline":"2025-01-15T15:00:00+05:30 · unvalidated branch"}
+Phone layout {"width":390,"overflow":false,"tabsVisible":true}
+Additional responsive widths {"widths":[320,768,1920],"overflow":false}
+Missing input {"browserResponseFixture":true,"fieldCleared":true,"comparisonDisabled":true,"text":"No field for this hour. Missing data have not been replaced with zero."}
+Tab keyboard and reduced motion {"selected":"section","reducedMotion":true}
+No WebGL fallback {"static2D":true}
+BROWSER CHECKS PASSED 18
+{
+  "tests": {
+    "passed": 331,
+    "warnings": 147,
+    "seconds": 133.41,
+    "new_tests": 9
+  },
+  "browser_checks": 18,
+  "screenshots": 12,
+  "manifest_files": 73,
+  "protected_groups_match": true
+}
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 034-stage-reviewed-feature (2026-10-16T14:50:38.4528358+05:30; exit 0)</summary>
+
+```powershell
+$trackedPaths = @('.dockerignore','.gitignore','README.md','apps/vayusim/api.py','apps/vayusim/urls.py','apps/vayusim/volume.py','apps/vayusim/static/vayusim/cinematic.js','apps/vayusim/static/vayusim/volume.css','apps/vayusim/static/vayusim/vendor','apps/vayusim/templates/vayusim/cinematic.html','apps/vayusim/templates/vayusim/volume_panel.html','frontend/vayusim3d/package.json','frontend/vayusim3d/package-lock.json','frontend/vayusim3d/build.mjs','frontend/vayusim3d/scene.js','frontend/vayusim3d/verify.cjs','tests/test_vayusim_volume.py','docs/ARCHITECTURE.md','docs/DATA_MODEL.md','docs/VAYUSIM3D_API.md','docs/results/VAYUSIM3D.md','docs/results/VAYUSIM3D_CHECKS.json','data/results/vayusim3d/manifest.json','docs/VALIDATION.md')
+$trackedPaths += @(Get-ChildItem docs/results/vayusim3d-*.png | ForEach-Object { 'docs/results/' + $_.Name })
+git add -- $trackedPaths
+git diff --cached --check
+git diff --cached --stat
+Write-Output ('Dashboard HTTP status: ' + (Invoke-WebRequest -UseBasicParsing 'http://localhost:8000/vayusim/?run=62&view=3d').StatusCode)
+```
+
+```text
+apps/vayusim/static/vayusim/vendor/volume3d.js:59: trailing whitespace.
++	#if defined( USE_CLEARCOAT )
+apps/vayusim/static/vayusim/vendor/volume3d.js:62: trailing whitespace.
++	#if defined( USE_SHEEN )
+apps/vayusim/static/vayusim/vendor/volume3d.js:547: trailing whitespace.
++
+apps/vayusim/static/vayusim/vendor/volume3d.js:1214: trailing whitespace.
++
+apps/vayusim/static/vayusim/vendor/volume3d.js:1215: space before tab in indent.
++ 		sheenSpecularDirect += irradiance * BRDF_Sheen( directLight.direction, geometryViewDir, geometryNormal, material.sheenColor, material.sheenRoughness );
+apps/vayusim/static/vayusim/vendor/volume3d.js:1216: trailing whitespace.
++
+apps/vayusim/static/vayusim/vendor/volume3d.js:1217: space before tab in indent.
++ 		float sheenAlbedoV = IBLSheenBRDF( geometryNormal, geometryViewDir, material.sheenRoughness );
+apps/vayusim/static/vayusim/vendor/volume3d.js:1218: space before tab in indent.
++ 		float sheenAlbedoL = IBLSheenBRDF( geometryNormal, directLight.direction, material.sheenRoughness );
+apps/vayusim/static/vayusim/vendor/volume3d.js:1219: trailing whitespace.
++
+apps/vayusim/static/vayusim/vendor/volume3d.js:1220: space before tab in indent.
++ 		float sheenEnergyComp = 1.0 - max3( material.sheenColor ) * max( sheenAlbedoV, sheenAlbedoL );
+apps/vayusim/static/vayusim/vendor/volume3d.js:1221: trailing whitespace.
++
+apps/vayusim/static/vayusim/vendor/volume3d.js:1222: space before tab in indent.
++ 		irradiance *= sheenEnergyComp;
+apps/vayusim/static/vayusim/vendor/volume3d.js:1223: trailing whitespace.
++
+apps/vayusim/static/vayusim/vendor/volume3d.js:1224: space before tab in indent.
++ 	#endif
+apps/vayusim/static/vayusim/vendor/volume3d.js:1266: space before tab in indent.
++ 	#endif
+apps/vayusim/static/vayusim/vendor/volume3d.js:1812: trailing whitespace.
++
+apps/vayusim/static/vayusim/vendor/volume3d.js:1822: trailing whitespace.
++
+apps/vayusim/static/vayusim/vendor/volume3d.js:1981: trailing whitespace.
++
+apps/vayusim/static/vayusim/vendor/volume3d.js:3576: trailing whitespace.
++
+apps/vayusim/static/vayusim/vendor/volume3d.js:3578: trailing whitespace.
++
+apps/vayusim/static/vayusim/vendor/volume3d.js:3579: space before tab in indent.
++ 	#endif
+ .dockerignore                                      |    1 +
+ .gitignore                                         |    1 +
+ README.md                                          |   38 +
+ apps/vayusim/api.py                                |   33 +
+ apps/vayusim/static/vayusim/cinematic.js           |   60 +-
+ apps/vayusim/static/vayusim/vendor/README.md       |   17 +
+ .../static/vayusim/vendor/three-LICENSE.txt        |   21 +
+ apps/vayusim/static/vayusim/vendor/volume3d.js     | 4222 ++++++++++++++++
+ .../static/vayusim/vendor/volume3d.js.LEGAL.txt    |    9 +
+ apps/vayusim/static/vayusim/volume.css             |   63 +
+ apps/vayusim/templates/vayusim/cinematic.html      |   17 +-
+ apps/vayusim/templates/vayusim/volume_panel.html   |   28 +
+ apps/vayusim/urls.py                               |    4 +
+ apps/vayusim/volume.py                             |  125 +
+ data/results/vayusim3d/manifest.json               |  298 ++
+ docs/ARCHITECTURE.md                               |   28 +
+ docs/DATA_MODEL.md                                 |   19 +
+ docs/VALIDATION.md                                 | 5266 ++++++++++++++++++++
+ docs/VAYUSIM3D_API.md                              |   38 +
+ docs/results/VAYUSIM3D.md                          |  166 +
+ docs/results/VAYUSIM3D_CHECKS.json                 |  513 ++
+ docs/results/vayusim3d-desktop-dark.png            |  Bin 0 -> 374520 bytes
+ docs/results/vayusim3d-desktop-light.png           |  Bin 0 -> 354669 bytes
+ docs/results/vayusim3d-difference.png              |  Bin 0 -> 378552 bytes
+ docs/results/vayusim3d-height-slice.png            |  Bin 0 -> 329892 bytes
+ docs/results/vayusim3d-missing-hour.png            |  Bin 0 -> 153423 bytes
+ docs/results/vayusim3d-phone-dark.png              |  Bin 0 -> 254555 bytes
+ docs/results/vayusim3d-phone-light.png             |  Bin 0 -> 252235 bytes
+ docs/results/vayusim3d-playback.png                |  Bin 0 -> 366395 bytes
+ docs/results/vayusim3d-sources-removed.png         |  Bin 0 -> 323138 bytes
+ docs/results/vayusim3d-upright-section.png         |  Bin 0 -> 373968 bytes
+ docs/results/vayusim3d-vertical-tab.png            |  Bin 0 -> 182854 bytes
+ docs/results/vayusim3d-webgl-fallback.png          |  Bin 0 -> 163916 bytes
+ frontend/vayusim3d/build.mjs                       |   13 +
+ frontend/vayusim3d/package-lock.json               |  536 ++
+ frontend/vayusim3d/package.json                    |    8 +
+ frontend/vayusim3d/scene.js                        |  481 ++
+ frontend/vayusim3d/verify.cjs                      |  105 +
+ tests/test_vayusim_volume.py                       |  174 +
+ 39 files changed, 12259 insertions(+), 25 deletions(-)
+Dashboard HTTP status: 200
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 035-generated-shader-whitespace (2026-10-16T14:51:01.5953063+05:30; exit 0)</summary>
+
+```powershell
+npm.cmd --prefix frontend/vayusim3d run build
+node .tools/vayusim3d/smoke.cjs
+git add -- apps/vayusim/static/vayusim/vendor/volume3d.js frontend/vayusim3d/build.mjs docs/VALIDATION.md
+git diff --cached --check
+```
+
+```text
+
+> build
+> node build.mjs
+
+Built local VayuSim 3D bundle (Three.js 0.186.1); no runtime CDN dependency.
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+{"errors":[],"state":{"view":"3d","runId":62,"sourceRunId":62,"baselineRunId":null,"mode":"source","shape":[38,100,100],"heightM":1.5,"displayedPoints":16866,"eligiblePoints":16866,"cacheSize":1,"sectionVisible":false,"rendererReady":true,"fieldReady":true,"camera":[3.3739981361812132,5.603876257625085,3.8496463009303596,-2.193347215652466,1.149999976158142,-1.7176990509033203],"zeroField":false,"volumePeak":10.941841125488281,"nativeGroundPeak":15.641839027404785},"status":"Stored XYZ field ready · With sources · unvalidated branch. Height, quality and camera controls use cached data.","error":"","overflow":false}
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 036-local-feature-commit (2026-10-16T14:51:55.0944762+05:30; exit 0)</summary>
+
+```powershell
+git add -- docs/VALIDATION.md
+git diff --cached --check
+git commit -m 'Add height-resolved 3D simulator with shared controls and playback'
+```
+
+```text
+[master 3ff3f9c] Add height-resolved 3D simulator with shared controls and playback
+ 39 files changed, 8166 insertions(+), 25 deletions(-)
+ create mode 100644 apps/vayusim/static/vayusim/vendor/README.md
+ create mode 100644 apps/vayusim/static/vayusim/vendor/three-LICENSE.txt
+ create mode 100644 apps/vayusim/static/vayusim/vendor/volume3d.js
+ create mode 100644 apps/vayusim/static/vayusim/vendor/volume3d.js.LEGAL.txt
+ create mode 100644 apps/vayusim/static/vayusim/volume.css
+ create mode 100644 apps/vayusim/templates/vayusim/volume_panel.html
+ create mode 100644 apps/vayusim/volume.py
+ create mode 100644 data/results/vayusim3d/manifest.json
+ create mode 100644 docs/VAYUSIM3D_API.md
+ create mode 100644 docs/results/VAYUSIM3D.md
+ create mode 100644 docs/results/VAYUSIM3D_CHECKS.json
+ create mode 100644 docs/results/vayusim3d-desktop-dark.png
+ create mode 100644 docs/results/vayusim3d-desktop-light.png
+ create mode 100644 docs/results/vayusim3d-difference.png
+ create mode 100644 docs/results/vayusim3d-height-slice.png
+ create mode 100644 docs/results/vayusim3d-missing-hour.png
+ create mode 100644 docs/results/vayusim3d-phone-dark.png
+ create mode 100644 docs/results/vayusim3d-phone-light.png
+ create mode 100644 docs/results/vayusim3d-playback.png
+ create mode 100644 docs/results/vayusim3d-sources-removed.png
+ create mode 100644 docs/results/vayusim3d-upright-section.png
+ create mode 100644 docs/results/vayusim3d-vertical-tab.png
+ create mode 100644 docs/results/vayusim3d-webgl-fallback.png
+ create mode 100644 frontend/vayusim3d/build.mjs
+ create mode 100644 frontend/vayusim3d/package-lock.json
+ create mode 100644 frontend/vayusim3d/package.json
+ create mode 100644 frontend/vayusim3d/scene.js
+ create mode 100644 frontend/vayusim3d/verify.cjs
+ create mode 100644 tests/test_vayusim_volume.py
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 037-seal-validation-journal</summary>
+
+The local feature commit receipt above is included in the final amended commit.
+The quiet commands below are verified to produce no output and exit successfully.
+The final commit identity is kept in Git metadata to avoid a self-referencing hash.
+No push is performed. Existing unrelated untracked data manifests are preserved.
+
+```powershell
+git add -- docs/VALIDATION.md
+git commit --amend --no-edit --quiet
+git diff --quiet HEAD --
+```
+
+```text
+(no output)
+```
+
+</details>

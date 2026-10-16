@@ -27,6 +27,7 @@ forecast operation without fresh keyed observations. Serving uses persistence fo
 | [Library](http://127.0.0.1:8000/library/) | Stored documents and source passages |
 | [Ask](http://127.0.0.1:8000/ask/) | Extractive retrieval with verified citations |
 | [VayuSim](http://127.0.0.1:8000/vayusim/) | Hypothetical increments; urban C/F warnings |
+| [3D Simulator](http://127.0.0.1:8000/vayusim/?view=3d) | Height-resolved source increment, shared scenario controls |
 | [Health](http://127.0.0.1:8000/api/health/) | Database/extensions, Redis and Celery |
 
 Each dashboard figure links to a stored evidence file. Original raw bodies, large
@@ -70,6 +71,43 @@ Other wrapper targets: `down`, `logs`, `shell`, `superuser`, `schema`, and
 `manage <command>`. `down` preserves volumes; avoid `down -v` on retained data.
 The seed creates reference metadata, not observations or model artifacts.
 Compose runs a development server. A deployment-settings check is not hosting.
+
+## VayuSim views
+
+The simulator has **2D Map**, **3D Simulator** and **Vertical Section** tabs on
+the same page. In 3D, drag to orbit, right-drag to pan and scroll/pinch to zoom;
+keyboard alternatives and Top/Side/Reset buttons are provided. Explore actual
+sampled heights, show the stored along-wind section as an upright plane, and
+compare With sources / Sources removed / Difference without resetting the camera.
+Load day prepares the available archived hourly volumes before playback. Each
+frame uses its own retained weather; missing hours clear the scene.
+
+The scene shows source heights and measured station markers in local east/north
+coordinates. Station totals stay separate from the simulated source increment.
+Scenario controls collapse, both themes work on phones, and a 2D static view
+remains available when WebGL is absent. Vertical exaggeration, logarithmic colour
+and point sampling are explicitly labelled display controls.
+
+Supplementary XYZ grids are evaluated by the unchanged engine at declared heights,
+with XY sampling capped at 100 cells per side. Their peaks can differ from the
+native ground-grid peak, which remains in the right-hand summary. This adds no
+physics validation, terrain or building data. Urban C/F warnings remain visible.
+[Implementation and verification](docs/results/VAYUSIM3D.md),
+[API contract](docs/VAYUSIM3D_API.md).
+
+The committed local JavaScript bundle requires no Node process at runtime. To
+rebuild it after changing `frontend/vayusim3d/scene.js`:
+
+```powershell
+npm.cmd --prefix frontend/vayusim3d ci --ignore-scripts
+npm.cmd --prefix frontend/vayusim3d run build
+```
+
+Three.js is pinned in the lockfile; its MIT licence ships alongside the bundle.
+With the retained example runs and server available, run
+`npm.cmd --prefix frontend/vayusim3d run verify` for the Edge/Playwright checks
+and fresh screenshots. The browser-only missing-hour fixture does not edit
+stored weather, models or evaluations.
 
 ## Data sources and recorded access
 

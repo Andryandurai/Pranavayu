@@ -64,6 +64,7 @@
     baseline = null,
     day = [],
     currentField = null;
+  let comparisonMode = "source";
   let motion = !matchMedia("(prefers-reduced-motion: reduce)").matches,
     playTimer = null;
   let renderSerial = 0,
@@ -128,6 +129,7 @@
             id: "basemap",
             type: "raster",
             source: "osm",
+            layout: { visibility: window.VayuVolume?.view === "map" ? "visible" : "none" },
             paint: {
               "raster-saturation": -0.85,
               "raster-brightness-max": 0.52,
@@ -169,7 +171,10 @@
       place([event.lngLat.lng, event.lngLat.lat]);
       say("Source placed. Run scenario to compute the new field.");
     });
-    map.once("load", readyResolve);
+    map.once("load", () => {
+      map.setLayoutProperty("basemap", "visibility", window.VayuVolume?.view === "map" && !basemapFailed ? "visible" : "none");
+      readyResolve();
+    });
     map.getCanvas().addEventListener("webglcontextlost", (e) => {
       e.preventDefault();
       fallback();
@@ -497,7 +502,7 @@
       " weather";
     $("export-link").href = run.export_url;
     $("export-link").removeAttribute("aria-disabled");
-    $("share-link").href = "/vayusim/?scenario=" + run.scenario_slug;
+    $("share-link").href = "/vayusim/?scenario=" + run.scenario_slug + "&view=" + (window.VayuVolume?.view || "map");
     $("grid-link").href = run.grid_header_url;
   }
   async function stations(run) {
@@ -536,7 +541,7 @@
       $("stations").textContent = "Observations unavailable: " + error.message;
     }
   }
-  async function show(run, { focus = false, updateSource = true } = {}) {
+  async function show(run, { focus = false, updateSource = true, volume = true } = {}) {
     const serial = ++renderSerial;
     ++lastStations;
     visibleRun = run;
@@ -637,9 +642,10 @@
       cacheSize: cache.size,
       renderTimes: frameTimes,
     };
+    if (volume) await syncVolume();
   }
   function draw(now) {
-    if (!map || !currentField) return;
+    if (!map || !currentField || window.VayuVolume?.view !== "map") return;
     const started = performance.now();
     const width = particleCanvas.clientWidth,
       height = particleCanvas.clientHeight;
@@ -692,7 +698,12 @@
   }
   requestAnimationFrame(animate);
   if (map) map.on("move", () => draw(performance.now()));
+  async function syncVolume() {
+    const cityName = cities.find((c) => c.slug === savedInputs?.city)?.name || visibleRun?.city || "Stored scenario";
+    await window.VayuVolume?.sync({ run: visibleRun, sourceRun, baseline, mode: comparisonMode, cityName });
+  }
   function setMode(mode) {
+    comparisonMode = mode;
     if (mode === "source" && sourceRun)
       $("comparison-note").textContent = sourceRun.summary.label;
     for (const id of ["source", "baseline", "difference"]) {
@@ -704,8 +715,9 @@
     if (!sourceRun || !savedInputs) return;
     try {
       if (mode === "source") {
-        await show(sourceRun, { updateSource: false });
+        await show(sourceRun, { updateSource: false, volume: false });
         setMode(mode);
+        await syncVolume();
         return;
       }
       if (!baseline) {
@@ -740,6 +752,7 @@
         throw new Error("Source-removed grid is not a matching zero field");
       await show(mode === "baseline" ? baseline : sourceRun, {
         updateSource: false,
+        volume: false,
       });
       if (mode === "difference")
         currentField = {
@@ -750,6 +763,7 @@
           ),
         };
       setMode(mode);
+      await syncVolume();
       $("comparison-note").textContent =
         "modelled increment from these sources only · stored runs " +
         sourceRun.run_id +
@@ -825,12 +839,15 @@
           .getSource("stations")
           .setData({ type: "FeatureCollection", features: [] });
       clearSection();
+      window.VayuVolume?.clear("No field for this hour. Missing data have not been replaced with zero.");
       say("No field for this hour. No zero has been substituted.");
       return;
     }
     if (map?.getLayer("plume"))
       map.setLayoutProperty("plume", "visibility", "visible");
-    await show(run);
+    const mode = comparisonMode;
+    await show(run, { volume: mode === "source" });
+    if (mode !== "source") await compare(mode);
     say("Stored hourly frame loaded · " + statusText(run));
   }
   function stopPlay() {
@@ -874,6 +891,7 @@
         }
       };
       await Promise.all([worker(), worker()]);
+      if (window.VayuVolume?.active) await window.VayuVolume.prepareDay(day);
       $("play-button").disabled = false;
       await selectHour(
         Math.max(
@@ -904,23 +922,17 @@
     $("section-button").disabled = true;
     try {
       say("Opening or storing the supplementary vertical grid…");
-      let response = await fetch(run.section_url);
-      let data;
-      if (response.status === 404) data = await api(run.section_url, {});
-      else {
-        if (!response.ok) throw new Error("Vertical grid unavailable");
-        data = await response.json();
-      }
-      if (visibleRun.run_id !== run.run_id) return;
+      const data = await window.VayuVolume.fetchSection(run);
+      if (visibleRun?.run_id !== run.run_id) return;
       const canvas = $("section-canvas"),
         ctx = canvas.getContext("2d");
       canvas.width = canvas.clientWidth;
-      canvas.height = 210;
+      canvas.height = canvas.clientHeight || 210;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const left = 42,
         top = 12,
         width = canvas.width - 54,
-        height = 162;
+        height = canvas.height - 48;
       const rows = data.height_m.length,
         cols = data.distance_m.length;
       for (let r = 0; r < rows; r++)
@@ -940,11 +952,11 @@
       ctx.font = "10px Segoe UI";
       ctx.fillText(format(data.height_m.at(-1), 0) + " m", 0, 16);
       ctx.fillText("0 m", 5, top + height);
-      ctx.fillText("0 m", left, 198);
+      ctx.fillText("0 m", left, canvas.height - 12);
       ctx.fillText(
         format(data.distance_m.at(-1), 0) + " m downwind",
         Math.max(left, canvas.width - 130),
-        198,
+        canvas.height - 12,
       );
       $("section-values").textContent =
         statusText(data) +
@@ -1052,6 +1064,18 @@
         "raster-brightness-max",
         light ? 1 : 0.52,
       );
+  });
+  window.VayuVolume?.attach({
+    onSection: section,
+    onView: (view) => {
+      $("export-link").textContent = view === "3d" ? "Export ground grid PNG ↗" : "Export image ↗";
+      if (visibleRun) $("share-link").href = "/vayusim/?scenario=" + visibleRun.scenario_slug + "&view=" + view;
+      if (map?.isStyleLoaded()) {
+        map.setLayoutProperty("basemap", "visibility", view === "map" && !basemapFailed ? "visible" : "none");
+        if (view === "map") map.resize();
+      }
+    },
+    getDay: () => day,
   });
   (async () => {
     try {

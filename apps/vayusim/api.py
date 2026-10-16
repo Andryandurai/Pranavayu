@@ -18,6 +18,7 @@ from .presentation import export_png, section_path, store_section
 from .presets import presets
 from .serializers import RunSerializer
 from .service import ensure_grid, interpretation, run_response, run_scenario, validation_status
+from .volume import store_volume, volume_paths
 from .weather import IST, background_stations
 
 
@@ -115,6 +116,38 @@ class SectionView(APIView):
         run = get_object_or_404(ScenarioRun, pk=run_id)
         store_section(run)
         return self.get(request, run_id)
+
+
+class VolumeView(APIView):
+    @extend_schema(responses=OpenApiTypes.OBJECT)
+    def get(self, request, run_id):
+        import json
+
+        run = get_object_or_404(ScenarioRun, pk=run_id)
+        header, binary = volume_paths(run)
+        if not header.is_file() or not binary.is_file():
+            return Response({"detail": "No stored 3D volume; POST here to create it"}, status=404)
+        return Response(json.loads(header.read_text(encoding="utf-8")))
+
+    @extend_schema(request=None, responses=OpenApiTypes.OBJECT)
+    def post(self, request, run_id):
+        run = get_object_or_404(ScenarioRun, pk=run_id)
+        store_volume(run)
+        return self.get(request, run_id)
+
+
+class VolumeBinaryView(APIView):
+    @extend_schema(responses=OpenApiTypes.BINARY)
+    def get(self, request, run_id):
+        run = get_object_or_404(ScenarioRun, pk=run_id)
+        header, binary = volume_paths(run)
+        if not header.is_file() or not binary.is_file():
+            return Response(
+                {"detail": "No stored 3D volume; create it with POST /volume/"}, status=404
+            )
+        response = FileResponse(binary.open("rb"), content_type="application/octet-stream")
+        response["X-Volume-Header"] = f"/api/vayusim/runs/{run_id}/volume/"
+        return response
 
 
 class DayView(APIView):
