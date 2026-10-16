@@ -1,0 +1,1372 @@
+{
+  "baseline_commit": "c1ef27b0d844554ab5b14a4bb47dcd229f132a11",
+  "scenario_checks": {
+    "started": "2026-10-16T09:32:02.930Z",
+    "checks": [
+      {
+        "name": "Default 3D page loads",
+        "pass": true,
+        "state": {
+          "view": "3d",
+          "runId": 62,
+          "sourceRunId": 62,
+          "baselineRunId": null,
+          "mode": "source",
+          "shape": [
+            38,
+            100,
+            100
+          ],
+          "heightM": 1.5,
+          "displayedPoints": 16866,
+          "eligiblePoints": 16866,
+          "cacheSize": 1,
+          "sectionVisible": false,
+          "rendererReady": true,
+          "fieldReady": true,
+          "camera": [
+            3.3739981361812132,
+            5.603876257625085,
+            3.8496463009303596,
+            -2.193347215652466,
+            1.149999976158142,
+            -1.7176990509033203
+          ],
+          "zeroField": false,
+          "volumePeak": 10.941841125488281,
+          "nativeGroundPeak": 15.641839027404785
+        }
+      },
+      {
+        "name": "Run scenario updates native and 3D fields",
+        "pass": true,
+        "runId": 186,
+        "cached": true,
+        "elapsedMs": 678,
+        "nativePeak": 15.641839027404785,
+        "volumePeak": 10.941841125488281,
+        "sourceType": "point",
+        "city": "delhi"
+      },
+      {
+        "name": "Identical submission reopens cached run",
+        "pass": true,
+        "runId": 186,
+        "message": "Identical stored run reopened \u00c2\u00b7 unvalidated branch"
+      },
+      {
+        "name": "Run scenario updates native and 3D fields",
+        "pass": true,
+        "runId": 210,
+        "cached": true,
+        "elapsedMs": 751,
+        "nativePeak": 21.429319381713867,
+        "volumePeak": 14.990323066711426,
+        "sourceType": "point",
+        "city": "delhi"
+      },
+      {
+        "name": "New scenario clears old hourly playback",
+        "pass": true,
+        "playDisabled": true,
+        "timelineDisabled": true,
+        "timelineLabel": "Scenario submitted \u00c2\u00b7 Load day to prepare its hourly fields"
+      },
+      {
+        "name": "Run scenario updates native and 3D fields",
+        "pass": true,
+        "runId": 211,
+        "cached": true,
+        "elapsedMs": 645,
+        "nativePeak": 42.858638763427734,
+        "volumePeak": 29.98064613342285,
+        "sourceType": "point",
+        "city": "delhi"
+      },
+      {
+        "name": "Late old day response cannot restore stale playback",
+        "pass": true,
+        "browserResponseFixture": true,
+        "runId": 211
+      },
+      {
+        "name": "Doubling release doubles native concentration",
+        "pass": true,
+        "maximumAbsoluteDifference": 1.401298464324817e-45,
+        "tolerance": 8.671727752685546e-05
+      },
+      {
+        "name": "Doubling release doubles XYZ concentration",
+        "pass": true,
+        "maximumAbsoluteDifference": 1.401298464324817e-45,
+        "tolerance": 6.0961292266845695e-05
+      },
+      {
+        "name": "Changed inputs select a different retained run",
+        "pass": true,
+        "before": 210,
+        "after": 211
+      },
+      {
+        "name": "Run scenario updates native and 3D fields",
+        "pass": true,
+        "runId": 211,
+        "cached": true,
+        "elapsedMs": 170,
+        "nativePeak": 42.858638763427734,
+        "volumePeak": 29.98064613342285,
+        "sourceType": "point",
+        "city": "delhi"
+      },
+      {
+        "name": "Repeat changed scenario uses cache",
+        "pass": true,
+        "runId": 211
+      },
+      {
+        "name": "2D displays the newly submitted run",
+        "pass": true,
+        "runId": 211,
+        "streetMap": "Street map \u00c2\u00b7 \u00c2\u00a9 OpenStreetMap contributors"
+      },
+      {
+        "name": "Run scenario updates native and 3D fields",
+        "pass": true,
+        "runId": 212,
+        "cached": true,
+        "elapsedMs": 601,
+        "nativePeak": 0,
+        "volumePeak": 0,
+        "sourceType": "point",
+        "city": "delhi"
+      },
+      {
+        "name": "Zero release produces an actual zero 3D field",
+        "pass": true,
+        "runId": 212,
+        "nativePeak": 0,
+        "volumePeak": 0
+      },
+      {
+        "name": "Negative emission is blocked by form validation",
+        "pass": true,
+        "posted": false
+      },
+      {
+        "name": "Malformed thresholds show a clear error",
+        "pass": true,
+        "message": "Scenario unavailable: Thresholds must be finite numbers"
+      },
+      {
+        "name": "Missing archived weather reports a clear error",
+        "pass": true,
+        "message": "Scenario unavailable: {\"weather\":\"No observation at this IST hour's UTC midpoint; choose an archived hour or manual mode\"}"
+      },
+      {
+        "name": "Run scenario updates native and 3D fields",
+        "pass": true,
+        "runId": 213,
+        "cached": true,
+        "elapsedMs": 515,
+        "nativePeak": 19.959880828857422,
+        "volumePeak": 13.962414741516113,
+        "sourceType": "point",
+        "city": "delhi"
+      },
+      {
+        "name": "Run scenario updates native and 3D fields",
+        "pass": true,
+        "runId": 214,
+        "cached": true,
+        "elapsedMs": 639,
+        "nativePeak": 19.959880828857422,
+        "volumePeak": 13.962414741516113,
+        "sourceType": "point",
+        "city": "delhi"
+      },
+      {
+        "name": "Changed wind updates stored 3D geometry and label",
+        "pass": true,
+        "westRun": 213,
+        "southRun": 214,
+        "label": "Wind FROM 180\u00c2\u00b0 \u00c2\u00b7 3.5 m/s \u00c2\u00b7 arrow points downwind"
+      },
+      {
+        "name": "Run scenario updates native and 3D fields",
+        "pass": true,
+        "runId": 215,
+        "cached": true,
+        "elapsedMs": 709,
+        "nativePeak": 17.31085205078125,
+        "volumePeak": 20.034753799438477,
+        "sourceType": "area",
+        "city": "delhi"
+      },
+      {
+        "name": "Area source Run scenario works",
+        "pass": true,
+        "runId": 215
+      },
+      {
+        "name": "Run scenario updates native and 3D fields",
+        "pass": true,
+        "runId": 216,
+        "cached": true,
+        "elapsedMs": 1460,
+        "nativePeak": 13.166817665100098,
+        "volumePeak": 57.61404037475586,
+        "sourceType": "line",
+        "city": "delhi"
+      },
+      {
+        "name": "Line source Run scenario works",
+        "pass": true,
+        "runId": 216
+      },
+      {
+        "name": "New line scenario has an upright section",
+        "pass": true,
+        "runId": 216
+      },
+      {
+        "name": "Run scenario updates native and 3D fields",
+        "pass": true,
+        "runId": 217,
+        "cached": true,
+        "elapsedMs": 668,
+        "nativePeak": 15.80533504486084,
+        "volumePeak": 11.0562105178833,
+        "sourceType": "point",
+        "city": "mumbai"
+      },
+      {
+        "name": "Mumbai changed scenario renders",
+        "pass": true,
+        "runId": 217,
+        "nativePeak": 15.80533504486084,
+        "volumePeak": 11.0562105178833
+      },
+      {
+        "name": "Run scenario updates native and 3D fields",
+        "pass": true,
+        "runId": 218,
+        "cached": true,
+        "elapsedMs": 623,
+        "nativePeak": 26.017518997192383,
+        "volumePeak": 48.91478729248047,
+        "sourceType": "point",
+        "city": "hyderabad"
+      },
+      {
+        "name": "Hyderabad changed scenario renders",
+        "pass": true,
+        "runId": 218,
+        "nativePeak": 26.017518997192383,
+        "volumePeak": 48.91478729248047
+      },
+      {
+        "name": "Run scenario updates native and 3D fields",
+        "pass": true,
+        "runId": 219,
+        "cached": true,
+        "elapsedMs": 1456,
+        "nativePeak": 28.67624282836914,
+        "volumePeak": 53.91337966918945,
+        "sourceType": "point",
+        "city": "hyderabad"
+      },
+      {
+        "name": "Phone Run scenario works without overflow",
+        "pass": true,
+        "runId": 219,
+        "width": 390
+      },
+      {
+        "name": "No JavaScript page errors",
+        "pass": true,
+        "errors": []
+      }
+    ],
+    "issues": [],
+    "errors": [],
+    "screenshots": [
+      "docs/results/vayusim-scenario-2026-10-16T09-32-02-929Z-fresh-point.png",
+      "docs/results/vayusim-scenario-2026-10-16T09-32-02-929Z-updated-2d.png",
+      "docs/results/vayusim-scenario-2026-10-16T09-32-02-929Z-zero-release.png",
+      "docs/results/vayusim-scenario-2026-10-16T09-32-02-929Z-manual-wind.png",
+      "docs/results/vayusim-scenario-2026-10-16T09-32-02-929Z-phone-submission.png"
+    ],
+    "submissions": [
+      {
+        "input": {
+          "name": "VayuSim source scenario",
+          "city": "delhi",
+          "grid": {
+            "width_m": 10000,
+            "resolution_m": 50
+          },
+          "centre": [
+            77.209,
+            28.6139
+          ],
+          "sources": [
+            {
+              "type": "point",
+              "location": [
+                77.209,
+                28.6139
+              ],
+              "emission_gs": 1,
+              "height_m": 50,
+              "diameter_m": 0,
+              "exit_velocity_ms": 0,
+              "exit_temperature_k": 293.15,
+              "assumptions": "User-specified scenario; not measured emissions"
+            }
+          ],
+          "datetime": "2025-01-15T12:00:00+05:30",
+          "thresholds": [
+            5
+          ],
+          "environment": "urban",
+          "weather_mode": "real",
+          "receptor_height": 1.5
+        },
+        "httpStatus": 200,
+        "runId": 186,
+        "cached": true,
+        "nativePeak": 15.641839027404785
+      },
+      {
+        "input": {
+          "name": "VayuSim source scenario",
+          "city": "delhi",
+          "grid": {
+            "width_m": 10000,
+            "resolution_m": 50
+          },
+          "centre": [
+            77.209,
+            28.6139
+          ],
+          "sources": [
+            {
+              "type": "point",
+              "location": [
+                77.209,
+                28.6139
+              ],
+              "emission_gs": 1.37,
+              "height_m": 50,
+              "diameter_m": 0,
+              "exit_velocity_ms": 0,
+              "exit_temperature_k": 293.15,
+              "assumptions": "User-specified scenario; not measured emissions"
+            }
+          ],
+          "datetime": "2025-01-15T12:00:00+05:30",
+          "thresholds": [
+            5
+          ],
+          "environment": "urban",
+          "weather_mode": "real",
+          "receptor_height": 1.5
+        },
+        "httpStatus": 200,
+        "runId": 210,
+        "cached": true,
+        "nativePeak": 21.429319381713867
+      },
+      {
+        "input": {
+          "name": "VayuSim source scenario",
+          "city": "delhi",
+          "grid": {
+            "width_m": 10000,
+            "resolution_m": 50
+          },
+          "centre": [
+            77.209,
+            28.6139
+          ],
+          "sources": [
+            {
+              "type": "point",
+              "location": [
+                77.209,
+                28.6139
+              ],
+              "emission_gs": 2.74,
+              "height_m": 50,
+              "diameter_m": 0,
+              "exit_velocity_ms": 0,
+              "exit_temperature_k": 293.15,
+              "assumptions": "User-specified scenario; not measured emissions"
+            }
+          ],
+          "datetime": "2025-01-15T12:00:00+05:30",
+          "thresholds": [
+            5
+          ],
+          "environment": "urban",
+          "weather_mode": "real",
+          "receptor_height": 1.5
+        },
+        "httpStatus": 200,
+        "runId": 211,
+        "cached": true,
+        "nativePeak": 42.858638763427734
+      },
+      {
+        "input": {
+          "name": "VayuSim source scenario",
+          "city": "delhi",
+          "grid": {
+            "width_m": 10000,
+            "resolution_m": 50
+          },
+          "centre": [
+            77.209,
+            28.6139
+          ],
+          "sources": [
+            {
+              "type": "point",
+              "location": [
+                77.209,
+                28.6139
+              ],
+              "emission_gs": 2.74,
+              "height_m": 50,
+              "diameter_m": 0,
+              "exit_velocity_ms": 0,
+              "exit_temperature_k": 293.15,
+              "assumptions": "User-specified scenario; not measured emissions"
+            }
+          ],
+          "datetime": "2025-01-15T12:00:00+05:30",
+          "thresholds": [
+            5
+          ],
+          "environment": "urban",
+          "weather_mode": "real",
+          "receptor_height": 1.5
+        },
+        "httpStatus": 200,
+        "runId": 211,
+        "cached": true,
+        "nativePeak": 42.858638763427734
+      },
+      {
+        "input": {
+          "name": "VayuSim source scenario",
+          "city": "delhi",
+          "grid": {
+            "width_m": 10000,
+            "resolution_m": 50
+          },
+          "centre": [
+            77.209,
+            28.6139
+          ],
+          "sources": [
+            {
+              "type": "point",
+              "location": [
+                77.209,
+                28.6139
+              ],
+              "emission_gs": 0,
+              "height_m": 50,
+              "diameter_m": 0,
+              "exit_velocity_ms": 0,
+              "exit_temperature_k": 293.15,
+              "assumptions": "User-specified scenario; not measured emissions"
+            }
+          ],
+          "datetime": "2025-01-15T12:00:00+05:30",
+          "thresholds": [
+            5
+          ],
+          "environment": "urban",
+          "weather_mode": "real",
+          "receptor_height": 1.5
+        },
+        "httpStatus": 200,
+        "runId": 212,
+        "cached": true,
+        "nativePeak": 0
+      },
+      {
+        "input": {
+          "name": "VayuSim source scenario",
+          "city": "delhi",
+          "grid": {
+            "width_m": 10000,
+            "resolution_m": 50
+          },
+          "centre": [
+            77.209,
+            28.6139
+          ],
+          "sources": [
+            {
+              "type": "point",
+              "location": [
+                77.209,
+                28.6139
+              ],
+              "emission_gs": 1.37,
+              "height_m": 50,
+              "diameter_m": 0,
+              "exit_velocity_ms": 0,
+              "exit_temperature_k": 293.15,
+              "assumptions": "User-specified scenario; not measured emissions"
+            }
+          ],
+          "datetime": "2040-01-15T12:00:00+05:30",
+          "thresholds": [
+            5
+          ],
+          "environment": "urban",
+          "weather_mode": "real",
+          "receptor_height": 1.5
+        },
+        "httpStatus": 400
+      },
+      {
+        "input": {
+          "name": "VayuSim source scenario",
+          "city": "delhi",
+          "grid": {
+            "width_m": 10000,
+            "resolution_m": 50
+          },
+          "centre": [
+            77.209,
+            28.6139
+          ],
+          "sources": [
+            {
+              "type": "point",
+              "location": [
+                77.209,
+                28.6139
+              ],
+              "emission_gs": 1.37,
+              "height_m": 50,
+              "diameter_m": 0,
+              "exit_velocity_ms": 0,
+              "exit_temperature_k": 293.15,
+              "assumptions": "User-specified scenario; not measured emissions"
+            }
+          ],
+          "datetime": "2025-01-15T12:00:00+05:30",
+          "thresholds": [
+            5
+          ],
+          "environment": "urban",
+          "weather_mode": "manual",
+          "receptor_height": 1.5,
+          "weather": {
+            "wind_speed_ms": 3.5,
+            "wind_direction_deg": 270,
+            "temperature_k": 290,
+            "solar_radiation_wm2": 500,
+            "cloud_fraction": 0.2,
+            "daytime": true,
+            "mixing_height_m": 1000
+          }
+        },
+        "httpStatus": 200,
+        "runId": 213,
+        "cached": true,
+        "nativePeak": 19.959880828857422
+      },
+      {
+        "input": {
+          "name": "VayuSim source scenario",
+          "city": "delhi",
+          "grid": {
+            "width_m": 10000,
+            "resolution_m": 50
+          },
+          "centre": [
+            77.209,
+            28.6139
+          ],
+          "sources": [
+            {
+              "type": "point",
+              "location": [
+                77.209,
+                28.6139
+              ],
+              "emission_gs": 1.37,
+              "height_m": 50,
+              "diameter_m": 0,
+              "exit_velocity_ms": 0,
+              "exit_temperature_k": 293.15,
+              "assumptions": "User-specified scenario; not measured emissions"
+            }
+          ],
+          "datetime": "2025-01-15T12:00:00+05:30",
+          "thresholds": [
+            5
+          ],
+          "environment": "urban",
+          "weather_mode": "manual",
+          "receptor_height": 1.5,
+          "weather": {
+            "wind_speed_ms": 3.5,
+            "wind_direction_deg": 180,
+            "temperature_k": 290,
+            "solar_radiation_wm2": 500,
+            "cloud_fraction": 0.2,
+            "daytime": true,
+            "mixing_height_m": 1000
+          }
+        },
+        "httpStatus": 200,
+        "runId": 214,
+        "cached": true,
+        "nativePeak": 19.959880828857422
+      },
+      {
+        "input": {
+          "name": "VayuSim source scenario",
+          "city": "delhi",
+          "grid": {
+            "width_m": 10000,
+            "resolution_m": 50
+          },
+          "centre": [
+            77.209,
+            28.6139
+          ],
+          "sources": [
+            {
+              "type": "area",
+              "location": [
+                77.209,
+                28.6139
+              ],
+              "emission_gs": 1.37,
+              "height_m": 50,
+              "diameter_m": 0,
+              "exit_velocity_ms": 0,
+              "exit_temperature_k": 293.15,
+              "assumptions": "User-specified scenario; not measured emissions",
+              "subdivisions": 2,
+              "width_m": 100,
+              "length_m": 150
+            }
+          ],
+          "datetime": "2025-01-15T12:00:00+05:30",
+          "thresholds": [
+            5
+          ],
+          "environment": "urban",
+          "weather_mode": "manual",
+          "receptor_height": 1.5,
+          "weather": {
+            "wind_speed_ms": 3.5,
+            "wind_direction_deg": 180,
+            "temperature_k": 290,
+            "solar_radiation_wm2": 500,
+            "cloud_fraction": 0.2,
+            "daytime": true,
+            "mixing_height_m": 1000
+          }
+        },
+        "httpStatus": 200,
+        "runId": 215,
+        "cached": true,
+        "nativePeak": 17.31085205078125
+      },
+      {
+        "input": {
+          "name": "VayuSim source scenario",
+          "city": "delhi",
+          "grid": {
+            "width_m": 10000,
+            "resolution_m": 50
+          },
+          "centre": [
+            77.209,
+            28.6139
+          ],
+          "sources": [
+            {
+              "type": "line",
+              "location": [
+                77.209,
+                28.6139
+              ],
+              "emission_gs": 1.37,
+              "height_m": 50,
+              "diameter_m": 0,
+              "exit_velocity_ms": 0,
+              "exit_temperature_k": 293.15,
+              "assumptions": "User-specified scenario; not measured emissions",
+              "subdivisions": 3,
+              "end_location": [
+                77.211,
+                28.6159
+              ]
+            }
+          ],
+          "datetime": "2025-01-15T12:00:00+05:30",
+          "thresholds": [
+            5
+          ],
+          "environment": "urban",
+          "weather_mode": "manual",
+          "receptor_height": 1.5,
+          "weather": {
+            "wind_speed_ms": 3.5,
+            "wind_direction_deg": 180,
+            "temperature_k": 290,
+            "solar_radiation_wm2": 500,
+            "cloud_fraction": 0.2,
+            "daytime": true,
+            "mixing_height_m": 1000
+          }
+        },
+        "httpStatus": 200,
+        "runId": 216,
+        "cached": true,
+        "nativePeak": 13.166817665100098
+      },
+      {
+        "input": {
+          "name": "VayuSim source scenario",
+          "city": "mumbai",
+          "grid": {
+            "width_m": 10000,
+            "resolution_m": 50
+          },
+          "centre": [
+            72.8777,
+            19.076
+          ],
+          "sources": [
+            {
+              "type": "point",
+              "location": [
+                72.8777,
+                19.076
+              ],
+              "emission_gs": 1.37,
+              "height_m": 50,
+              "diameter_m": 0,
+              "exit_velocity_ms": 0,
+              "exit_temperature_k": 293.15,
+              "assumptions": "User-specified scenario; not measured emissions"
+            }
+          ],
+          "datetime": "2025-07-15T15:00:00+05:30",
+          "thresholds": [
+            5
+          ],
+          "environment": "urban",
+          "weather_mode": "real",
+          "receptor_height": 1.5
+        },
+        "httpStatus": 200,
+        "runId": 217,
+        "cached": true,
+        "nativePeak": 15.80533504486084
+      },
+      {
+        "input": {
+          "name": "VayuSim source scenario",
+          "city": "hyderabad",
+          "grid": {
+            "width_m": 10000,
+            "resolution_m": 50
+          },
+          "centre": [
+            78.4867,
+            17.385
+          ],
+          "sources": [
+            {
+              "type": "point",
+              "location": [
+                78.4867,
+                17.385
+              ],
+              "emission_gs": 1.37,
+              "height_m": 50,
+              "diameter_m": 0,
+              "exit_velocity_ms": 0,
+              "exit_temperature_k": 293.15,
+              "assumptions": "User-specified scenario; not measured emissions"
+            }
+          ],
+          "datetime": "2025-11-15T20:00:00+05:30",
+          "thresholds": [
+            5
+          ],
+          "environment": "urban",
+          "weather_mode": "real",
+          "receptor_height": 1.5
+        },
+        "httpStatus": 200,
+        "runId": 218,
+        "cached": true,
+        "nativePeak": 26.017518997192383
+      },
+      {
+        "input": {
+          "name": "VayuSim source scenario",
+          "city": "hyderabad",
+          "grid": {
+            "width_m": 10000,
+            "resolution_m": 50
+          },
+          "centre": [
+            78.4867,
+            17.385
+          ],
+          "sources": [
+            {
+              "type": "point",
+              "location": [
+                78.4867,
+                17.385
+              ],
+              "emission_gs": 1.51,
+              "height_m": 50,
+              "diameter_m": 0,
+              "exit_velocity_ms": 0,
+              "exit_temperature_k": 293.15,
+              "assumptions": "User-specified scenario; not measured emissions"
+            }
+          ],
+          "datetime": "2025-11-15T20:00:00+05:30",
+          "thresholds": [
+            5
+          ],
+          "environment": "urban",
+          "weather_mode": "real",
+          "receptor_height": 1.5
+        },
+        "httpStatus": 200,
+        "runId": 219,
+        "cached": true,
+        "nativePeak": 28.67624282836914
+      }
+    ],
+    "finished": "2026-10-16T09:32:36.550Z",
+    "passed": true
+  },
+  "control_checks": {
+    "started": "2026-10-16T09:32:55.489Z",
+    "checks": [
+      {
+        "name": "Delhi initial 3D",
+        "state": {
+          "view": "3d",
+          "runId": 62,
+          "sourceRunId": 62,
+          "baselineRunId": null,
+          "mode": "source",
+          "shape": [
+            38,
+            100,
+            100
+          ],
+          "heightM": 1.5,
+          "displayedPoints": 16866,
+          "eligiblePoints": 16866,
+          "cacheSize": 1,
+          "sectionVisible": false,
+          "rendererReady": true,
+          "fieldReady": true,
+          "camera": [
+            3.3739981361812132,
+            5.603876257625085,
+            3.8496463009303596,
+            -2.193347215652466,
+            1.149999976158142,
+            -1.7176990509033203
+          ],
+          "zeroField": false,
+          "volumePeak": 10.941841125488281,
+          "nativeGroundPeak": 15.641839027404785
+        },
+        "osmRequests": 0
+      },
+      {
+        "name": "Height and detail use cache",
+        "heightM": 237.5,
+        "extraRequests": 0,
+        "cameraUnchanged": true
+      },
+      {
+        "name": "Upright section",
+        "sectionVisible": true
+      },
+      {
+        "name": "Sources removed",
+        "state": {
+          "view": "3d",
+          "runId": 162,
+          "sourceRunId": 62,
+          "baselineRunId": 162,
+          "mode": "baseline",
+          "shape": [
+            38,
+            100,
+            100
+          ],
+          "heightM": 237.5,
+          "displayedPoints": 0,
+          "eligiblePoints": 0,
+          "cacheSize": 2,
+          "sectionVisible": false,
+          "rendererReady": true,
+          "fieldReady": true,
+          "camera": [
+            3.3739981361812132,
+            5.603876257625085,
+            3.8496463009303596,
+            -2.193347215652466,
+            1.149999976158142,
+            -1.7176990509033203
+          ],
+          "zeroField": true,
+          "volumePeak": 0,
+          "nativeGroundPeak": 0
+        },
+        "cameraUnchanged": true
+      },
+      {
+        "name": "Source difference",
+        "state": {
+          "view": "3d",
+          "runId": 62,
+          "sourceRunId": 62,
+          "baselineRunId": 162,
+          "mode": "difference",
+          "shape": [
+            38,
+            100,
+            100
+          ],
+          "heightM": 237.5,
+          "displayedPoints": 16866,
+          "eligiblePoints": 16866,
+          "cacheSize": 2,
+          "sectionVisible": false,
+          "rendererReady": true,
+          "fieldReady": true,
+          "camera": [
+            3.3739981361812132,
+            5.603876257625085,
+            3.8496463009303596,
+            -2.193347215652466,
+            1.149999976158142,
+            -1.7176990509033203
+          ],
+          "zeroField": false,
+          "volumePeak": 10.941841125488281,
+          "nativeGroundPeak": 15.641839027404785
+        },
+        "cameraUnchanged": true
+      },
+      {
+        "name": "Accessible camera controls",
+        "keyboardOrbit": true,
+        "canvasKeyboardOrbit": true,
+        "pointerOrbit": true,
+        "pointerZoom": true,
+        "pointerPan": true,
+        "topSideReset": true
+      },
+      {
+        "name": "Sidebar and theme",
+        "sidebarCollapsed": true,
+        "theme": "light"
+      },
+      {
+        "name": "Vertical tab",
+        "text": "unvalidated branch \u00c2\u00b7 Vertical cross-section from stored grid data only \u00c2\u00b7 origin 77.209, 28.6139 \u00c2\u00b7 61 heights \u00c3\u2014 101 distances. All retained sources contribute; transect starts at first source."
+      },
+      {
+        "name": "Original 2D map",
+        "visible": true
+      },
+      {
+        "name": "Stored example 63",
+        "state": {
+          "view": "3d",
+          "runId": 63,
+          "sourceRunId": 63,
+          "baselineRunId": null,
+          "mode": "source",
+          "shape": [
+            38,
+            100,
+            100
+          ],
+          "heightM": 1.5,
+          "displayedPoints": 15812,
+          "eligiblePoints": 15812,
+          "cacheSize": 1,
+          "sectionVisible": false,
+          "rendererReady": true,
+          "fieldReady": true,
+          "camera": [
+            7.454058730017696,
+            4.935567159185055,
+            3.426005327117,
+            2.0658497810363774,
+            0.6250000000000001,
+            -1.962203621864319
+          ],
+          "zeroField": false,
+          "volumePeak": 8.070226669311523,
+          "nativeGroundPeak": 11.536741256713867
+        }
+      },
+      {
+        "name": "Stored example 64",
+        "state": {
+          "view": "3d",
+          "runId": 64,
+          "sourceRunId": 64,
+          "baselineRunId": null,
+          "mode": "source",
+          "shape": [
+            38,
+            100,
+            100
+          ],
+          "heightM": 1.5,
+          "displayedPoints": 3824,
+          "eligiblePoints": 3824,
+          "cacheSize": 1,
+          "sectionVisible": false,
+          "rendererReady": true,
+          "fieldReady": true,
+          "camera": [
+            2.886226461508155,
+            4.299313391191388,
+            6.828571365454079,
+            -2.370727777481079,
+            0.09375,
+            1.5716171264648438
+          ],
+          "zeroField": false,
+          "volumePeak": 35.7042236328125,
+          "nativeGroundPeak": 18.990890502929688
+        }
+      },
+      {
+        "name": "Day volume preparation",
+        "day": {
+          "available": 24,
+          "cacheSize": 24
+        },
+        "state": {
+          "view": "3d",
+          "runId": 163,
+          "sourceRunId": 163,
+          "baselineRunId": null,
+          "mode": "source",
+          "shape": [
+            38,
+            100,
+            100
+          ],
+          "heightM": 1.5,
+          "displayedPoints": 0,
+          "eligiblePoints": 0,
+          "cacheSize": 24,
+          "sectionVisible": false,
+          "rendererReady": true,
+          "fieldReady": true,
+          "camera": [
+            3.3739981361812132,
+            5.603876257625085,
+            3.8496463009303596,
+            -2.193347215652466,
+            1.149999976158142,
+            -1.7176990509033203
+          ],
+          "zeroField": true,
+          "volumePeak": 0,
+          "nativeGroundPeak": 0
+        }
+      },
+      {
+        "name": "Hourly playback",
+        "extraVolumeRequests": 0,
+        "state": {
+          "view": "3d",
+          "runId": 177,
+          "sourceRunId": 177,
+          "baselineRunId": null,
+          "mode": "source",
+          "shape": [
+            38,
+            100,
+            100
+          ],
+          "heightM": 1.5,
+          "displayedPoints": 18104,
+          "eligiblePoints": 18104,
+          "cacheSize": 24,
+          "sectionVisible": false,
+          "rendererReady": true,
+          "fieldReady": true,
+          "camera": [
+            3.3739981361812132,
+            5.603876257625085,
+            3.8496463009303596,
+            -2.193347215652466,
+            1.149999976158142,
+            -1.7176990509033203
+          ],
+          "zeroField": false,
+          "volumePeak": 12.428711891174316,
+          "nativeGroundPeak": 17.767385482788086
+        },
+        "sceneTitle": "Delhi \u00c2\u00b7 With sources \u00c2\u00b7 run 177",
+        "timeline": "2025-01-15T15:00:00+05:30 \u00c2\u00b7 unvalidated branch"
+      },
+      {
+        "name": "Phone layout",
+        "width": 390,
+        "overflow": false,
+        "tabsVisible": true
+      },
+      {
+        "name": "Additional responsive widths",
+        "widths": [
+          320,
+          768,
+          1920
+        ],
+        "overflow": false
+      },
+      {
+        "name": "Missing input",
+        "browserResponseFixture": true,
+        "fieldCleared": true,
+        "comparisonDisabled": true,
+        "text": "No field for this hour. Missing data have not been replaced with zero."
+      },
+      {
+        "name": "Tab keyboard and reduced motion",
+        "selected": "section",
+        "reducedMotion": true
+      },
+      {
+        "name": "No WebGL fallback",
+        "static2D": true
+      }
+    ],
+    "screenshots": [
+      "docs/results/vayusim-scenario-controls-20261016-150255-desktop-dark.png",
+      "docs/results/vayusim-scenario-controls-20261016-150255-height-slice.png",
+      "docs/results/vayusim-scenario-controls-20261016-150255-upright-section.png",
+      "docs/results/vayusim-scenario-controls-20261016-150255-sources-removed.png",
+      "docs/results/vayusim-scenario-controls-20261016-150255-difference.png",
+      "docs/results/vayusim-scenario-controls-20261016-150255-desktop-light.png",
+      "docs/results/vayusim-scenario-controls-20261016-150255-vertical-tab.png",
+      "docs/results/vayusim-scenario-controls-20261016-150255-playback.png",
+      "docs/results/vayusim-scenario-controls-20261016-150255-phone-dark.png",
+      "docs/results/vayusim-scenario-controls-20261016-150255-phone-light.png",
+      "docs/results/vayusim-scenario-controls-20261016-150255-missing-hour.png",
+      "docs/results/vayusim-scenario-controls-20261016-150255-webgl-fallback.png"
+    ],
+    "errors": [],
+    "finished": "2026-10-16T09:33:20.134Z",
+    "passed": true
+  },
+  "prior_attempts": [
+    {
+      "path": "data/results/vayusim-scenarios/2026-10-16T09-28-05-032Z/browser.json",
+      "passed": false,
+      "issues": [
+        "New scenario clears old hourly playback",
+        "Stale playback reproduction"
+      ],
+      "failure": "apiRequestContext.get: Invalid URL\n    at native (D:\\EnviroInsights-India\\frontend\\vayusim3d\\verify-scenarios.cjs:45:41)\n    at D:\\EnviroInsights-India\\frontend\\vayusim3d\\verify-scenarios.cjs:82:29"
+    },
+    {
+      "path": "data/results/vayusim-scenarios/2026-10-16T09-29-56-969Z/browser.json",
+      "passed": true,
+      "issues": [],
+      "failure": null
+    },
+    {
+      "path": "data/results/vayusim-scenarios/2026-10-16T09-32-02-929Z/browser.json",
+      "passed": true,
+      "issues": [],
+      "failure": null
+    },
+    {
+      "path": "data/results/vayusim-scenarios/controls-20261016-150255/browser.json",
+      "passed": true,
+      "issues": [],
+      "failure": null
+    }
+  ],
+  "pytest": {
+    "passed": 331,
+    "warnings": 147,
+    "seconds": 111.1
+  },
+  "ruff": "check and format passed",
+  "deployment_check": "System check identified no issues (0 silenced).",
+  "frozen_before": {
+    "phase3a2": {
+      "files": 316,
+      "aggregate_sha256": "c64f5280ed274fe25dd6556028d7e924da6b5c2196c4214f1fc11d7da944c350"
+    },
+    "phase4": {
+      "files": 776,
+      "aggregate_sha256": "35ea23dbb976c1ddf5cb176c6f095d9226063e891bca23ba355087369945b8b4"
+    },
+    "phase5": {
+      "files": 4,
+      "aggregate_sha256": "51c3354d68206b082d1f2c240c76c8c230da06ffc23754c2a147e624b6ec0d23"
+    },
+    "phase4_all_artifacts": {
+      "files": 967,
+      "aggregate_sha256": "302ad61bf22f1d9e617d052a113f027c4c5ce80064d6e99c99766c8b8bc97335"
+    },
+    "existing_tests": {
+      "files": 58,
+      "aggregate_sha256": "d6a82fb3b766b6661c9092d4b753a7ad13e5d7bb28f5a4b673b74fa17a63fefa"
+    },
+    "historical_results": {
+      "files": 94,
+      "aggregate_sha256": "f801003cc8a8602871e043b2733cb444e2fcbcf1352bc7856fc3fc48ba5c374c"
+    },
+    "physics_and_presets": {
+      "files": 6,
+      "aggregate_sha256": "60f44bf7573b84522f49d5dc3fba3a2e97483b1995ccd6d2765e429deb815a0e"
+    },
+    "phase5_questions_sha256": "f9e6d1eb712a772d4fac98479a98676b54ab9e7fb05219df8a1ecf667ee960b4"
+  },
+  "frozen_after": {
+    "phase3a2": {
+      "files": 316,
+      "aggregate_sha256": "c64f5280ed274fe25dd6556028d7e924da6b5c2196c4214f1fc11d7da944c350"
+    },
+    "phase4": {
+      "files": 776,
+      "aggregate_sha256": "35ea23dbb976c1ddf5cb176c6f095d9226063e891bca23ba355087369945b8b4"
+    },
+    "phase5": {
+      "files": 4,
+      "aggregate_sha256": "51c3354d68206b082d1f2c240c76c8c230da06ffc23754c2a147e624b6ec0d23"
+    },
+    "phase4_all_artifacts": {
+      "files": 967,
+      "aggregate_sha256": "302ad61bf22f1d9e617d052a113f027c4c5ce80064d6e99c99766c8b8bc97335"
+    },
+    "existing_tests": {
+      "files": 58,
+      "aggregate_sha256": "d6a82fb3b766b6661c9092d4b753a7ad13e5d7bb28f5a4b673b74fa17a63fefa"
+    },
+    "historical_results": {
+      "files": 94,
+      "aggregate_sha256": "f801003cc8a8602871e043b2733cb444e2fcbcf1352bc7856fc3fc48ba5c374c"
+    },
+    "physics_and_presets": {
+      "files": 6,
+      "aggregate_sha256": "60f44bf7573b84522f49d5dc3fba3a2e97483b1995ccd6d2765e429deb815a0e"
+    },
+    "phase5_questions_sha256": "f9e6d1eb712a772d4fac98479a98676b54ab9e7fb05219df8a1ecf667ee960b4"
+  },
+  "original_examples": {
+    "original_example_runs": [
+      {
+        "run_id": 62,
+        "inputs_hash": "492de71df7303cc0f71468f5acc9f74fd53c6cf9a818bb0bc511e2fd1a0ed4c4",
+        "grid_sha256": "d1aaf3e80b3890463af41998244f9c8136f549b0e649c814389968cd45ad9592",
+        "peak_ugm3": 15.641839027404785,
+        "summary_unchanged": true
+      },
+      {
+        "run_id": 63,
+        "inputs_hash": "bf7cda428744e8aab1e69de374b9838f9ce05742e41be720348fb3c2b79238ca",
+        "grid_sha256": "6adfb341ceda54cf51e39be0a9a71a81cff112979cb662a6311caa46976f150c",
+        "peak_ugm3": 11.536741256713867,
+        "summary_unchanged": true
+      },
+      {
+        "run_id": 64,
+        "inputs_hash": "c2807c34a76bc3e9a5d6e6bf9b1ed5fe2cb9e308ebd539e6dc033eb070808e84",
+        "grid_sha256": "528d6c0080dab5c48dd2bf7716529d4d26e0f49f1b0ce07d2292b54e1f562663",
+        "peak_ugm3": 18.990890502929688,
+        "summary_unchanged": true
+      }
+    ],
+    "prior_manifests": [
+      {
+        "manifest": "data/results/phase6b/manifest.json",
+        "artifact_files_unchanged": 131
+      }
+    ]
+  },
+  "previous_3d_artifacts_unchanged": 73,
+  "street_map_probe": [
+    {
+      "basemapVisibility": "visible",
+      "styleLoaded": true,
+      "canvas": [
+        884,
+        485
+      ],
+      "container": [
+        884,
+        485
+      ],
+      "status": "Street map \u00b7 \u00a9 OpenStreetMap contributors"
+    },
+    {
+      "tiles": [
+        {
+          "url": "https://tile.openstreetmap.org/11/1463/853.png",
+          "status": 200
+        },
+        {
+          "url": "https://tile.openstreetmap.org/11/1461/854.png",
+          "status": 200
+        },
+        {
+          "url": "https://tile.openstreetmap.org/11/1464/853.png",
+          "status": 200
+        },
+        {
+          "url": "https://tile.openstreetmap.org/11/1462/853.png",
+          "status": 200
+        },
+        {
+          "url": "https://tile.openstreetmap.org/11/1464/854.png",
+          "status": 200
+        },
+        {
+          "url": "https://tile.openstreetmap.org/11/1461/853.png",
+          "status": 200
+        },
+        {
+          "url": "https://tile.openstreetmap.org/11/1463/854.png",
+          "status": 200
+        },
+        {
+          "url": "https://tile.openstreetmap.org/11/1462/854.png",
+          "status": 200
+        }
+      ]
+    }
+  ]
+}

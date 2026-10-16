@@ -64,7 +64,7 @@
     baseline = null,
     day = [],
     currentField = null;
-  let comparisonMode = "source";
+  let comparisonMode = "source", daySerial = 0;
   let motion = !matchMedia("(prefers-reduced-motion: reduce)").matches,
     playTimer = null;
   let renderSerial = 0,
@@ -856,11 +856,23 @@
     $("play-button").textContent = "Play";
     $("play-button").setAttribute("aria-pressed", "false");
   }
+  function resetDay() {
+    ++daySerial;
+    stopPlay();
+    day = [];
+    delete window.vayuDay;
+    $("timeline").disabled = true;
+    $("timeline").value = 0;
+    $("play-button").disabled = true;
+    $("timeline-label").textContent = "Scenario submitted · Load day to prepare its hourly fields";
+    $("day-validation").textContent = "No day loaded";
+  }
   async function loadDay() {
     if (!savedInputs || savedInputs.weather_mode !== "real") {
       say("Day mode requires archived hourly weather.");
       return;
     }
+    const serial = ++daySerial;
     stopPlay();
     $("day-button").disabled = true;
     try {
@@ -871,6 +883,7 @@
         ($("date-hour").value.length === 16 ? ":00" : "") +
         "+05:30";
       const result = await api("/api/vayusim/day/", input);
+      if (serial !== daySerial) return;
       day = result.hours;
       $("timeline").disabled = false;
       let next = 0,
@@ -878,6 +891,7 @@
       // At most two artifact requests in flight; OSM tiles are never prefetched.
       const worker = async () => {
         while (next < day.length) {
+          if (serial !== daySerial) return;
           const item = day[next++];
           if (item.available) {
             await grid(item);
@@ -891,7 +905,9 @@
         }
       };
       await Promise.all([worker(), worker()]);
+      if (serial !== daySerial) return;
       if (window.VayuVolume?.active) await window.VayuVolume.prepareDay(day);
+      if (serial !== daySerial) return;
       $("play-button").disabled = false;
       await selectHour(
         Math.max(
@@ -906,9 +922,9 @@
       );
       window.vayuDay = { available: complete, cacheSize: cache.size };
     } catch (error) {
-      say("Day unavailable: " + error.message);
+      if (serial === daySerial) say("Day unavailable: " + error.message);
     } finally {
-      $("day-button").disabled = false;
+      if (serial === daySerial) $("day-button").disabled = false;
     }
   }
   function clearSection() {
@@ -987,11 +1003,13 @@
     event.preventDefault();
     stopPlay();
     $("run-button").disabled = true;
+    $("day-button").disabled = true;
     try {
       const body = payload();
       say("Computing dispersion and population footprint…");
       const run = await api("/api/vayusim/run/", body);
       savedInputs = body;
+      resetDay();
       await show(run, { focus: true });
       say(
         (run.cached ? "Identical stored run reopened" : "New run stored") +
@@ -1002,6 +1020,7 @@
       say("Scenario unavailable: " + error.message);
     } finally {
       $("run-button").disabled = false;
+      $("day-button").disabled = false;
     }
   });
   for (const mode of ["source", "baseline", "difference"])

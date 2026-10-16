@@ -1,0 +1,117 @@
+{
+  "task": "Live Run scenario and simulator regression",
+  "artifact_files": {
+    "data/results/vayusim-scenarios/2026-10-16T09-28-05-032Z/browser.json": {
+      "sha256": "706d5a409234fe8993346f49e3d9d62be8e384baed5e90e5981280cb51023c0f",
+      "bytes": 5596
+    },
+    "data/results/vayusim-scenarios/2026-10-16T09-29-56-969Z/browser.json": {
+      "sha256": "2029e7e5254894c538725b7e509015076d23f4dd7f15bc9cd36725fed666853e",
+      "bytes": 21694
+    },
+    "data/results/vayusim-scenarios/2026-10-16T09-32-02-929Z/browser.json": {
+      "sha256": "d01188b25127e0f19c1c279d01dd351fe720ae870d4359739560fbcc7264f27c",
+      "bytes": 21832
+    },
+    "data/results/vayusim-scenarios/controls-20261016-150255/browser.json": {
+      "sha256": "09332b9a48a79293f9600879077a629113720258a67e525c300f8d7b02a19491",
+      "bytes": 8524
+    },
+    "docs/results/vayusim-scenario-2026-10-16T09-29-56-969Z-fresh-point.png": {
+      "sha256": "dae3af4f468c9d48de2f57fe3febc73b9da802f14dd22ea6d8aaab73a908adf5",
+      "bytes": 389803
+    },
+    "docs/results/vayusim-scenario-2026-10-16T09-29-56-969Z-manual-wind.png": {
+      "sha256": "e14648b083f61628e5cb13d9a51709e8d72f7a16802fa8d39ed09cd7a099ff59",
+      "bytes": 451595
+    },
+    "docs/results/vayusim-scenario-2026-10-16T09-29-56-969Z-phone-submission.png": {
+      "sha256": "7e213a0f0fa84200488cd3338cfded174cd9506f0f18c5c0b10c665c8fd7276f",
+      "bytes": 301631
+    },
+    "docs/results/vayusim-scenario-2026-10-16T09-29-56-969Z-updated-2d.png": {
+      "sha256": "70f88de305dda2a9ebf00d74523bd15076bca74780925e5c29b880a07e8985a8",
+      "bytes": 463222
+    },
+    "docs/results/vayusim-scenario-2026-10-16T09-29-56-969Z-zero-release.png": {
+      "sha256": "a366443a38bdf4b98bb7267642a03d68f7944bcf91af2f8c3cdf8cae3a2cbbd9",
+      "bytes": 324821
+    },
+    "docs/results/vayusim-scenario-2026-10-16T09-32-02-929Z-fresh-point.png": {
+      "sha256": "dae3af4f468c9d48de2f57fe3febc73b9da802f14dd22ea6d8aaab73a908adf5",
+      "bytes": 389803
+    },
+    "docs/results/vayusim-scenario-2026-10-16T09-32-02-929Z-manual-wind.png": {
+      "sha256": "faf9446a63f829805655d38ec69d14bdde9057b6ef42c0920c12a255aa77ab11",
+      "bytes": 452431
+    },
+    "docs/results/vayusim-scenario-2026-10-16T09-32-02-929Z-phone-submission.png": {
+      "sha256": "8da1dad963f0db6df4a197d1634ad6e2cd38810936652a42390b2ce90b574b7a",
+      "bytes": 301863
+    },
+    "docs/results/vayusim-scenario-2026-10-16T09-32-02-929Z-updated-2d.png": {
+      "sha256": "9a75633d16f0ab139f58ba63af9dca3d432432e13457136211dc206412c52395",
+      "bytes": 235479
+    },
+    "docs/results/vayusim-scenario-2026-10-16T09-32-02-929Z-zero-release.png": {
+      "sha256": "d87517d49f18236871138ba802bc6851aab3898340c229c92b6bd7ce1955bcdd",
+      "bytes": 325243
+    },
+    "docs/results/vayusim-scenario-controls-20261016-150255-desktop-dark.png": {
+      "sha256": "7b96db2eb5967aab6d788bfc42bcfdb01d627902d343bae29f49bbe5304c48bf",
+      "bytes": 374524
+    },
+    "docs/results/vayusim-scenario-controls-20261016-150255-desktop-light.png": {
+      "sha256": "57f003283a9b66f8b6197a4acdf6a7e2d5be055b4f63674832583bbdad56e051",
+      "bytes": 354671
+    },
+    "docs/results/vayusim-scenario-controls-20261016-150255-difference.png": {
+      "sha256": "db0932c0700307e82e52483c0061065738d1c559ef5e0180795e0191a317b76d",
+      "bytes": 378552
+    },
+    "docs/results/vayusim-scenario-controls-20261016-150255-height-slice.png": {
+      "sha256": "2d19881193d18be7d422413ff735539f9720b30851a9b5991813f4c45eb569b8",
+      "bytes": 329892
+    },
+    "docs/results/vayusim-scenario-controls-20261016-150255-missing-hour.png": {
+      "sha256": "f4bc871736ed8da23b9123db4809bf16613c6fda8e88694d7b35f7820f384f60",
+      "bytes": 153423
+    },
+    "docs/results/vayusim-scenario-controls-20261016-150255-phone-dark.png": {
+      "sha256": "936a5df3c060c093201e4b33dde76682b6dcaf088ee99794d56c453122010f2d",
+      "bytes": 254555
+    },
+    "docs/results/vayusim-scenario-controls-20261016-150255-phone-light.png": {
+      "sha256": "7537a6391a15bf8fa375dd8ed0e4202bdea1461ba947ea65f6e11804a501a9cf",
+      "bytes": 252236
+    },
+    "docs/results/vayusim-scenario-controls-20261016-150255-playback.png": {
+      "sha256": "de9e118089063760d623ebe26327e927ec0d63bf39624a39814c5e092b9f7389",
+      "bytes": 366395
+    },
+    "docs/results/vayusim-scenario-controls-20261016-150255-sources-removed.png": {
+      "sha256": "ec6aa9b23463554f815f1c4f32dce1ac8aec3d62c36722485064c7beeb5d9b22",
+      "bytes": 323138
+    },
+    "docs/results/vayusim-scenario-controls-20261016-150255-upright-section.png": {
+      "sha256": "bce8c8b7ee9b0bd2c02f5fb275eb78299cd5b0e9e4e7a8fa827eb3841aaba29a",
+      "bytes": 373970
+    },
+    "docs/results/vayusim-scenario-controls-20261016-150255-vertical-tab.png": {
+      "sha256": "62b3e0157175f09165c8e0beccdea3f9a2afc34e53803db9abb95bd5e0dd2217",
+      "bytes": 182857
+    },
+    "docs/results/vayusim-scenario-controls-20261016-150255-webgl-fallback.png": {
+      "sha256": "73ac3f431a5724c55bd4109a53d74f3aaf515a1c876d166c1934a009249ea795",
+      "bytes": 163919
+    },
+    "docs/results/vayusim-scenario-street-map.png": {
+      "sha256": "6c82ae4c76ec881f77e974f6de0deacaf291dbd266f5eecff3822a7bc6f418b0",
+      "bytes": 446543
+    },
+    "docs/results/VAYUSIM_SCENARIO_CHECKS.json": {
+      "sha256": "f53d5d672a72e27b771a8019136aebc836f9b56ec305b11a37ea06e5138ba723",
+      "bytes": 40115
+    }
+  }
+}

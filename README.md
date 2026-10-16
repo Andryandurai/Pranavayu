@@ -108,6 +108,11 @@ With the retained example runs and server available, run
 `npm.cmd --prefix frontend/vayusim3d run verify` for the Edge/Playwright checks
 and fresh screenshots. The browser-only missing-hour fixture does not edit
 stored weather, models or evaluations.
+Use `npm.cmd --prefix frontend/vayusim3d run verify:scenarios` to exercise the
+Run scenario form with changed hypothetical releases, point/area/line sources,
+manual weather, repeated submissions and invalid inputs. Each successful form
+submission clears the previous hourly playback; select Load day to prepare
+hourly fields for the submitted settings. [Live test report](docs/results/VAYUSIM_SCENARIO_TEST.md).
 
 ## Data sources and recorded access
 
