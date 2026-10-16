@@ -1,4 +1,4 @@
-# Five-minute demo
+# Pranavayu · Five-minute demo
 
 Use the retained development database and artifacts. Start with
 `scripts/dev.ps1 health`, then open the dashboard, forecasts, Ask and VayuSim

@@ -1,4 +1,4 @@
-# Architecture
+# Pranavayu · Architecture
 
 ```mermaid
 flowchart LR

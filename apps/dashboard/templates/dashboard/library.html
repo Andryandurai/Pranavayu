@@ -1,5 +1,5 @@
 {% extends "dashboard/base.html" %}
-{% block title %}Source library · EnviroInsights{% endblock %}
+{% block title %}Source library · Pranavayu{% endblock %}
 {% block content %}
 <div class="page-heading"><div><p class="eyebrow">TRACE THE CLAIM TO ITS SOURCE</p><h1>The research library.</h1><p>Source studies, model formulations and project reports. Open a page to inspect the exact text used by the assistant.</p></div><a class="button secondary" href="{% url 'rag-ask-page' %}">Ask the library ↗</a></div>
 <div class="toolbar"><div><label for="library-search">Find a source</label><input id="library-search" type="search" placeholder="Search title or category"></div><p id="library-count" class="help" role="status">{{documents|length}} indexed documents</p></div>

@@ -119,6 +119,13 @@ p {
   margin-top: 5px;
   color: var(--muted);
 }
+.brand-native {
+  font-family: "Nirmala UI", "Noto Sans Devanagari", "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
 .brand-mark {
   display: grid;
   place-items: center;

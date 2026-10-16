@@ -109,7 +109,7 @@ REST_FRAMEWORK = {
     "DEFAULT_FILTER_BACKENDS": ["rest_framework.filters.SearchFilter"],
 }
 SPECTACULAR_SETTINGS = {
-    "TITLE": "EnviroInsights-India API",
+    "TITLE": "Pranavayu API",
     "DESCRIPTION": "Reference catalogue, infrastructure health and traceable observations.",
     "VERSION": "2.0.0",
     "SERVE_INCLUDE_SCHEMA": False,

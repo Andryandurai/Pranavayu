@@ -1,9 +1,16 @@
-# EnviroInsights-India
+# Pranavayu (प्राणवायु)
 
-EnviroInsights-India is a Django research project for inspecting Indian air-quality
+**The air of life.**
+
+Pranavayu is a Django research project for inspecting Indian air-quality
 observations, weather associations, daily PM2.5 forecasts, cited documents and
 educational source-dispersion scenarios. It separates observations, fitted
 estimates and evidence that is missing.
+
+Previously named EnviroInsights-India. The public name is now Pranavayu;
+the existing `D:\EnviroInsights-India` workspace, Python package, database and
+Compose identifiers remain compatible. Historical research records retain
+their original names and numbers. [Branding scope](docs/BRANDING.md).
 
 Working: a provenance-aware warehouse, stored-results dashboard, retrospective
 analytics, archived-replay forecasting, extractive retrieval with verified

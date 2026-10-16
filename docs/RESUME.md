@@ -1,4 +1,4 @@
-# Resume lines grounded in the project record
+# Pranavayu · Resume lines grounded in the project record
 
 - Built a GeoDjango/PostgreSQL air-quality warehouse with a dated **17.5M combined
   concentration/weather-row** snapshot and provenance-aware quality flags; traced

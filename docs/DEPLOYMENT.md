@@ -1,4 +1,4 @@
-# Deployment and fresh-machine notes
+# Pranavayu · Deployment and fresh-machine notes
 
 The supplied Compose file is a **local development stack** with loopback-bound
 ports and Django's development server. A production-settings check is not a

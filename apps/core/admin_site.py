@@ -28,8 +28,8 @@ class ReadOnlyCompositeAdmin(ModelAdmin):
 
 
 class EnviroAdminSite(AdminSite):
-    site_header = "EnviroInsights-India curation"
-    site_title = "EnviroInsights-India"
+    site_header = "Pranavayu (प्राणवायु) curation"
+    site_title = "Pranavayu"
 
     def register(self, model_or_iterable, admin_class=None, **options):
         if not isinstance(model_or_iterable, type):

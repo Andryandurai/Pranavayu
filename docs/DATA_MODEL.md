@@ -1,4 +1,4 @@
-# Data model
+# Pranavayu · Data model
 
 ## Relationships
 

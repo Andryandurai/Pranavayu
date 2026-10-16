@@ -1,10 +1,10 @@
 {% extends "dashboard/base.html" %}
 {% load static %}
-{% block title %}VayuSim · Follow the air · EnviroInsights{% endblock %}
+{% block title %}VayuSim · Follow the air · Pranavayu{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'dashboard/vendor/maplibre-gl.css' %}"><link rel="stylesheet" href="{% static 'vayusim/cinematic.css' %}"><link rel="stylesheet" href="{% static 'vayusim/volume.css' %}">{% endblock %}
 {% block content %}
 <div id="vayu" data-theme="dark" data-view="map">
- <header class="vayu-heading"><div><p class="eyebrow">ENVIROINSIGHTS / SOURCE DISPERSION LAB</p><h1>Follow the air.</h1><p>A source. An hour. Its modelled PM2.5 footprint.</p></div><button id="theme-toggle" class="v-button secondary" type="button" aria-pressed="false">Light mode</button></header>
+ <header class="vayu-heading"><div><p class="eyebrow">PRANAVAYU / SOURCE DISPERSION LAB</p><h1>Follow the air.</h1><p>A source. An hour. Its modelled PM2.5 footprint.</p></div><button id="theme-toggle" class="v-button secondary" type="button" aria-pressed="false">Light mode</button></header>
  <div class="view-navigation"><div class="view-tabs" role="tablist" aria-label="Simulator view"><button id="tab-map" role="tab" aria-selected="true" aria-controls="map-panel" type="button" data-view="map">2D Map<small>GROUND FOOTPRINT</small></button><button id="tab-3d" role="tab" aria-selected="false" aria-controls="volume-panel" tabindex="-1" type="button" data-view="3d">3D Simulator<small>EXPLORE THE VOLUME</small></button><button id="tab-section" role="tab" aria-selected="false" aria-controls="section-panel" tabindex="-1" type="button" data-view="section">Vertical Section<small>ALONG THE WIND</small></button></div><button id="controls-toggle" class="v-button secondary" type="button" aria-expanded="true" aria-controls="scenario-controls">Hide scenario controls</button></div>
  <nav class="example-strip" aria-label="Stored example scenarios">{% for item in examples %}<a href="?run={{item.run_id}}" class="example-card" data-run="{{item.run_id}}"><span>{{item.city}} <span aria-hidden="true">↗</span></span><small>Briggs {{item.stability_class}} · <strong>{{item.validation_status|cut:'_'}}</strong></small><span class="branch-label">{% if item.validation_status == 'unvalidated_branch' %}unvalidated branch{% else %}formula check only{% endif %}</span></a>{% empty %}<p>No retained example runs. Enter explicit source assumptions below.</p>{% endfor %}</nav>
  <div class="vayu-workspace">

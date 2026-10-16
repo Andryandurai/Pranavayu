@@ -1,0 +1,58 @@
+{
+  "live_http_checks_passed": true,
+  "pages": [
+    {
+      "route": "/",
+      "http_status": 200,
+      "title": "Pranavayu · प्राणवायु",
+      "bilingual_brand": true
+    },
+    {
+      "route": "/dashboard/",
+      "http_status": 200,
+      "title": "Evidence dashboard · Pranavayu",
+      "bilingual_brand": true
+    },
+    {
+      "route": "/forecasts/",
+      "http_status": 200,
+      "title": "City forecasts · Pranavayu",
+      "bilingual_brand": true
+    },
+    {
+      "route": "/research/",
+      "http_status": 200,
+      "title": "Research · Pranavayu",
+      "bilingual_brand": true
+    },
+    {
+      "route": "/library/",
+      "http_status": 200,
+      "title": "Source library · Pranavayu",
+      "bilingual_brand": true
+    },
+    {
+      "route": "/ask/",
+      "http_status": 200,
+      "title": "Ask · Pranavayu",
+      "bilingual_brand": true
+    },
+    {
+      "route": "/vayusim/?view=3d",
+      "http_status": 200,
+      "title": "VayuSim · Follow the air · Pranavayu",
+      "bilingual_brand": true
+    }
+  ],
+  "admin_title": "Log in | Pranavayu",
+  "api_title": "Pranavayu API",
+  "browser_visual_check": "incomplete: headless browser failed with low host memory",
+  "lowest_observed_free_host_memory_mb": 236,
+  "full_suite": {
+    "passed": 331,
+    "warnings": 147,
+    "seconds": 73.16
+  },
+  "ruff": "pass",
+  "deployment_check": "System check identified no issues (0 silenced)."
+}

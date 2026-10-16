@@ -63540,3 +63540,977 @@ git diff --quiet HEAD --
 ```
 
 </details>
+
+<details>
+<summary>VayuSim 3D: 060-pranavayu-brand-inventory (2026-10-16T15:45:45.3651499+05:30; exit 0)</summary>
+
+```powershell
+rg -n 'EnviroInsights|ENVIROINSIGHTS|Enviroinsights|enviroinsights' README.md docs/ARCHITECTURE.md docs/DATA_MODEL.md docs/DEPLOYMENT.md docs/DEMO.md docs/RESUME.md enviroinsights pyproject.toml tests --glob '!**/fixtures/**'
+Get-Content apps/dashboard/templates/dashboard/base.html -Encoding UTF8
+Get-Content apps/dashboard/static/dashboard/site.css -Encoding UTF8 -TotalCount 100
+Get-Content apps/core/admin_site.py -Encoding UTF8 -TotalCount 55
+Get-Content enviroinsights/settings/base.py -Encoding UTF8 | Select-String -Pattern 'SPECTACULAR' -Context 0,16
+```
+
+```text
+pyproject.toml:10:"enviroinsights/settings/*.py" = ["F403", "F405"]
+pyproject.toml:13:DJANGO_SETTINGS_MODULE = "enviroinsights.settings.test"
+README.md:1:# EnviroInsights-India
+README.md:3:EnviroInsights-India is a Django research project for inspecting Indian air-quality
+README.md:45:Work from `D:\EnviroInsights-India`. The recorded 16 GiB laptop has
+README.md:51:Set-Location -LiteralPath 'D:\EnviroInsights-India'
+docs/DEPLOYMENT.md:16:`git clone https://github.com/Andryandurai/Pranavayu.git D:\EnviroInsights-India`.
+docs/DEPLOYMENT.md:23:Set-Location -LiteralPath 'D:\EnviroInsights-India'
+docs/DEPLOYMENT.md:66:docker compose exec -T web python manage.py check --deploy --settings=enviroinsights.settings.prod
+docs/DEPLOYMENT.md:85:      DJANGO_SETTINGS_MODULE: enviroinsights.settings.prod
+docs/DEPLOYMENT.md:86:    command: ["gunicorn", "enviroinsights.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "2"]
+docs/DEPLOYMENT.md:89:      DJANGO_SETTINGS_MODULE: enviroinsights.settings.prod
+docs/DEPLOYMENT.md:92:      DJANGO_SETTINGS_MODULE: enviroinsights.settings.prod
+docs/DEPLOYMENT.md:95:      DJANGO_SETTINGS_MODULE: enviroinsights.settings.prod
+docs/DEPLOYMENT.md:98:      DJANGO_SETTINGS_MODULE: enviroinsights.settings.prod
+docs/DEPLOYMENT.md:101:      DJANGO_SETTINGS_MODULE: enviroinsights.settings.prod
+docs/DEPLOYMENT.md:118:docker compose exec -T db sh -c 'pg_dump -U $POSTGRES_USER -d $POSTGRES_DB -Fc -f /tmp/enviroinsights.dump'
+docs/DEPLOYMENT.md:119:docker compose cp db:/tmp/enviroinsights.dump .\data\backups\enviroinsights.dump
+enviroinsights\wsgi.py:5:os.environ.setdefault("DJANGO_SETTINGS_MODULE", "enviroinsights.settings.prod")
+enviroinsights\celery.py:5:os.environ.setdefault("DJANGO_SETTINGS_MODULE", "enviroinsights.settings.dev")
+enviroinsights\celery.py:6:app = Celery("enviroinsights")
+enviroinsights\asgi.py:5:os.environ.setdefault("DJANGO_SETTINGS_MODULE", "enviroinsights.settings.prod")
+enviroinsights\settings\base.py:47:ROOT_URLCONF = "enviroinsights.urls"
+enviroinsights\settings\base.py:48:WSGI_APPLICATION = "enviroinsights.wsgi.application"
+enviroinsights\settings\base.py:49:ASGI_APPLICATION = "enviroinsights.asgi.application"
+enviroinsights\settings\base.py:112:    "TITLE": "EnviroInsights-India API",
+enviroinsights\settings\test.py:4:os.environ.setdefault("DJANGO_SECRET_KEY", "tests-only-enviroinsights-key-never-use-in-production")
+enviroinsights\settings\test.py:12:DATABASES["default"]["TEST"] = {"NAME": env("TEST_DATABASE_NAME", default="test_enviroinsights")}
+tests\test_worker.py:8:from enviroinsights.celery import app
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}EnviroInsights-India{% endblock %}</title>
+  <meta name="theme-color" content="#0b6557">
+  <meta name="description" content="Explore India's air quality through traceable observations, forecasts, cited research and educational dispersion scenarios.">
+  <link rel="stylesheet" href="{% static 'dashboard/site.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header-inner">
+    <a href="{% url 'home' %}" class="brand" aria-label="EnviroInsights India home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 23C3 9 16 5 26 5c0 15-10 22-19 18Z" stroke="currentColor" stroke-width="2"/><path d="m8 25 14-14M14 19v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>EnviroInsights<small>INDIA · AIR QUALITY RESEARCH</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" hidden>Menu <span aria-hidden="true">⌄</span></button>
+    <nav id="site-navigation" class="primary-nav" aria-label="Main navigation">
+      <a href="{% url 'home' %}" {% if request.path == '/' %}aria-current="page"{% endif %}>Overview</a>
+      <a href="{% url 'dashboard' %}" {% if request.path == '/dashboard/' %}aria-current="page"{% endif %}>Dashboard</a>
+      <a href="{% url 'forecasts' %}" {% if request.path == '/forecasts/' %}aria-current="page"{% endif %}>Forecasts</a>
+      <a href="{% url 'research' %}" {% if request.path == '/research/' %}aria-current="page"{% endif %}>Research</a>
+      <a href="{% url 'library' %}" {% if request.path == '/library/' %}aria-current="page"{% endif %}>Library</a>
+      <a href="{% url 'rag-ask-page' %}" {% if request.path == '/ask/' %}aria-current="page"{% endif %}>Ask</a>
+      <a class="nav-simulator" href="{% url 'vayusim' %}" {% if request.path == '/simulator/' or request.path == '/vayusim/' %}aria-current="page"{% endif %}>VayuSim <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div></header>
+  <script>const navButton=document.querySelector('.nav-toggle'),siteHeader=document.querySelector('.site-header'),siteNavigation=document.getElementById('site-navigation');navButton.hidden=false;siteHeader.classList.add('nav-collapsed');navButton.addEventListener('click',()=>{const open=siteNavigation.classList.toggle('is-open');navButton.setAttribute('aria-expanded',String(open));});</script>
+  <main id="main" class="page-container">{% block content %}{% endblock %}</main>
+  <footer class="site-footer"><div><a class="footer-brand" href="{% url 'home' %}">EnviroInsights · India</a><p>Evidence you can inspect. Estimates you can question.</p></div><nav aria-label="Resources"><a href="{% url 'swagger-ui' %}">API documentation</a><a href="{% url 'health' %}">System health</a><a href="{% url 'admin:index' %}">Curator admin</a></nav><p class="help">Research and educational use. Historical results and replay forecasts retain their original dates.</p></footer>
+</body>
+</html>
+:root {
+  --ink: #163d32;
+  --muted: #607269;
+  --green: #0b6557;
+  --paper: #f6f8f4;
+  --line: #dce5dc;
+  --radius: 16px;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    15px/1.6 "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+a {
+  color: var(--green);
+  text-underline-offset: 4px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 3px solid #b4891e;
+  outline-offset: 4px;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+h1 {
+  font-size: clamp(32px, 4vw, 54px);
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+  margin-bottom: 16px;
+}
+h2 {
+  font-size: 28px;
+  line-height: 1.25;
+  letter-spacing: -0.7px;
+  margin-bottom: 14px;
+}
+h3 {
+  font-size: 20px;
+  line-height: 1.35;
+  margin-bottom: 12px;
+}
+p {
+  margin-bottom: 16px;
+}
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  background: white;
+  padding: 12px;
+  z-index: 10;
+}
+.skip-link:focus {
+  top: 8px;
+}
+.site-header {
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  max-width: 1320px;
+  margin: auto;
+  min-height: 88px;
+  padding: 18px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+from django.contrib.admin import AdminSite, ModelAdmin
+from django.contrib.admin.sites import AlreadyRegistered
+from django.db import models
+from django.urls import path
+
+
+class ReadOnlyCompositeAdmin(ModelAdmin):
+    """Only a changelist: Django 5.2 has no composite-key edit/form support."""
+
+    actions = None
+    list_display_links = None
+    show_full_result_count = False
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def get_urls(self):
+        info = f"{self.model._meta.app_label}_{self.model._meta.model_name}"
+        return [
+            path("", self.admin_site.admin_view(self.changelist_view), name=f"{info}_changelist")
+        ]
+
+
+class EnviroAdminSite(AdminSite):
+    site_header = "EnviroInsights-India curation"
+    site_title = "EnviroInsights-India"
+
+    def register(self, model_or_iterable, admin_class=None, **options):
+        if not isinstance(model_or_iterable, type):
+            for model in model_or_iterable:
+                self.register(model, admin_class, **options)
+            return
+        if isinstance(model_or_iterable, type) and isinstance(
+            model_or_iterable._meta.pk, models.CompositePrimaryKey
+        ):
+            if not admin_class or not issubclass(admin_class, ReadOnlyCompositeAdmin) or options:
+                raise ValueError("Composite keys require an explicit read-only changelist admin")
+            if model_or_iterable in self._registry:
+                raise AlreadyRegistered(f"{model_or_iterable.__name__} is already registered")
+            # Restrict the stock admin's unsupported registration to listings without
+            # forms, actions, object links, edit/delete routes or admin LogEntry writes.
+            self._registry[model_or_iterable] = admin_class(model_or_iterable, self)
+            return
+        return super().register(model_or_iterable, admin_class, **options)
+
+>     "drf_spectacular",
+      "django_celery_beat",
+      "django_celery_results",
+      "apps.ingest",
+      "apps.warehouse",
+      "apps.rag",
+      "apps.analytics",
+      "apps.forecast",
+      "apps.vayusim",
+      "apps.dashboard",
+  ]
+  MIDDLEWARE = [
+      "django.middleware.security.SecurityMiddleware",
+      "django.contrib.sessions.middleware.SessionMiddleware",
+      "django.middleware.common.CommonMiddleware",
+      "django.middleware.csrf.CsrfViewMiddleware",
+      "django.contrib.auth.middleware.AuthenticationMiddleware",
+>     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+      "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],
+      "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
+      "PAGE_SIZE": 100,
+      "DEFAULT_FILTER_BACKENDS": ["rest_framework.filters.SearchFilter"],
+  }
+> SPECTACULAR_SETTINGS = {
+      "TITLE": "EnviroInsights-India API",
+      "DESCRIPTION": "Reference catalogue, infrastructure health and traceable observations.",
+      "VERSION": "2.0.0",
+      "SERVE_INCLUDE_SCHEMA": False,
+      "COMPONENT_SPLIT_REQUEST": True,
+      "ENUM_NAME_OVERRIDES": {
+          "GisFeatureEnum": ("Feature",),
+          "GisFeatureCollectionEnum": ("FeatureCollection",),
+          "GisPointEnum": ("Point",),
+      },
+  }
+  CELERY_BROKER_URL = env("CELERY_BROKER_URL", default=REDIS_URL)
+  CELERY_RESULT_BACKEND = "django-db"
+  CELERY_CACHE_BACKEND = "django-cache"
+  CELERY_BEAT_SCHEDULER = "django_celery_beat.schedulers:DatabaseScheduler"
+  CELERY_TIMEZONE = TIME_ZONE
+
+
+
+```
+
+</details>
+
+<details>
+<summary>VayuSim 3D: 061-brand-layout-and-docs (2026-10-16T15:46:02.7860468+05:30; exit 0)</summary>
+
+````powershell
+Get-Content apps/dashboard/static/dashboard/site.css -Encoding UTF8 | Select-Object -Skip 102 -First 58
+Get-Content docs/DEMO.md -Encoding UTF8 -TotalCount 18
+Get-Content docs/RESUME.md -Encoding UTF8 -TotalCount 20
+Get-Content docs/ARCHITECTURE.md -Encoding UTF8 -TotalCount 12
+Get-Content docs/DATA_MODEL.md -Encoding UTF8 -TotalCount 12
+Get-Content apps/dashboard/templates/dashboard/home.html -Encoding UTF8 -TotalCount 40
+Get-Content .tools/vayusim3d/bootstrap.ps1 -Encoding UTF8 -TotalCount 45
+````
+
+````text
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+}
+.brand small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  margin-top: 5px;
+  color: var(--muted);
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: #e7f5df;
+  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+}
+.brand-mark svg {
+  width: 30px;
+}
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.primary-nav a {
+  text-decoration: none;
+  color: var(--muted);
+  white-space: nowrap;
+  padding: 9px 0;
+}
+.primary-nav a[aria-current],
+.primary-nav a:hover {
+  color: var(--green);
+}
+.primary-nav a[aria-current] {
+  box-shadow: inset 0 -2px var(--green);
+}
+.primary-nav .nav-simulator {
+  background: var(--green);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  display: flex;
+  gap: 15px;
+# Five-minute demo
+
+Use the retained development database and artifacts. Start with
+`scripts/dev.ps1 health`, then open the dashboard, forecasts, Ask and VayuSim
+tabs. A fresh reference-only installation cannot reproduce the historical
+interactive demo. Keep the local LLM off; do not trigger model downloads or
+rerun evaluations during the demonstration. The script below totals **5:00**.
+
+| Time | Show | Say / action |
+| --- | --- | --- |
+| 0:00–0:40 | `/dashboard/`, limits first | “This is an evidence dashboard. Urban C/F dispersion is an unvalidated branch, the local generator failed its quality gate, and forecast skill varies. Every figure links to a stored file.” Open a source link briefly. |
+| 0:40–1:20 | Ingestion and analytics | “17.5M combines concentration and weather rows; flagged or missing records are not all usable measurements. Delhi's −17.59 estimate has an interval spanning zero, so the decline is inconclusive here. Hyderabad's 0 versus 53 exceedances depends on the station cohort.” |
+| 1:20–2:10 | Forecast dashboard row, then `/forecasts/?city=delhi` | “The saved Delhi next-day policy improves RMSE by 12.6% against persistence in this backtest. Serving uses persistence for the nine city-horizon combinations where Phase 4 found that the model lost to persistence; the model is used for the others. This override was introduced after the original evaluation; the saved scores have not been recomputed. Fourteen selected interval levels fail their coverage gate. This page shows replay dates, not an unverified live forecast.” Read the displayed target date; do not call it today's forecast. |
+| 2:10–3:05 | `/ask/` | Ask: **What was the annual mean PM2.5 in Delhi in 2025?** “This is extractive retrieval with verified citations.” Inspect the actual answer, its units, cohort and linked dataset citation. Do not substitute a memorised value if the answer is unavailable. |
+| 3:05–3:35 | Ask refusal | Ask: **What was the annual mean PM2.5 in Delhi in 2020?** Show the actual missing-data response. “The archive lacks this target period. Missing is not zero, and a refusal is better than inventing a number. Exact citation support also does not establish comprehensive answer quality.” |
+| 3:35–4:40 | `/vayusim/?run=62` | Keep **unvalidated branch** visible. “This is a hypothetical 1 g/s source, not a measured inventory. The field is a source increment, separate from measured totals. Primary PM2.5, flat terrain and steady hourly weather apply.” Show the stored zero-emission comparison or load the vertical grid; explain its retained inputs. Show the annotated export warning. |
+| 4:40–5:00 | Dashboard testing / limitations | “The final test record, frozen hashes and failures are inspectable. Software checks do not establish urban plume performance, causal attribution or deployed reliability. The next work is new evidence and prospective evaluation, not revised frozen labels.” |
+
+# Resume lines grounded in the project record
+
+- Built a GeoDjango/PostgreSQL air-quality warehouse with a dated **17.5M combined
+  concentration/weather-row** snapshot and provenance-aware quality flags; traced
+  and repaired a source-specific **5½-hour** timestamp error while preserving
+  frozen earlier evaluations.
+- Audited weather normalisation and station-network sensitivity; reported Delhi's
+  fixed-panel change of **−17.59 µg/m³** with refit interval **[−35.07, +1.66]**
+  as inconclusive, and exposed Hyderabad's cohort-dependent **0 versus 53**
+  exceedance days.
+- Implemented rolling daily PM2.5 forecasting: Delhi next-day RMSE improved
+  **12.6%** against persistence in the saved backtest; disclosed **nine** losing
+  policies and **14** interval-level coverage failures; added a versioned serving
+  override that uses persistence for those nine, without revising the backtest.
+- Built extractive retrieval with verified citations across **29 documents and
+  7,194 chunks**, reaching **80.31% recall@5** on frozen literature questions;
+  exact-support checks do not establish complete answer quality, and the opt-in
+  local generator failed its quality gate.
+- Built a NumPy source-dispersion interface with retained **200×200** grids and
+  cached hourly playback; Delhi day preparation measured **2.742 s** with no
+# Architecture
+
+```mermaid
+flowchart LR
+    S[Public sources] --> I[Celery ingestion: Phase 2]
+    I --> DB[PostgreSQL 16: TimescaleDB + PostGIS + pgvector]
+    DB --> D[Django apps]
+    D --> API[Read-only DRF API]
+    D --> UI[Curator admin and dashboard]
+    R[Redis] --> I
+    B[Database Beat scheduler] --> I
+    F[Flower] -. monitors .-> I
+# Data model
+
+## Relationships
+
+```mermaid
+erDiagram
+    State ||--o{ District : contains
+    State ||--o{ City : contains
+    City o|--o{ Station : locates
+    DataSource ||--o{ Station : provides
+    DataSource ||--o{ IngestionRun : records
+    Station ||--o{ Reading : measures
+{% extends "dashboard/base.html" %}
+{% block content %}
+<section class="hero"><div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> INDIA'S AIR, THROUGH THE EVIDENCE</p><h1>See the air.<br><span>Understand the change.</span></h1><p class="hero-description">A clearer view of air quality: traceable observations, weather-adjusted research, city forecasts and source dispersion.</p><div class="hero-actions"><a class="button" href="{% url 'forecasts' %}">Explore city forecasts <span aria-hidden="true">↗</span></a><a class="text-link" href="{% url 'research' %}">Read the research <span aria-hidden="true">→</span></a></div><p class="help">Historical evidence, clearly dated. Forecasts currently use archived replay inputs.</p></div><div class="hero-visual" aria-hidden="true"><svg viewBox="0 0 540 420"><defs><radialGradient id="air"><stop stop-color="#c2e5b1"/><stop offset="1" stop-color="#e7eee4" stop-opacity="0"/></radialGradient></defs><circle cx="275" cy="210" r="200" fill="url(#air)"/><g fill="none" stroke="#529b78" stroke-width="1.4"><ellipse cx="287" cy="208" rx="210" ry="130" transform="rotate(-24 287 208)"/><ellipse cx="278" cy="205" rx="176" ry="108" transform="rotate(-24 278 205)"/><ellipse cx="267" cy="202" rx="140" ry="83" transform="rotate(-24 267 202)"/><ellipse cx="254" cy="199" rx="104" ry="59" transform="rotate(-24 254 199)"/><ellipse cx="239" cy="196" rx="69" ry="35" transform="rotate(-24 239 196)"/></g><path d="M74 275 429 116M106 314 444 157" stroke="#81ad94" stroke-dasharray="3 8"/><circle cx="223" cy="200" r="8" fill="#0b6557"/><circle cx="223" cy="200" r="17" fill="none" stroke="#0b6557"/><rect x="64" y="300" width="216" height="57" rx="12" fill="#fff" stroke="#d6e3d8"/><text x="83" y="324" fill="#153c31" font-size="13" font-family="Segoe UI,sans-serif">SOURCE DISPERSION</text><text x="83" y="343" fill="#53685d" font-size="12" font-family="Segoe UI,sans-serif">Explore the modelled increment</text></svg><span class="visual-label">Illustration · dispersion contours</span></div></section>
+<section class="platform-stats" aria-label="Stored project coverage"><div><strong>{{city_count}}</strong><span>cities in the catalogue</span></div><div><strong>{{document_count}}</strong><span>indexed source documents</span></div><div><strong>{{forecast_count}}</strong><span>stored forecast records</span></div><div><strong>{{scenario_count}}</strong><span>saved dispersion runs</span></div></section>
+<section class="section"><div class="section-heading"><div><p class="eyebrow">THE LATEST STORED OUTLOOK</p><h2>A view across cities</h2></div><a href="{% url 'forecasts' %}" class="text-link">All forecasts →</a></div><div class="city-grid">{% for item in city_forecasts %}<a class="city-card" href="{% url 'forecasts' %}?city={{item.city.slug}}"><div class="card-top"><h3>{{item.city.name}}</h3><span class="badge">{{item.forecast.mode|title}}</span></div><p class="city-value">{{item.forecast.point|floatformat:1}}<span>µg/m³</span></p><p class="help">PM2.5 · {{item.forecast.target_date|date:"j M Y"}}</p><div class="city-card-footer"><span>{{item.category_label}}</span><span aria-hidden="true">↗</span></div></a>{% empty %}<p>No issued forecasts are available yet.</p>{% endfor %}</div></section>
+<section class="section"><div class="section-heading"><div><p class="eyebrow">FOLLOW YOUR QUESTION</p><h2>From observations to understanding</h2></div></div><div class="tool-grid"><article class="tool-card"><span class="tool-number">01 / RESEARCH</span><h3>What has changed?</h3><p>Explore descriptive city comparisons and their weather, station-network and uncertainty limits.</p><a href="{% url 'research' %}" class="text-link">Explore the evidence →</a></article><article class="tool-card"><span class="tool-number">02 / CITED ASSISTANT</span><h3>Ask, then inspect.</h3><p>Extractive retrieval with verified citations. The opt-in local generator failed its quality gate; inspect source support and answer limits.</p><a href="{% url 'rag-ask-page' %}" class="text-link">Ask the library →</a></article><article class="tool-card dark-card"><span class="tool-number">03 / VAYUSIM</span><h3>Follow a source.</h3><p>Place an emission source and explore its hourly modelled increment and population footprint.</p><a href="{% url 'simulator' %}" class="text-link">Open the dispersion lab ↗</a></article></div></section>
+<section class="evidence-banner"><div><p class="eyebrow">OPEN TO INSPECTION</p><h2>The context belongs beside the number.</h2><p>Missing data, model readiness, replay dates and source assumptions stay visible. Comparisons describe the evidence; they do not establish causation or official compliance.</p></div><a class="button secondary" href="{% url 'library' %}">Browse source documents →</a></section>
+{% endblock %}
+New-Item -ItemType Directory -Path '.tools/vayusim3d' -Force | Out-Null
+$audit = [IO.File]::ReadAllText('D:\EnviroInsights-India\.tools\phase7fix\Invoke-Audit.ps1').Replace('.tools\phase7fix', '.tools\vayusim3d').Replace('Phase 7 fix:', 'VayuSim 3D:').Replace('EnviroInsightsPhase7FixLog', 'EnviroInsightsVayuSim3DLog')
+[IO.File]::WriteAllText('D:\EnviroInsights-India\.tools\vayusim3d\Invoke-Audit.ps1', $audit, [Text.UTF8Encoding]::new($false))
+$identity = [IO.File]::ReadAllText('D:\EnviroInsights-India\.tools\phase7verify\identity.py').Replace('phase7verify', 'vayusim3d').Replace('83be5f4', '768d796')
+$identity = $identity.Replace("summary={k:", "groups['physics_and_presets']={p.relative_to(root).as_posix():sha(p) for p in [*sorted((root/'apps/vayusim/physics').glob('*.py')),root/'apps/vayusim/presets.py']}" + "`nsummary={k:")
+[IO.File]::WriteAllText('D:\EnviroInsights-India\.tools\vayusim3d\identity.py', $identity, [Text.UTF8Encoding]::new($false))
+
+````
+
+</details>
+
+<details>
+<summary>Pranavayu branding: 062-apply-public-branding (2026-10-16T15:47:02.4037899+05:30; exit 0)</summary>
+
+```powershell
+$brandScript = @"
+from pathlib import Path
+root=Path('.')
+paths=[*root.glob('apps/dashboard/templates/dashboard/*.html'),*root.glob('apps/vayusim/templates/vayusim/*.html'),root/'apps/rag/templates/rag/ask.html']
+for path in paths:
+    text=path.read_text(encoding='utf-8')
+    updated=text.replace('EnviroInsights-India', 'Pranavayu').replace('EnviroInsights', 'Pranavayu').replace('ENVIROINSIGHTS /', 'PRANAVAYU /')
+    if text!=updated:
+        path.write_text(updated,encoding='utf-8');print('Brand updated:',path)
+for filename in ['ARCHITECTURE.md','DATA_MODEL.md','DEPLOYMENT.md','DEMO.md','RESUME.md']:
+    path=root/'docs'/filename
+    text=path.read_text(encoding='utf-8')
+    lines=text.splitlines(keepends=True)
+    lines[0]=lines[0].replace('# ', '# Pranavayu · ', 1)
+    path.write_text(''.join(lines),encoding='utf-8');print('Document title:',path)
+for path in root.glob('apps/dashboard/templates/dashboard/*.html'):
+    print(path.name, path.read_text(encoding='utf-8')[:150].splitlines()[:3])
+"@
+$brandScript | python -
+python .tools/vayusim3d/identity.py after
+```
+
+```text
+Brand updated: apps\dashboard\templates\dashboard\evidence.html
+Brand updated: apps\dashboard\templates\dashboard\forecasts.html
+Brand updated: apps\dashboard\templates\dashboard\library.html
+Brand updated: apps\dashboard\templates\dashboard\research.html
+Brand updated: apps\vayusim\templates\vayusim\cinematic.html
+Brand updated: apps\vayusim\templates\vayusim\simulator.html
+Brand updated: apps\rag\templates\rag\ask.html
+Document title: docs\ARCHITECTURE.md
+Document title: docs\DATA_MODEL.md
+Document title: docs\DEPLOYMENT.md
+Document title: docs\DEMO.md
+Document title: docs\RESUME.md
+base.html ['<!doctype html>', '{% load static %}', '<html lang="en">']
+evidence.html ['{% extends "dashboard/base.html" %}', '{% load static humanize %}', '{% block title %}Evidence dashboard � Pranavayu{% endblock %}']
+forecasts.html ['{% extends "dashboard/base.html" %}{% load static %}', '{% block title %}City forecasts � Pranavayu{% endblock %}', '{% block content %}']
+home.html ['{% extends "dashboard/base.html" %}', '{% block content %}', '<section class="hero"><div class="hero-copy"><p class="eyebrow"><span class="status-dot"></spa']
+library.html ['{% extends "dashboard/base.html" %}', '{% block title %}Source library � Pranavayu{% endblock %}', '{% block content %}']
+research.html ['{% extends "dashboard/base.html" %}{% load static %}', '{% block title %}Research � Pranavayu{% endblock %}', '{% block content %}']
+{
+  "stage": "after",
+  "phase3a2": {
+    "files": 316,
+    "aggregate_sha256": "c64f5280ed274fe25dd6556028d7e924da6b5c2196c4214f1fc11d7da944c350"
+  },
+  "phase4": {
+    "files": 776,
+    "aggregate_sha256": "35ea23dbb976c1ddf5cb176c6f095d9226063e891bca23ba355087369945b8b4"
+  },
+  "phase5": {
+    "files": 4,
+    "aggregate_sha256": "51c3354d68206b082d1f2c240c76c8c230da06ffc23754c2a147e624b6ec0d23"
+  },
+  "phase4_all_artifacts": {
+    "files": 967,
+    "aggregate_sha256": "302ad61bf22f1d9e617d052a113f027c4c5ce80064d6e99c99766c8b8bc97335"
+  },
+  "existing_tests": {
+    "files": 58,
+    "aggregate_sha256": "d6a82fb3b766b6661c9092d4b753a7ad13e5d7bb28f5a4b673b74fa17a63fefa"
+  },
+  "historical_results": {
+    "files": 94,
+    "aggregate_sha256": "f801003cc8a8602871e043b2733cb444e2fcbcf1352bc7856fc3fc48ba5c374c"
+  },
+  "physics_and_presets": {
+    "files": 6,
+    "aggregate_sha256": "60f44bf7573b84522f49d5dc3fba3a2e97483b1995ccd6d2765e429deb815a0e"
+  },
+  "phase5_questions_sha256": "f9e6d1eb712a772d4fac98479a98676b54ab9e7fb05219df8a1ecf667ee960b4"
+}
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu branding: 064-brand-browser-checks (2026-10-16T15:48:20.9184445+05:30; exit -1073740791)</summary>
+
+```powershell
+node .tools/pranavayu-branding/verify.cjs
+```
+
+```text
+(no output)
+```
+
+</details>
+
+<details>
+<summary>Pranavayu branding: 065-browser-runner-diagnostic (2026-10-16T15:48:45.0768854+05:30; exit 0)</summary>
+
+```powershell
+Get-Command node | Select-Object Source
+$brandOs = Get-CimInstance Win32_OperatingSystem
+[pscustomobject]@{FreeMemoryMB=[math]::Round($brandOs.FreePhysicalMemory/1024);TotalMemoryMB=[math]::Round($brandOs.TotalVisibleMemorySize/1024)}
+node --version
+node -e "process.stdout.write('Node startup succeeds\n')"
+Get-Process node,msedge -ErrorAction SilentlyContinue | Select-Object -First 12 Id,ProcessName,WorkingSet64
+```
+
+```text
+
+Source
+------
+C:\Program Files\nodejs\node.exe
+
+v24.17.0
+Node startup succeeds
+
+
+
+
+
+
+
+
+
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu branding: 066-brand-browser-retry (2026-10-16T15:49:30.5056328+05:30; exit 1)</summary>
+
+```powershell
+$brandOs = Get-CimInstance Win32_OperatingSystem
+@{FreeMemoryMB=[math]::Round($brandOs.FreePhysicalMemory/1024);TotalMemoryMB=[math]::Round($brandOs.TotalVisibleMemorySize/1024)} | ConvertTo-Json -Compress
+Get-Process node,msedge -ErrorAction SilentlyContinue | Sort-Object WorkingSet64 -Descending | Select-Object -First 8 Id,ProcessName,WorkingSet64 | ConvertTo-Json -Compress
+node .tools/pranavayu-branding/verify.cjs
+```
+
+```text
+{"FreeMemoryMB":388,"TotalMemoryMB":16072}
+[{"Id":7532,"ProcessName":"node","WorkingSet64":104980480},{"Id":32880,"ProcessName":"msedge","WorkingSet64":75071488},{"Id":26680,"ProcessName":"msedge","WorkingSet64":33611776},{"Id":18884,"ProcessName":"msedge","WorkingSet64":23736320},{"Id":9580,"ProcessName":"msedge","WorkingSet64":12853248},{"Id":25172,"ProcessName":"msedge","WorkingSet64":10649600},{"Id":24464,"ProcessName":"msedge","WorkingSet64":6414336}]
+node : page.screenshot: Protocol error (Page.captureScreenshot): Unable to capture screenshot
+At line:4 char:1
++ node .tools/pranavayu-branding/verify.cjs
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (page.screenshot...ture screenshot:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+Call log:
+[2m  - taking page screenshot[22m
+[2m  - waiting for fonts to load...[22m
+[2m  - fonts loaded[22m
+
+    at D:\EnviroInsights-India\.tools\pranavayu-branding\verify.cjs:25:16 {
+  log: [
+    '  - taking page screenshot',
+    '  - waiting for fonts to load...',
+    '  - fonts loaded'
+  ],
+  name: 'Error'
+}
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu branding: 063-brand-regression (2026-10-16T15:48:10.6178168+05:30; exit 0)</summary>
+
+```powershell
+$brandTitles = @"
+from pathlib import Path
+import json
+for filename in ['ARCHITECTURE.md','DATA_MODEL.md','DEPLOYMENT.md','DEMO.md','RESUME.md']:
+    p=Path('docs')/filename
+    text=p.read_text(encoding='utf-8')
+    line=text.splitlines()[0]
+    print(json.dumps({'file':filename,'heading':line},ensure_ascii=True))
+    title=line.removeprefix('# Pranavayu ')
+    if title.startswith('? ') or title.startswith('\ufffd '):
+        text=text.replace(line, '# Pranavayu \u00b7 '+title[2:], 1)
+        p.write_text(text,encoding='utf-8')
+        print('Corrected terminal encoding in heading: '+filename)
+"@
+$brandTitles | python -
+rg -n 'schema|swagger' enviroinsights/urls.py
+.\scripts\dev.ps1 lint
+.\scripts\dev.ps1 test
+docker compose exec -T web python manage.py check --deploy --settings=enviroinsights.settings.prod
+```
+
+```text
+{"file": "ARCHITECTURE.md", "heading": "# Pranavayu ? Architecture"}
+Corrected terminal encoding in heading: ARCHITECTURE.md
+{"file": "DATA_MODEL.md", "heading": "# Pranavayu ? Data model"}
+Corrected terminal encoding in heading: DATA_MODEL.md
+{"file": "DEPLOYMENT.md", "heading": "# Pranavayu ? Deployment and fresh-machine notes"}
+Corrected terminal encoding in heading: DEPLOYMENT.md
+{"file": "DEMO.md", "heading": "# Pranavayu ? Five-minute demo"}
+Corrected terminal encoding in heading: DEMO.md
+{"file": "RESUME.md", "heading": "# Pranavayu ? Resume lines grounded in the project record"}
+Corrected terminal encoding in heading: RESUME.md
+68:    path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
+69:    path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
+All checks passed!
+289 files already formatted
+System check identified no issues (0 silenced).
+No changes detected
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.1.1, pluggy-1.6.0
+cachedir: /tmp/pytest-cache
+django: version: 5.2.18, settings: enviroinsights.settings.test (from option)
+rootdir: /app
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.12.3, hypothesis-6.169.1, django-4.14.0, anyio-4.15.1, Faker-40.41.0
+collected 331 items
+
+tests/test_admin.py ..                                                   [  0%]
+tests/test_analytics.py ....                                             [  1%]
+tests/test_api.py ...                                                    [  2%]
+tests/test_database.py ......                                            [  4%]
+tests/test_deweather_diagnostics.py ...                                  [  5%]
+tests/test_forecast_operations.py ..                                     [  6%]
+tests/test_forecast_persistence_equivalence.py ..                        [  6%]
+tests/test_forecast_serving_policy.py ........................           [ 13%]
+tests/test_forecasting.py .                                              [ 14%]
+tests/test_ingest_api.py ....                                            [ 15%]
+tests/test_ingest_sources.py ...................                         [ 21%]
+tests/test_phase7_dashboard.py .                                         [ 21%]
+tests/test_rag_audit.py .                                                [ 21%]
+tests/test_rag_pipeline.py .......................                       [ 28%]
+tests/test_research_api.py .                                             [ 29%]
+tests/test_research_clocks.py ..                                         [ 29%]
+tests/test_seed.py .                                                     [ 29%]
+tests/test_vayusim_api.py ..............                                 [ 34%]
+tests/test_vayusim_frontend.py ...........                               [ 37%]
+tests/test_vayusim_volume.py .......                                     [ 39%]
+tests/test_vectors.py ..                                                 [ 40%]
+tests/test_database.py .                                                 [ 40%]
+tests/test_vayusim_api.py .                                              [ 40%]
+tests/test_worker.py .                                                   [ 41%]
+tests/test_analytics.py ...................                              [ 46%]
+tests/test_dashboard_evidence.py ..                                      [ 47%]
+tests/test_deweather_diagnostics.py ....                                 [ 48%]
+tests/test_forecast_intervals.py .                                       [ 48%]
+tests/test_forecast_operations.py ...                                    [ 49%]
+tests/test_forecast_persistence_equivalence.py ..........                [ 52%]
+tests/test_forecast_serving_policy.py ..                                 [ 53%]
+tests/test_forecasting.py .................                              [ 58%]
+tests/test_foundation.py .....................                           [ 64%]
+tests/test_ingest_sources.py ......                                      [ 66%]
+tests/test_ingest_units.py .....................                         [ 73%]
+tests/test_phase6a_audit.py .......                                      [ 75%]
+tests/test_phase6a_fix.py ...                                            [ 76%]
+tests/test_phase7_dashboard.py ............                              [ 79%]
+tests/test_rag_pipeline.py ...........                                   [ 83%]
+tests/test_rag_resident_worker.py .                                      [ 83%]
+tests/test_research_methods.py .....                                     [ 84%]
+tests/test_vayusim_api.py ....                                           [ 86%]
+tests/test_vayusim_independent_references.py ........                    [ 88%]
+tests/test_vayusim_physics.py ....................................       [ 99%]
+tests/test_vayusim_volume.py ..                                          [100%]
+
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:47
+  /usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:47: PendingDeprecationWarning: The set_bad function will be deprecated in a future version. Use cmap.with_extremes(bad=...) or Colormap(bad=...) instead.
+    red_blue.set_bad(gray_rgb.tolist(), 1.0)
+
+../usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:48
+  /usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:48: PendingDeprecationWarning: The set_over function will be deprecated in a future version. Use cmap.with_extremes(over=...) or Colormap(over=...) instead.
+    red_blue.set_over(gray_rgb.tolist(), 1.0)
+
+../usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:49
+  /usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:49: PendingDeprecationWarning: The set_under function will be deprecated in a future version. Use cmap.with_extremes(under=...) or Colormap(under=...) instead.
+    red_blue.set_under(gray_rgb.tolist(), 1.0)  # "under" is incorrectly used instead of "bad" in the scatter plot
+
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 16 from C header, got 96 from PyObject
+
+tests/test_forecast_operations.py: 96 warnings
+tests/test_forecasting.py: 32 warnings
+  /app/tests/test_forecasting.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    "available_by": issue_end(day.date()) - pd.Timedelta(hours=12),
+
+tests/test_forecast_operations.py::test_sarimax_state_never_assimilates_future_target_labels
+  /usr/local/lib/python3.12/site-packages/statsmodels/tsa/statespace/mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+    mlefit = super().fit(
+
+tests/test_forecasting.py::test_every_feature_available_by_issue_end_and_future_pm_has_no_effect
+  /app/tests/test_forecasting.py:91: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    bad["weather_available_by"] = cutoff + pd.Timedelta(hours=1)
+
+tests/test_forecasting.py::test_rolling_origins_and_tuning_calibration_labels_are_purged
+  /app/tests/test_forecasting.py:102: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    {"issued_for_date": dates, "target_date": dates + pd.Timedelta(days=3), "y": 20.0},
+
+tests/test_research_methods.py: 12 warnings
+  /app/tests/test_research_methods.py:84: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    first - pd.Timedelta(hours=24), first + pd.Timedelta(days=8), inclusive="left"
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 331 passed, 147 warnings in 73.16s (0:01:13) =================
+System check identified no issues (0 silenced).
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu branding: 067-owned-browser-cleanup (2026-10-16T15:50:14.2423146+05:30; exit 0)</summary>
+
+```powershell
+$brandCutoff = (Get-Item .tools/pranavayu-branding/062-apply-public-branding.log).LastWriteTime
+$brandProcesses = @(Get-CimInstance Win32_Process -Filter "Name='msedge.exe'")
+$brandRoots = @($brandProcesses | Where-Object { $_.CreationDate -ge $brandCutoff -and $_.CommandLine -match '--headless' -and $_.CommandLine -match '--remote-debugging-pipe' -and $_.CommandLine -match 'playwright_chromiumdev_profile' })
+$brandRoots | Select-Object ProcessId, ParentProcessId, CreationDate | ConvertTo-Json -Compress
+$brandOwned = @($brandRoots.ProcessId)
+for ($brandDepth=0; $brandDepth -lt 6; $brandDepth++) {
+    $brandChildren = @($brandProcesses | Where-Object { $_.ParentProcessId -in $brandOwned -and $_.ProcessId -notin $brandOwned } | Select-Object -ExpandProperty ProcessId)
+    if ($brandChildren.Count -eq 0) { break }
+    $brandOwned += $brandChildren
+}
+if ($brandOwned.Count -gt 0) {
+    $brandOwned | Sort-Object -Descending | ForEach-Object { Stop-Process -Id $_ -Force -ErrorAction SilentlyContinue }
+    Write-Output ('Closed only owned headless branding browser processes: ' + ($brandOwned -join ', '))
+}
+```
+
+```text
+Closed only owned headless branding browser processes:
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu branding: 068-brand-browser-isolated (2026-10-16T15:50:32.0901652+05:30; exit -1073740791)</summary>
+
+```powershell
+node .tools/pranavayu-branding/verify.cjs
+```
+
+```text
+(no output)
+```
+
+</details>
+
+<details>
+<summary>Pranavayu branding: 069-local-browser-resources (2026-10-16T15:51:14.9626628+05:30; exit 0)</summary>
+
+```powershell
+Get-PSDrive C,D | Select-Object Name,Used,Free | ConvertTo-Json -Compress
+$brandOs = Get-CimInstance Win32_OperatingSystem
+@{FreeMemoryMB=[math]::Round($brandOs.FreePhysicalMemory/1024);TotalMemoryMB=[math]::Round($brandOs.TotalVisibleMemorySize/1024)} | ConvertTo-Json -Compress
+node --check .tools/pranavayu-branding/verify.cjs
+Get-ChildItem docs/results/pranavayu-brand-*.png -ErrorAction SilentlyContinue | Select-Object Name,Length | ConvertTo-Json -Compress
+```
+
+```text
+[{"Name":"C","Used":276841037824,"Free":39916990464},{"Name":"D","Used":121115467776,"Free":72871088128}]
+{"FreeMemoryMB":236,"TotalMemoryMB":16072}
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu branding: 070-brand-low-memory-browser (2026-10-16T15:51:54.5081803+05:30; exit -1073740791)</summary>
+
+```powershell
+node --max-old-space-size=128 .tools/pranavayu-branding/verify.cjs
+```
+
+```text
+(no output)
+```
+
+</details>
+
+<details>
+<summary>Pranavayu branding: 071-live-brand-http-and-preservation (2026-10-16T15:52:26.2782968+05:30; exit 0)</summary>
+
+```powershell
+python .tools/pranavayu-branding/http_check.py
+python .tools/vayusim3d/identity.py after
+git diff --check
+rg -n 'EnviroInsights|ENVIROINSIGHTS' apps/dashboard/templates apps/rag/templates apps/vayusim/templates apps/core/admin_site.py enviroinsights/settings/base.py
+if ($LASTEXITCODE -eq 1) { Write-Output 'No old branding in active templates, admin presentation or API title.'; $global:LASTEXITCODE = 0 }
+```
+
+```text
+{
+  "live_http_checks_passed": true,
+  "pages": [
+    {
+      "route": "/",
+      "http_status": 200,
+      "title": "Pranavayu \u00b7 \u092a\u094d\u0930\u093e\u0923\u0935\u093e\u092f\u0941",
+      "bilingual_brand": true
+    },
+    {
+      "route": "/dashboard/",
+      "http_status": 200,
+      "title": "Evidence dashboard \u00b7 Pranavayu",
+      "bilingual_brand": true
+    },
+    {
+      "route": "/forecasts/",
+      "http_status": 200,
+      "title": "City forecasts \u00b7 Pranavayu",
+      "bilingual_brand": true
+    },
+    {
+      "route": "/research/",
+      "http_status": 200,
+      "title": "Research \u00b7 Pranavayu",
+      "bilingual_brand": true
+    },
+    {
+      "route": "/library/",
+      "http_status": 200,
+      "title": "Source library \u00b7 Pranavayu",
+      "bilingual_brand": true
+    },
+    {
+      "route": "/ask/",
+      "http_status": 200,
+      "title": "Ask \u00b7 Pranavayu",
+      "bilingual_brand": true
+    },
+    {
+      "route": "/vayusim/?view=3d",
+      "http_status": 200,
+      "title": "VayuSim \u00b7 Follow the air \u00b7 Pranavayu",
+      "bilingual_brand": true
+    }
+  ],
+  "admin_title": "Log in | Pranavayu",
+  "api_title": "Pranavayu API",
+  "browser_visual_check": "incomplete: headless browser failed with low host memory",
+  "lowest_observed_free_host_memory_mb": 236,
+  "full_suite": {
+    "passed": 331,
+    "warnings": 147,
+    "seconds": 73.16
+  },
+  "ruff": "pass",
+  "deployment_check": "System check identified no issues (0 silenced)."
+}
+{
+  "stage": "after",
+  "phase3a2": {
+    "files": 316,
+    "aggregate_sha256": "c64f5280ed274fe25dd6556028d7e924da6b5c2196c4214f1fc11d7da944c350"
+  },
+  "phase4": {
+    "files": 776,
+    "aggregate_sha256": "35ea23dbb976c1ddf5cb176c6f095d9226063e891bca23ba355087369945b8b4"
+  },
+  "phase5": {
+    "files": 4,
+    "aggregate_sha256": "51c3354d68206b082d1f2c240c76c8c230da06ffc23754c2a147e624b6ec0d23"
+  },
+  "phase4_all_artifacts": {
+    "files": 967,
+    "aggregate_sha256": "302ad61bf22f1d9e617d052a113f027c4c5ce80064d6e99c99766c8b8bc97335"
+  },
+  "existing_tests": {
+    "files": 58,
+    "aggregate_sha256": "d6a82fb3b766b6661c9092d4b753a7ad13e5d7bb28f5a4b673b74fa17a63fefa"
+  },
+  "historical_results": {
+    "files": 94,
+    "aggregate_sha256": "f801003cc8a8602871e043b2733cb444e2fcbcf1352bc7856fc3fc48ba5c374c"
+  },
+  "physics_and_presets": {
+    "files": 6,
+    "aggregate_sha256": "60f44bf7573b84522f49d5dc3fba3a2e97483b1995ccd6d2765e429deb815a0e"
+  },
+  "phase5_questions_sha256": "f9e6d1eb712a772d4fac98479a98676b54ab9e7fb05219df8a1ecf667ee960b4"
+}
+No old branding in active templates, admin presentation or API title.
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu branding: 072-local-branding-commit (2026-10-16T15:53:28.4204487+05:30; exit 0)</summary>
+
+```powershell
+$brandFiles = @('README.md','docs/BRANDING.md','docs/ARCHITECTURE.md','docs/DATA_MODEL.md','docs/DEPLOYMENT.md','docs/DEMO.md','docs/RESUME.md','docs/VALIDATION.md','docs/results/PRANAVAYU_BRANDING_CHECKS.json','apps/core/admin_site.py','enviroinsights/settings/base.py','apps/dashboard/static/dashboard/site.css','apps/dashboard/templates/dashboard/base.html','apps/dashboard/templates/dashboard/evidence.html','apps/dashboard/templates/dashboard/forecasts.html','apps/dashboard/templates/dashboard/library.html','apps/dashboard/templates/dashboard/research.html','apps/rag/templates/rag/ask.html','apps/vayusim/templates/vayusim/cinematic.html','apps/vayusim/templates/vayusim/simulator.html')
+git add -- $brandFiles
+git diff --cached --check
+git diff --cached --stat
+git commit -m 'Rename public project branding to Pranavayu'
+```
+
+```text
+ README.md                                         |  11 +-
+ apps/core/admin_site.py                           |   4 +-
+ apps/dashboard/static/dashboard/site.css          |   7 +
+ apps/dashboard/templates/dashboard/base.html      |   6 +-
+ apps/dashboard/templates/dashboard/evidence.html  |   2 +-
+ apps/dashboard/templates/dashboard/forecasts.html |   2 +-
+ apps/dashboard/templates/dashboard/library.html   |   2 +-
+ apps/dashboard/templates/dashboard/research.html  |   2 +-
+ apps/rag/templates/rag/ask.html                   |   2 +-
+ apps/vayusim/templates/vayusim/cinematic.html     |   4 +-
+ apps/vayusim/templates/vayusim/simulator.html     |   2 +-
+ docs/ARCHITECTURE.md                              |   2 +-
+ docs/BRANDING.md                                  |  43 +
+ docs/DATA_MODEL.md                                |   2 +-
+ docs/DEMO.md                                      |   2 +-
+ docs/DEPLOYMENT.md                                |   2 +-
+ docs/RESUME.md                                    |   2 +-
+ docs/VALIDATION.md                                | 914 ++++++++++++++++++++++
+ docs/results/PRANAVAYU_BRANDING_CHECKS.json       |  58 ++
+ enviroinsights/settings/base.py                   |   2 +-
+ 20 files changed, 1050 insertions(+), 21 deletions(-)
+[master 834315a] Rename public project branding to Pranavayu
+ 20 files changed, 1050 insertions(+), 21 deletions(-)
+ create mode 100644 docs/BRANDING.md
+ create mode 100644 docs/results/PRANAVAYU_BRANDING_CHECKS.json
+
+```
+
+</details>
+
+<details>
+<summary>Pranavayu branding: 073-seal-journal</summary>
+
+Include the actual local commit receipt above. Verify quiet completion; the final
+amended commit identity is kept in Git metadata. No push is performed.
+
+```powershell
+git add -- docs/VALIDATION.md
+git commit --amend --no-edit --quiet
+git diff --quiet HEAD --
+```
+
+```text
+(no output)
+```
+
+</details>
