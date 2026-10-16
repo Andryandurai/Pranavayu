@@ -1,0 +1,109 @@
+{
+  "task": "Pranavayu Atmospheric Observatory presentation",
+  "artifact_files": {
+    "docs/results/PRANAVAYU_OBSERVATORY_CHECKS.json": {
+      "sha256": "673050c9966597cfafb2e5c8a94b42cb81df3ec0b9a0fcb8bfce61c4a96ce2ee",
+      "bytes": 17531
+    },
+    "data/results/pranavayu-observatory/2026-10-16T12-13-33-134Z/browser.json": {
+      "sha256": "be13a9ad68e692b02bdd966badae6462d3e69c6f314b288064cae1cd85449fdf",
+      "bytes": 6084
+    },
+    "data/results/pranavayu-observatory/2026-10-16T12-18-00-909Z/browser.json": {
+      "sha256": "948cca547ce6f2ca82c91305e8f745a047b6634f53ab2497b1995704e6399daf",
+      "bytes": 11891
+    },
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-home-1440.png": {
+      "sha256": "a774d2fdf7ecc3f093cf8bfd8984ff698b40b45fb0ac605ffd7c269e2e82e24a",
+      "bytes": 523552
+    },
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-dashboard-1440.png": {
+      "sha256": "5edcb6153f9f129baea53a2bc4fe7aceae91f259e53a75c86826c9993deb726b",
+      "bytes": 754810
+    },
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-forecasts-1440.png": {
+      "sha256": "5e38f2cdbf1846a42f9642a7716b545055a3f78bcb0de1fcb34c7b1d5263865a",
+      "bytes": 168115
+    },
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-research-1440.png": {
+      "sha256": "7ff7485664527b2adb9ba330bd88208466a23857170fb92442d24312d280bd49",
+      "bytes": 177952
+    },
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-library-1440.png": {
+      "sha256": "bd260ea44f2e071312870057b641f225e8570537fd805db4e2c415c61143fd1f",
+      "bytes": 388540
+    },
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-ask-1440.png": {
+      "sha256": "f7f11d5e4cbc011ba301e32e37d9d2f25ab5eac2604b6906edd8506360237886",
+      "bytes": 78355
+    },
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-simulator-1440.png": {
+      "sha256": "f58c857922e26f0ebeeef6e9bcacb245cfb6a8519a631b4ac6d2ece9df5488af",
+      "bytes": 374806
+    },
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-home-390.png": {
+      "sha256": "202f5ab3e4ab8844c1b1c53d9baccb2b029744210d7e5b0dd1993614a2b167f0",
+      "bytes": 235780
+    },
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-dashboard-390.png": {
+      "sha256": "5ce097abdacc609c531dd4700d2f2c77a713759c08599bfbf728655c4d0a6a25",
+      "bytes": 1015697
+    },
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-forecasts-390.png": {
+      "sha256": "6d079373c4738f77c7eae66b858ad11b0fb1393d068115e892f345e31eb6f7eb",
+      "bytes": 163619
+    },
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-research-390.png": {
+      "sha256": "396782907c6674daf89d56364bd0f5627f10b9c0a4831e35b0ea5e73bfa67848",
+      "bytes": 168736
+    },
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-library-390.png": {
+      "sha256": "caebc0f283e900d5b1c04e3898d13cd8b1a4a17cd2af1a7b51dd89569edb8bfc",
+      "bytes": 438713
+    },
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-ask-390.png": {
+      "sha256": "565541850ba96adc8130994b8788a5cd959b93d1e3da891cadcb0e1950ff6557",
+      "bytes": 54076
+    },
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-simulator-390.png": {
+      "sha256": "021c8365ee6e5b25207214eea51ee79f1b090d31ce56d35fba256954a66aba87",
+      "bytes": 263824
+    },
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-simulator-light.png": {
+      "sha256": "bd13ad121f553d8d8d0a876c0dbe532bc004e7f59a1d27f4b24c18572a493b47",
+      "bytes": 375456
+    },
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-phone-run-scenario.png": {
+      "sha256": "56a745fc4ce6214e40b4c4d02f0124873005678de309f92b70c1f728c811b11e",
+      "bytes": 307189
+    },
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-source-phone.png": {
+      "sha256": "70ab9d6a2055f3baa4600e3e38efe31c32f4aa5900e347ffb400eb1fe69d4fa1",
+      "bytes": 43284
+    },
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-dashboard-dark-phone.png": {
+      "sha256": "77ed3bda50b1f550754abcc5b22ef5e5b9c42ce105fa8b1805c60583a122673c",
+      "bytes": 1069143
+    }
+  },
+  "final_screenshots": [
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-home-1440.png",
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-dashboard-1440.png",
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-forecasts-1440.png",
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-research-1440.png",
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-library-1440.png",
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-ask-1440.png",
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-simulator-1440.png",
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-home-390.png",
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-dashboard-390.png",
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-forecasts-390.png",
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-research-390.png",
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-library-390.png",
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-ask-390.png",
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-simulator-390.png",
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-simulator-light.png",
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-phone-run-scenario.png",
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-source-phone.png",
+    "docs/results/pranavayu-observatory-2026-10-16T12-18-00-909Z-dashboard-dark-phone.png"
+  ]
+}

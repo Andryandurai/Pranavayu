@@ -6,7 +6,7 @@ const path = require('node:path');
 process.chdir(path.resolve(__dirname, '../..'));
 const stamp = new Date().toISOString().replace(/[:.]/g, '-');
 const report = { started: new Date().toISOString(), pages: [], interactions: [], accessibility: [], errors: [], screenshots: [] };
-const output = `data/results/pranavayu-professional/${stamp}`;
+const output = `data/results/pranavayu-observatory/${stamp}`;
 fs.mkdirSync(output, { recursive: true });
 const save = () => fs.writeFileSync(`${output}/browser.json`, JSON.stringify(report, null, 2));
 let browser;
@@ -23,7 +23,7 @@ function check(name, details = {}) { report.interactions.push({ name, pass: true
     if (name === 'research') await page.waitForFunction(() => !document.querySelector('#research-status').textContent.includes('Loading'));
   };
   const shot = async name => {
-    const target = `docs/results/pranavayu-professional-${stamp}-${name}.png`;
+    const target = `docs/results/pranavayu-observatory-${stamp}-${name}.png`;
     await page.screenshot({ path: target, fullPage: true }); report.screenshots.push(target); save();
   };
   const audit = async name => {
@@ -35,7 +35,7 @@ function check(name, details = {}) { report.interactions.push({ name, pass: true
     report.accessibility.push({ name, ...result }); save();
     console.log('AXE', name, result.violations.map(v => v.id).join(', ') || 'no violations');
   };
-  for (const width of [1440, 390, 320, 768, 1024, 1920]) {
+  for (const width of [1440, 390, 320, 768, 1024, 1100, 1920]) {
     await page.setViewportSize({ width, height: width < 700 ? 844 : 1100 });
     for (const [route, name] of routes) {
       const response = await page.goto(route, { waitUntil: 'networkidle' }); assert.equal(response.status(), 200);
@@ -64,6 +64,11 @@ function check(name, details = {}) { report.interactions.push({ name, pass: true
   await page.keyboard.press('Enter'); assert.match(page.url(), /#main$/);
   await page.waitForFunction(() => { const image = document.querySelector('.atlas-art img'); return image.complete && image.naturalWidth === 800; });
   check('Keyboard skip link and local illustration');
+  await page.locator('.city-register .city-card[href*="mumbai"]').click(); await ready('forecasts');
+  assert.equal(await page.locator('#forecast-city').inputValue(), 'mumbai');
+  assert.match(await page.locator('#forecast-cards').textContent(), /forecast_method: persistence/);
+  check('City register opens the selected city forecast');
+  await page.goto('/');
   await page.getByRole('link', { name: 'Enter the 3D lab' }).click(); await ready('simulator');
   check('Homepage 3D call to action', { runId: await page.evaluate(() => window.vayu3DState.runId) });
   await page.locator('#volume-height').fill('20'); await page.locator('#volume-height').dispatchEvent('input');

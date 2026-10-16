@@ -44,12 +44,12 @@ saved scenarios require the retained data/database. [Restoration](docs/DEPLOYMEN
 
 ## Visual design
 
-Pranavayu uses a professional minimalist theme: forest green, muted sage and
-warm ivory, editorial typography, generous spacing, fine dividers and subtle
-surface depth. A restrained botanical airflow study carries the brand identity.
-The shared theme covers the overview, dashboard, forecasts, research, library,
-Ask and VayuSim, including
-phone navigation and the simulator's light/dark modes. Data palettes, source
+Pranavayu uses a bespoke **Atmospheric Observatory** design: an original airflow
+mesh, asymmetrical editorial composition, a city register, numbered lines of
+inquiry and instrument-like margin rules. Forest green, sage and warm ivory keep
+the environmental identity restrained. The shared theme covers the overview,
+dashboard, forecasts, research, library, Ask and VayuSim, including phone
+navigation and the simulator's light/dark modes. Data palettes, source
 links, replay dates and model warnings retain their scientific meaning.
 
 See [design decisions and verification](docs/DESIGN.md). To repeat the live

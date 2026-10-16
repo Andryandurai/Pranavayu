@@ -1,33 +1,34 @@
 {% load static %}
-<section class="hero research-hero" aria-labelledby="home-title">
- <div class="hero-copy">
-  <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>AIR-QUALITY RESEARCH · INDIA</p>
-  <h1 id="home-title">The air<br><em>of life.</em></h1>
-  <p class="hero-subline">A clearer view of the air we share.</p>
-  <p class="hero-description">Explore air-quality observations, weather-adjusted research, city forecasts and source dispersion. Trace each result to its evidence.</p>
-  <div class="hero-actions"><a class="button" href="{% url 'dashboard' %}">Explore the evidence <span aria-hidden="true">→</span></a><a class="button secondary" href="{% url 'vayusim' %}?view=3d">Enter the 3D lab <span aria-hidden="true">↗</span></a></div>
-  <p class="help hero-footnote">Historical evidence, clearly dated. Forecasts use archived replay inputs.<br><a href="{% url 'forecasts' %}">View the stored city outlooks →</a></p>
+<section class="observatory-hero" aria-labelledby="home-title">
+ <div class="hero-registration"><span>PRANAVAYU / INDIA</span><span>AIR-QUALITY RESEARCH</span></div>
+ <div class="hero-composition">
+  <div class="hero-copy">
+   <p class="eyebrow">The air of life. Under observation.</p>
+   <h1 id="home-title">The invisible,<br><em>made legible.</em></h1>
+   <p class="hero-description">An open view into India's air. Explore observations, weather-adjusted research and modelled dispersion, with the evidence always in reach.</p>
+   <div class="hero-actions"><a class="button" href="{% url 'dashboard' %}">Explore the evidence <span aria-hidden="true">→</span></a><a class="button secondary" href="{% url 'vayusim' %}?view=3d">Enter the 3D lab <span aria-hidden="true">↗</span></a></div>
+   <p class="hero-footnote">HISTORICAL OBSERVATIONS · ARCHIVED FORECAST REPLAY</p>
+  </div>
+  <figure class="atmosphere-study">
+   <div class="atlas-art"><img src="{% static 'dashboard/air-continuum.svg' %}" alt="" width="800" height="760" fetchpriority="high"></div>
+   <figcaption><span>FIG. A / AIR CONTINUUM</span><span>Conceptual form · not measured data</span></figcaption>
+  </figure>
  </div>
- <figure class="atmosphere-study">
-  <div class="atlas-art"><img src="{% static 'dashboard/atmosphere-study.svg' %}" alt="" width="800" height="760" fetchpriority="high"></div>
-  <figcaption><span>THE AIR OF LIFE <span lang="sa">/ प्राणवायु</span></span><span>Decorative airflow study · not measured data</span></figcaption>
- </figure>
+ <div class="hero-register"><p>PROJECT<br>REGISTER <span aria-hidden="true">↘</span></p><div class="platform-stats" aria-label="Stored project coverage"><div><strong>{{city_count}}</strong><span>cities in the catalogue</span></div><div><strong>{{document_count}}</strong><span>indexed documents</span></div><div><strong>{{forecast_count}}</strong><span>stored forecasts</span></div><div><strong>{{scenario_count}}</strong><span>saved dispersion runs</span></div></div></div>
 </section>
-<section class="catalogue-section" aria-labelledby="coverage-title">
- <div class="catalogue-heading"><h2 id="coverage-title">The project at a glance</h2><p class="help">Retained project coverage, not complete national monitoring.</p></div>
- <div class="platform-stats" aria-label="Stored project coverage"><div><strong>{{city_count}}</strong><span>cities in the catalogue</span></div><div><strong>{{document_count}}</strong><span>indexed source documents</span></div><div><strong>{{forecast_count}}</strong><span>stored forecast records</span></div><div><strong>{{scenario_count}}</strong><span>saved dispersion runs</span></div></div>
-</section>
-<section class="section city-section">
- <div class="section-heading"><div><p class="eyebrow">CITY OUTLOOKS</p><h2>The latest stored forecasts</h2></div><a href="{% url 'forecasts' %}" class="text-link">View all forecasts <span aria-hidden="true">→</span></a></div>
- <p class="help section-context">Archived replay with the original target dates. These are stored outlooks, not today's live air quality.</p>
- <div class="city-grid">{% for item in city_forecasts %}<a class="city-card" href="{% url 'forecasts' %}?city={{item.city.slug}}"><div class="card-top"><h3>{{item.city.name}}</h3><span class="badge">{{item.forecast.mode|title}}</span></div><p class="city-value">{{item.forecast.point|floatformat:1}}<span>µg/m³</span></p><p class="help">PM2.5 · {{item.forecast.target_date|date:"j M Y"}}</p><div class="city-card-footer"><span>{{item.category_label}}</span><span aria-hidden="true">↗</span></div></a>{% empty %}<div class="panel empty-state"><h3>No stored outlooks yet.</h3><p>Browse the retained research and source library.</p><a href="{% url 'library' %}">Open the library →</a></div>{% endfor %}</div>
+<p class="register-context">Retained project coverage, not complete national monitoring. Every outlook keeps its original issue date.</p>
+<section class="section city-section" aria-labelledby="city-title">
+ <div class="section-heading"><div><p class="eyebrow">01 / CITY REGISTER</p><h2 id="city-title">Cities, on record.</h2></div><a href="{% url 'forecasts' %}" class="text-link">Explore the forecasts <span aria-hidden="true">↗</span></a></div>
+ <p class="help section-context">Latest stored outlooks from archived replay, not today's live air quality.</p>
+ <div class="register-head" aria-hidden="true"><span>INDEX / CITY</span><span>DAILY PM2.5</span><span>TARGET DATE</span><span>SUBINDEX CATEGORY</span><span></span></div>
+ <div class="city-grid city-register">{% for item in city_forecasts %}<a class="city-card" href="{% url 'forecasts' %}?city={{item.city.slug}}"><div class="card-top"><span class="city-ordinal" aria-hidden="true">{{forloop.counter|stringformat:"02d"}}</span><h3>{{item.city.name}}</h3><span class="badge">{{item.forecast.mode|title}}</span></div><p class="city-value">{{item.forecast.point|floatformat:1}}<span>µg/m³</span></p><p class="help city-date">{{item.forecast.target_date|date:"j M Y"}}</p><span class="city-category">{{item.category_label}}</span><span class="register-arrow" aria-hidden="true">↗</span></a>{% empty %}<div class="panel empty-state"><h3>No stored outlooks yet.</h3><p>Browse the retained research and source library.</p><a href="{% url 'library' %}">Open the library →</a></div>{% endfor %}</div>
 </section>
 <section class="section exploration-section" aria-labelledby="explore-title">
- <div class="section-heading"><div><p class="eyebrow">WAYS TO EXPLORE</p><h2 id="explore-title">From observation to understanding</h2></div></div>
- <div class="tool-grid">
-  <article class="tool-card"><span class="tool-number">RESEARCH</span><h3>Examine what changed</h3><p>Compare observed periods and weather-adjusted results alongside station-network and uncertainty limits.</p><a href="{% url 'research' %}" class="text-link">Explore the research <span aria-hidden="true">→</span></a></article>
-  <article class="tool-card"><span class="tool-number">CITED ASSISTANT</span><h3>Follow the source</h3><p>Search the retained library with extractive retrieval and verified citations. Inspect the passages behind an answer.</p><a href="{% url 'rag-ask-page' %}" class="text-link">Ask the library <span aria-hidden="true">→</span></a><span class="tool-caution">Opt-in local generation failed its quality gate.</span></article>
-  <article class="tool-card simulator-feature"><span class="tool-number">VAYUSIM</span><h3>Explore source dispersion</h3><p>Place a hypothetical emission source and inspect its hourly modelled increment in two or three dimensions.</p><a href="{% url 'vayusim' %}?view=3d" class="text-link">Open the dispersion lab <span aria-hidden="true">↗</span></a><span class="tool-caution">Educational model · urban C/F unvalidated</span></article>
+ <div class="section-heading"><div><p class="eyebrow">02 / LINES OF INQUIRY</p><h2 id="explore-title">Follow a question.<br><em>Keep its context.</em></h2></div><p class="inquiry-intro">Three ways to look closer at the air we share.</p></div>
+ <div class="tool-grid inquiry-register">
+  <article class="tool-card"><span class="tool-number">I / COMPARE</span><h3>Examine<br>what changed.</h3><div class="inquiry-description"><p>Compare observed periods and weather-adjusted results alongside station-network and uncertainty limits.</p><a href="{% url 'research' %}" class="text-link">Explore the research <span aria-hidden="true">↗</span></a></div></article>
+  <article class="tool-card"><span class="tool-number">II / TRACE</span><h3>Go back<br>to the source.</h3><div class="inquiry-description"><p>Search the retained library with extractive retrieval and verified citations. Inspect the passages behind an answer.</p><a href="{% url 'rag-ask-page' %}" class="text-link">Ask the library <span aria-hidden="true">↗</span></a><span class="tool-caution">Opt-in local generation failed its quality gate.</span></div></article>
+  <article class="tool-card simulator-feature"><span class="tool-number">III / SIMULATE</span><h3>Give a source<br>a dimension.</h3><div class="inquiry-description"><p>Place a hypothetical emission source and inspect its hourly modelled increment in two or three dimensions.</p><a href="{% url 'vayusim' %}?view=3d" class="text-link">Open the dispersion lab <span aria-hidden="true">↗</span></a><span class="tool-caution">Educational model · urban C/F unvalidated</span></div></article>
  </div>
 </section>
-<section class="evidence-banner"><div><p class="eyebrow">EVIDENCE, WITH CONTEXT</p><h2>Keep the assumptions beside the result.</h2><p>Source records, missing data, replay dates and model limits remain visible. Descriptive comparisons do not establish causation or official compliance.</p></div><a class="button secondary" href="{% url 'library' %}">Browse the source library <span aria-hidden="true">→</span></a></section>
+<section class="evidence-banner"><span class="evidence-mark" aria-hidden="true">↳</span><div><p class="eyebrow">03 / THE EVIDENCE PRINCIPLE</p><h2>A number is only<br><em>part of the story.</em></h2><p>Source records, missing data, replay dates and model limits stay beside the result. Descriptive comparisons do not establish causation or official compliance.</p><a class="text-link" href="{% url 'library' %}">Trace it to the source <span aria-hidden="true">↗</span></a></div></section>
