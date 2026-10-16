@@ -2,6 +2,7 @@
 {% load static humanize %}
 {% block title %}Evidence dashboard · Pranavayu{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'dashboard/evidence.css' %}">{% endblock %}
+{% block body_class %}evidence-page{% endblock %}
 {% block content %}
 <div id="evidence-dashboard" data-theme="light">
 <header class="page-heading"><div><p class="eyebrow">PROJECT RECORD / EVIDENCE &amp; LIMITS</p><h1>What the records support.</h1><p>A snapshot of the work, including the results that did not pass.</p></div><button id="evidence-theme" type="button" class="button secondary" aria-pressed="false">Dark mode</button></header>

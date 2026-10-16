@@ -2,6 +2,7 @@
 {% load static %}
 {% block title %}VayuSim · Follow the air · Pranavayu{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'dashboard/vendor/maplibre-gl.css' %}"><link rel="stylesheet" href="{% static 'vayusim/cinematic.css' %}"><link rel="stylesheet" href="{% static 'vayusim/volume.css' %}">{% endblock %}
+{% block body_class %}simulator-page{% endblock %}
 {% block content %}
 <div id="vayu" data-theme="dark" data-view="map">
  <header class="vayu-heading"><div><p class="eyebrow">PRANAVAYU / SOURCE DISPERSION LAB</p><h1>Follow the air.</h1><p>A source. An hour. Its modelled PM2.5 footprint.</p></div><button id="theme-toggle" class="v-button secondary" type="button" aria-pressed="false">Light mode</button></header>
@@ -39,7 +40,7 @@
   </section>
   <aside class="vayu-summary" aria-label="Scenario summary"><p class="section-label">THE SOURCE FOOTPRINT</p><span id="summary-validation" class="branch-label">{% if initial_run.validation_status == 'unvalidated_branch' %}unvalidated branch{% elif initial_run %}formula check only{% else %}No run selected{% endif %}</span><h2 id="peak">{% if initial_run %}{{initial_run.summary.peak_ugm3|floatformat:2}}{% else %}—{% endif %}<small>µg/m³ peak increment</small></h2><div id="summary-stats"></div><h3>Hourly added exposure</h3><div id="population"></div><p id="support" class="v-help"></p><h3>Model flags</h3><ul id="flags"></ul><div id="source-notes" class="v-help"></div><div class="summary-limits v-help"><h3>Limits of this estimate</h3><p>Primary PM2.5 only<br>Flat terrain<br>Steady state within the hour<br>Educational estimate, not a regulatory assessment</p></div><a id="share-link" href="#">Share stored scenario ↗</a><a id="grid-link" href="#">Binary grid + metadata ↗</a></aside>
  </div>
- <div class="vayu-bottom"><section class="v-panel"><p class="section-label">OBSERVATIONS, KEPT SEPARATE</p><h2>Nearby CPCB stations.</h2><p>measured total (all sources)</p><div id="stations"></div><p class="v-help">Same-hour quality-screened observations. Never added to the modelled field.</p></section></div>
+ <div class="vayu-bottom"><section class="v-panel"><p class="section-label">OBSERVATIONS, KEPT SEPARATE</p><h2>Nearby CPCB stations.</h2><p>measured total (all sources)</p><div id="stations" tabindex="0" role="region" aria-label="Nearby station observations"></div><p class="v-help">Same-hour quality-screened observations. Never added to the modelled field.</p></section></div>
  <section class="v-limits" aria-label="Model limitations"><p class="section-label">KEEP THE LIMITS IN VIEW</p><div><span>Primary PM2.5 only</span><span>Flat terrain</span><span>Steady state within the hour</span><span>Educational estimate, not a regulatory assessment</span></div><p id="all-limits" class="v-help"></p></section>
 </div>
 {{cities|json_script:"vayu-cities"}}{{initial_run|json_script:"vayu-initial"}}

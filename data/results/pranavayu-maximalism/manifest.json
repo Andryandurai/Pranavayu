@@ -1,0 +1,113 @@
+{
+  "task": "Pranavayu maximalist website presentation",
+  "artifact_files": {
+    "docs/results/PRANAVAYU_MAXIMALISM_CHECKS.json": {
+      "sha256": "55a6bbdc75044d7083c86e6ab32d952a94d249d76583759f70a8f0e948d92190",
+      "bytes": 21760
+    },
+    "data/results/pranavayu-maximalism/2026-10-16T11-07-24-990Z/browser.json": {
+      "sha256": "798a9816bf171e57a79f4e055777e918a31b7bdddfcf0508d3c1390191c56dab",
+      "bytes": 12456
+    },
+    "data/results/pranavayu-maximalism/2026-10-16T11-11-09-348Z/browser.json": {
+      "sha256": "ca3b2957b3b66e7c2b3969dbf3efd961a164aaf80b6dcd381f032c624b3a5af8",
+      "bytes": 11572
+    },
+    "data/results/pranavayu-maximalism/2026-10-16T11-12-44-469Z/browser.json": {
+      "sha256": "73d782d6214c391abb2e96a44c9af37dab5a1dcd95a4c49f71dcd1be841a1d3a",
+      "bytes": 10781
+    },
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-home-1440.png": {
+      "sha256": "7a1da5ec85506c9425f5ff1ebe094d933ec94dbcbfb39f88036d161700b8269f",
+      "bytes": 481912
+    },
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-dashboard-1440.png": {
+      "sha256": "5b30a4208d2b35bc1c3c13eecfb31ac865b3cc674755ab3f7e4287462bd29a7d",
+      "bytes": 828842
+    },
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-forecasts-1440.png": {
+      "sha256": "93ad0cdb96a1cada910ef00fcd54978083bd5117daadf35a5229e27181b6abfe",
+      "bytes": 200529
+    },
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-research-1440.png": {
+      "sha256": "5e0bd5bfdd9168df944afc00ef5e66f979f8be74fd2a58ee2e28760cba0cb299",
+      "bytes": 177910
+    },
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-library-1440.png": {
+      "sha256": "02137b01dfa9a9858fa1e22e9bc26507c722e29fbdcba19233890ab003fb9bd3",
+      "bytes": 457553
+    },
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-ask-1440.png": {
+      "sha256": "dd2b5959f061a20bccd029884e99f6190a7072d6140c6da67806f9724be64e10",
+      "bytes": 106568
+    },
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-simulator-1440.png": {
+      "sha256": "9db0530dc1e1a581ef44f2719a82033c721c557558c03a751167b7719973a835",
+      "bytes": 390097
+    },
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-home-390.png": {
+      "sha256": "82e49d4b012b47c83be31ffc95bef6ebf6d9e808441520d41b8861a8c362ec21",
+      "bytes": 276021
+    },
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-dashboard-390.png": {
+      "sha256": "13f43eb3dd0e9ba95aab5a92889d7d66a17209846b0dbe4acd6f5d3a42d3766d",
+      "bytes": 1041909
+    },
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-forecasts-390.png": {
+      "sha256": "803aee81e32aad086373a1b76b7d7ed6ac1d5c6ec487127c4af2b3429c7c8c2c",
+      "bytes": 171393
+    },
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-research-390.png": {
+      "sha256": "9af9414a63f4f32339d96daa8c63cb0e58a36f396397bbfbfbf97089ac5bf53e",
+      "bytes": 181950
+    },
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-library-390.png": {
+      "sha256": "b81ac84722e73607f2de377ed0c0b1d2d44158938c7928ca72d05d3eb1c9a410",
+      "bytes": 533996
+    },
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-ask-390.png": {
+      "sha256": "a0017b4acd1b7a2395569106ed7eec0fa80eb9f32b62be3cfc1becf61c9c4dab",
+      "bytes": 64096
+    },
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-simulator-390.png": {
+      "sha256": "601e4a6c0997597281a41c5914a7bf801455a2c3e6db145582720a629d3d5060",
+      "bytes": 263675
+    },
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-simulator-light.png": {
+      "sha256": "3dcfe9744251dc9524544ce6b3e7b3e35b1b8f492b46b92141d3bd29662b169f",
+      "bytes": 391623
+    },
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-phone-run-scenario.png": {
+      "sha256": "c2f4250d53465bb9d2f382b8c5e10514f726cee7221ff2375f448f4de358ceb5",
+      "bytes": 306831
+    },
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-source-phone.png": {
+      "sha256": "e47b8d97ea5b48fff3040f50d594f7d6e5969f151e6a3ca610b52870d508d268",
+      "bytes": 49861
+    },
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-dashboard-dark-phone.png": {
+      "sha256": "3e1a0abc50a60cc2599bb9669c5a52aa377817efcf2b8ff481439e5d36a1e641",
+      "bytes": 1104568
+    }
+  },
+  "final_screenshots": [
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-home-1440.png",
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-dashboard-1440.png",
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-forecasts-1440.png",
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-research-1440.png",
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-library-1440.png",
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-ask-1440.png",
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-simulator-1440.png",
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-home-390.png",
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-dashboard-390.png",
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-forecasts-390.png",
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-research-390.png",
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-library-390.png",
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-ask-390.png",
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-simulator-390.png",
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-simulator-light.png",
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-phone-run-scenario.png",
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-source-phone.png",
+    "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-dashboard-dark-phone.png"
+  ]
+}

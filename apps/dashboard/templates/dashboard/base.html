@@ -5,14 +5,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Pranavayu · प्राणवायु{% endblock %}</title>
-  <meta name="theme-color" content="#0b6557">
+  <meta name="theme-color" content="#153d2c">
   <meta name="description" content="Explore India's air quality through traceable observations, forecasts, cited research and educational dispersion scenarios.">
   <link rel="stylesheet" href="{% static 'dashboard/site.css' %}">
   {% block head %}{% endblock %}
+  <link rel="stylesheet" href="{% static 'dashboard/maximal.css' %}">
 </head>
-<body>
+<body class="pranavayu-maximal {% block body_class %}{% endblock %}">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header"><div class="header-inner">
+  <header class="site-header"><div class="edition-bar"><span>PRANAVAYU / AIR QUALITY / INDIA</span><span>THE AIR OF LIFE <span aria-hidden="true">✳</span></span></div><div class="header-inner">
     <a href="{% url 'home' %}" class="brand" aria-label="Pranavayu home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 23C3 9 16 5 26 5c0 15-10 22-19 18Z" stroke="currentColor" stroke-width="2"/><path d="m8 25 14-14M14 19v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Pranavayu <span class="brand-native" lang="sa">प्राणवायु</span><small>INDIA · AIR QUALITY RESEARCH</small></span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" hidden>Menu <span aria-hidden="true">⌄</span></button>
     <nav id="site-navigation" class="primary-nav" aria-label="Main navigation">
@@ -27,6 +28,6 @@
   </div></header>
   <script>const navButton=document.querySelector('.nav-toggle'),siteHeader=document.querySelector('.site-header'),siteNavigation=document.getElementById('site-navigation');navButton.hidden=false;siteHeader.classList.add('nav-collapsed');navButton.addEventListener('click',()=>{const open=siteNavigation.classList.toggle('is-open');navButton.setAttribute('aria-expanded',String(open));});</script>
   <main id="main" class="page-container">{% block content %}{% endblock %}</main>
-  <footer class="site-footer"><div><a class="footer-brand" href="{% url 'home' %}">Pranavayu · <span lang="sa">प्राणवायु</span></a><p>The air of life. Evidence you can inspect. Estimates you can question.</p></div><nav aria-label="Resources"><a href="{% url 'swagger-ui' %}">API documentation</a><a href="{% url 'health' %}">System health</a><a href="{% url 'admin:index' %}">Curator admin</a></nav><p class="help">Research and educational use. Historical results and replay forecasts retain their original dates.</p></footer>
+  <footer class="site-footer"><div class="footer-wordmark" aria-hidden="true">PRANAVAYU<span>✳</span></div><div><a class="footer-brand" href="{% url 'home' %}">Pranavayu · <span lang="sa">प्राणवायु</span></a><p>The air of life. Evidence you can inspect.<br>Estimates you can question.</p></div><nav aria-label="Resources"><a href="{% url 'swagger-ui' %}">API documentation ↗</a><a href="{% url 'health' %}">System health ↗</a><a href="{% url 'admin:index' %}">Curator admin ↗</a></nav><p class="help">Research and educational use. Historical results and replay forecasts retain their original dates.</p></footer>
 </body>
 </html>

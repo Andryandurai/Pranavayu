@@ -1,0 +1,734 @@
+{
+  "baseline_commit": "86625c30956bc28062543fa16f23e87c730a77cb",
+  "browser_report": "data/results/pranavayu-maximalism/2026-10-16T11-12-44-469Z/browser.json",
+  "browser": {
+    "started": "2026-10-16T11:12:44.469Z",
+    "pages": [
+      {
+        "route": "/",
+        "width": 1440,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/dashboard/",
+        "width": 1440,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/forecasts/",
+        "width": 1440,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/research/",
+        "width": 1440,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/library/",
+        "width": 1440,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/ask/",
+        "width": 1440,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/vayusim/?view=3d",
+        "width": 1440,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/",
+        "width": 390,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/dashboard/",
+        "width": 390,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/forecasts/",
+        "width": 390,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/research/",
+        "width": 390,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/library/",
+        "width": 390,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/ask/",
+        "width": 390,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/vayusim/?view=3d",
+        "width": 390,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/",
+        "width": 320,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/dashboard/",
+        "width": 320,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/forecasts/",
+        "width": 320,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/research/",
+        "width": 320,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/library/",
+        "width": 320,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/ask/",
+        "width": 320,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/vayusim/?view=3d",
+        "width": 320,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/",
+        "width": 768,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/dashboard/",
+        "width": 768,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/forecasts/",
+        "width": 768,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/research/",
+        "width": 768,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/library/",
+        "width": 768,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/ask/",
+        "width": 768,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/vayusim/?view=3d",
+        "width": 768,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/",
+        "width": 1024,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/dashboard/",
+        "width": 1024,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/forecasts/",
+        "width": 1024,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/research/",
+        "width": 1024,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/library/",
+        "width": 1024,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/ask/",
+        "width": 1024,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/vayusim/?view=3d",
+        "width": 1024,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/",
+        "width": 1920,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/dashboard/",
+        "width": 1920,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/forecasts/",
+        "width": 1920,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/research/",
+        "width": 1920,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/library/",
+        "width": 1920,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/ask/",
+        "width": 1920,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      },
+      {
+        "route": "/vayusim/?view=3d",
+        "width": 1920,
+        "httpStatus": 200,
+        "overflow": false,
+        "navigation": "pass"
+      }
+    ],
+    "interactions": [
+      {
+        "name": "Keyboard skip link and local illustration",
+        "pass": true
+      },
+      {
+        "name": "Homepage 3D call to action",
+        "pass": true,
+        "runId": 62
+      },
+      {
+        "name": "3D height and comparison controls retain data and camera",
+        "pass": true
+      },
+      {
+        "name": "2D map remains available",
+        "pass": true
+      },
+      {
+        "name": "Phone Run scenario submits and clears old playback",
+        "pass": true,
+        "runId": 210,
+        "cached": true,
+        "nativePeak": 21.429319381713867
+      },
+      {
+        "name": "Forecast selector and persistence labels",
+        "pass": true
+      },
+      {
+        "name": "Research kind and cohort controls",
+        "pass": true
+      },
+      {
+        "name": "Library search and source text",
+        "pass": true
+      },
+      {
+        "name": "Ask examples fill the labelled question field",
+        "pass": true
+      },
+      {
+        "name": "Dashboard theme and served forecast check",
+        "pass": true
+      },
+      {
+        "name": "Reduced motion preference",
+        "pass": true
+      }
+    ],
+    "accessibility": [
+      {
+        "name": "home-1440",
+        "violations": [],
+        "incomplete": [
+          "aria-prohibited-attr",
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "dashboard-1440",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "forecasts-1440",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "research-1440",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "library-1440",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "ask-1440",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "simulator-1440",
+        "violations": [],
+        "incomplete": [
+          "aria-prohibited-attr",
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "home-390",
+        "violations": [],
+        "incomplete": [
+          "aria-prohibited-attr",
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "dashboard-390",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "forecasts-390",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "research-390",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "library-390",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "ask-390",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "simulator-390",
+        "violations": [],
+        "incomplete": [
+          "aria-prohibited-attr",
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "simulator-light",
+        "violations": [],
+        "incomplete": [
+          "aria-prohibited-attr",
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "source-phone",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "dashboard-dark-phone",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    ],
+    "errors": [],
+    "screenshots": [
+      "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-home-1440.png",
+      "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-dashboard-1440.png",
+      "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-forecasts-1440.png",
+      "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-research-1440.png",
+      "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-library-1440.png",
+      "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-ask-1440.png",
+      "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-simulator-1440.png",
+      "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-home-390.png",
+      "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-dashboard-390.png",
+      "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-forecasts-390.png",
+      "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-research-390.png",
+      "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-library-390.png",
+      "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-ask-390.png",
+      "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-simulator-390.png",
+      "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-simulator-light.png",
+      "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-phone-run-scenario.png",
+      "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-source-phone.png",
+      "docs/results/pranavayu-maximal-2026-10-16T11-12-44-469Z-dashboard-dark-phone.png"
+    ],
+    "finished": "2026-10-16T11:13:29.230Z",
+    "passed": true
+  },
+  "prior_attempts": [
+    {
+      "report": "data/results/pranavayu-maximalism/2026-10-16T11-07-24-990Z/browser.json",
+      "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at D:\\EnviroInsights-India\\frontend\\design\\verify.cjs:62:10",
+      "accessibility": [
+        {
+          "name": "simulator-1440",
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "nodes": [
+                {
+                  "target": [
+                    "#tab-map > small"
+                  ],
+                  "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.34 (foreground color: #96aa92, background color: #234434, font size: 6.0pt (8px), font weight: bold). Expected contrast ratio of 4.5:1"
+                },
+                {
+                  "target": [
+                    "#tab-section > small"
+                  ],
+                  "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.34 (foreground color: #96aa92, background color: #234434, font size: 6.0pt (8px), font weight: bold). Expected contrast ratio of 4.5:1"
+                }
+              ]
+            },
+            {
+              "id": "scrollable-region-focusable",
+              "impact": "serious",
+              "description": "Ensure elements that have scrollable content are accessible by keyboard in Safari",
+              "nodes": [
+                {
+                  "target": [
+                    "#stations"
+                  ],
+                  "failureSummary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+                }
+              ]
+            }
+          ],
+          "incomplete": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        },
+        {
+          "name": "forecasts-390",
+          "violations": [
+            {
+              "id": "scrollable-region-focusable",
+              "impact": "serious",
+              "description": "Ensure elements that have scrollable content are accessible by keyboard in Safari",
+              "nodes": [
+                {
+                  "target": [
+                    "#forecast-evaluation"
+                  ],
+                  "failureSummary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+                }
+              ]
+            }
+          ],
+          "incomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "name": "simulator-390",
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "nodes": [
+                {
+                  "target": [
+                    "#tab-map > small"
+                  ],
+                  "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.34 (foreground color: #96aa92, background color: #234434, font size: 5.3pt (7px), font weight: bold). Expected contrast ratio of 4.5:1"
+                },
+                {
+                  "target": [
+                    "#tab-section > small"
+                  ],
+                  "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.34 (foreground color: #96aa92, background color: #234434, font size: 5.3pt (7px), font weight: bold). Expected contrast ratio of 4.5:1"
+                }
+              ]
+            },
+            {
+              "id": "scrollable-region-focusable",
+              "impact": "serious",
+              "description": "Ensure elements that have scrollable content are accessible by keyboard in Safari",
+              "nodes": [
+                {
+                  "target": [
+                    "#stations"
+                  ],
+                  "failureSummary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+                }
+              ]
+            }
+          ],
+          "incomplete": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        }
+      ]
+    },
+    {
+      "report": "data/results/pranavayu-maximalism/2026-10-16T11-11-09-348Z/browser.json",
+      "failure": "AssertionError [ERR_ASSERTION]: Accessibility violations require review\n\nfalse !== true\n\n    at D:\\EnviroInsights-India\\frontend\\design\\verify.cjs:122:33",
+      "accessibility": [
+        {
+          "name": "simulator-light",
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "nodes": [
+                {
+                  "target": [
+                    ".station-key"
+                  ],
+                  "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 1.92 (foreground color: #73b6fb, background color: #f9f3df, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ]
+            }
+          ],
+          "incomplete": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        }
+      ]
+    }
+  ],
+  "identity_before": {
+    "phase3a2": {
+      "files": 316,
+      "aggregate_sha256": "c64f5280ed274fe25dd6556028d7e924da6b5c2196c4214f1fc11d7da944c350"
+    },
+    "phase4": {
+      "files": 776,
+      "aggregate_sha256": "35ea23dbb976c1ddf5cb176c6f095d9226063e891bca23ba355087369945b8b4"
+    },
+    "phase5": {
+      "files": 4,
+      "aggregate_sha256": "51c3354d68206b082d1f2c240c76c8c230da06ffc23754c2a147e624b6ec0d23"
+    },
+    "phase4_all_artifacts": {
+      "files": 967,
+      "aggregate_sha256": "302ad61bf22f1d9e617d052a113f027c4c5ce80064d6e99c99766c8b8bc97335"
+    },
+    "existing_tests": {
+      "files": 58,
+      "aggregate_sha256": "d6a82fb3b766b6661c9092d4b753a7ad13e5d7bb28f5a4b673b74fa17a63fefa"
+    },
+    "historical_results": {
+      "files": 94,
+      "aggregate_sha256": "f801003cc8a8602871e043b2733cb444e2fcbcf1352bc7856fc3fc48ba5c374c"
+    },
+    "physics_and_presets": {
+      "files": 6,
+      "aggregate_sha256": "60f44bf7573b84522f49d5dc3fba3a2e97483b1995ccd6d2765e429deb815a0e"
+    },
+    "phase5_questions_sha256": "f9e6d1eb712a772d4fac98479a98676b54ab9e7fb05219df8a1ecf667ee960b4"
+  },
+  "identity_after": {
+    "phase3a2": {
+      "files": 316,
+      "aggregate_sha256": "c64f5280ed274fe25dd6556028d7e924da6b5c2196c4214f1fc11d7da944c350"
+    },
+    "phase4": {
+      "files": 776,
+      "aggregate_sha256": "35ea23dbb976c1ddf5cb176c6f095d9226063e891bca23ba355087369945b8b4"
+    },
+    "phase5": {
+      "files": 4,
+      "aggregate_sha256": "51c3354d68206b082d1f2c240c76c8c230da06ffc23754c2a147e624b6ec0d23"
+    },
+    "phase4_all_artifacts": {
+      "files": 967,
+      "aggregate_sha256": "302ad61bf22f1d9e617d052a113f027c4c5ce80064d6e99c99766c8b8bc97335"
+    },
+    "existing_tests": {
+      "files": 58,
+      "aggregate_sha256": "d6a82fb3b766b6661c9092d4b753a7ad13e5d7bb28f5a4b673b74fa17a63fefa"
+    },
+    "historical_results": {
+      "files": 94,
+      "aggregate_sha256": "f801003cc8a8602871e043b2733cb444e2fcbcf1352bc7856fc3fc48ba5c374c"
+    },
+    "physics_and_presets": {
+      "files": 6,
+      "aggregate_sha256": "60f44bf7573b84522f49d5dc3fba3a2e97483b1995ccd6d2765e429deb815a0e"
+    },
+    "phase5_questions_sha256": "f9e6d1eb712a772d4fac98479a98676b54ab9e7fb05219df8a1ecf667ee960b4"
+  },
+  "original_examples": {
+    "original_example_runs": [
+      {
+        "run_id": 62,
+        "inputs_hash": "492de71df7303cc0f71468f5acc9f74fd53c6cf9a818bb0bc511e2fd1a0ed4c4",
+        "grid_sha256": "d1aaf3e80b3890463af41998244f9c8136f549b0e649c814389968cd45ad9592",
+        "peak_ugm3": 15.641839027404785,
+        "summary_unchanged": true
+      },
+      {
+        "run_id": 63,
+        "inputs_hash": "bf7cda428744e8aab1e69de374b9838f9ce05742e41be720348fb3c2b79238ca",
+        "grid_sha256": "6adfb341ceda54cf51e39be0a9a71a81cff112979cb662a6311caa46976f150c",
+        "peak_ugm3": 11.536741256713867,
+        "summary_unchanged": true
+      },
+      {
+        "run_id": 64,
+        "inputs_hash": "c2807c34a76bc3e9a5d6e6bf9b1ed5fe2cb9e308ebd539e6dc033eb070808e84",
+        "grid_sha256": "528d6c0080dab5c48dd2bf7716529d4d26e0f49f1b0ce07d2292b54e1f562663",
+        "peak_ugm3": 18.990890502929688,
+        "summary_unchanged": true
+      }
+    ],
+    "prior_manifests": [
+      {
+        "manifest": "data/results/phase6b/manifest.json",
+        "artifact_files_unchanged": 131
+      }
+    ]
+  }
+}

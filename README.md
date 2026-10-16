@@ -42,6 +42,25 @@ results, model weights and the database are not bundled in Git. A fresh checkout
 can display the committed dashboard snapshot; historical interactive queries and
 saved scenarios require the retained data/database. [Restoration](docs/DEPLOYMENT.md).
 
+## Visual design
+
+Pranavayu uses a maximalist environmental field-journal theme: oversized poster
+type, layered leaf and airflow illustration, patterned paper, bold borders and
+forest, lime, cobalt, marigold and coral blocks. The shared theme covers the
+overview, dashboard, forecasts, research, library, Ask and VayuSim, including
+phone navigation and the simulator's light/dark modes. Data palettes, source
+links, replay dates and model warnings retain their scientific meaning.
+
+See [design decisions and verification](docs/DESIGN.md). To repeat the live
+browser checks against the running local server:
+
+```powershell
+npm.cmd --prefix frontend/design ci
+npm.cmd --prefix frontend/design run verify
+```
+
+The checks use the installed Microsoft Edge and save new, timestamped screenshots.
+
 ## Windows quick start
 
 Use Docker Desktop with **WSL 2 and Linux containers**. Install WSL with
