@@ -1,0 +1,51 @@
+# Optional public-preview entry point. Start alongside the existing local stack.
+# It shares its data/services; only the proxy is published, on loopback.
+services:
+  public-web:
+    image: enviroinsights-india:dev
+    env_file:
+      - .env
+      - .tools/public-hosting/.env.public
+    environment:
+      DJANGO_SETTINGS_MODULE: enviroinsights.settings.prod
+      DJANGO_TRUST_PROXY: "true"
+      LLM_PROVIDER: extractive
+      OLLAMA_ENABLED: "false"
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      HF_HOME: /app/data/models/huggingface
+      HF_HUB_DISABLE_XET: "1"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+    command:
+      - gunicorn
+      - enviroinsights.wsgi:application
+      - --bind=0.0.0.0:8000
+      - --workers=2
+      - --threads=2
+      - --timeout=180
+      - --graceful-timeout=30
+      - --access-logfile=-
+      - --error-logfile=-
+    volumes:
+      - .:/app
+      - media:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  public-proxy:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:8011:8080"
+    volumes:
+      - ./deploy/public/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./.tools/public-hosting/static:/srv/static:ro
+    depends_on:
+      public-web:
+        condition: service_started
+    restart: unless-stopped

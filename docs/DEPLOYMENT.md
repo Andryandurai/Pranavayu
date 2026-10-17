@@ -5,13 +5,65 @@ ports and Django's development server. A production-settings check is not a
 hosting, TLS, recovery or uptime test. The exact Phase 7 check output is in
 [VALIDATION.md](VALIDATION.md) and [PHASE7_CHECKS.json](results/PHASE7_CHECKS.json).
 
+## Free public preview on this PC
+
+The full application is available at <https://pranavayu-gamma.vercel.app/> under
+Vercel account `comeonletse-9603`, workspace `andy-bf71`. The user explicitly
+selected free-only hosting and approved keeping the backend on this PC.
+Vercel forwards requests through a Cloudflare Quick Tunnel to a separate
+Gunicorn/Nginx entry point. PostgreSQL, Redis, Celery, encoders and artifacts
+remain on the existing D: Docker setup. This is a **PC-hosted public preview**,
+not independent cloud compute or a guarantee of uptime.
+
+Keep the PC awake, connected to the internet, with Docker Desktop running. From
+`D:\EnviroInsights-India`, use:
+
+```powershell
+.\scripts\public.ps1 publish # Start/reconnect and update the stable Vercel URL.
+.\scripts\public.ps1 status
+.\scripts\public.ps1 stop    # Stop only the public preview and its tunnel.
+```
+
+The existing local stack must already be installed with its development image
+and retained data. The wrapper starts the required existing services without
+rebuilding, collects the public assets, runs the production web entry point,
+and verifies health. `prepare` starts only the local production entry point at
+<http://localhost:8011/>; `start` also starts the tunnel without publishing to
+Vercel. `publish` needs the existing Vercel CLI login and root `.vercel/project.json`.
+The account/project are checked before publishing. No GitHub push is performed.
+
+The tunnel URL changes after a new tunnel is created. Run `publish` again after
+a restart so Vercel points to the current tunnel. State, a separate random
+production secret, collected assets and the portable tunnel executable stay
+under ignored `.tools/public-hosting/`. The executable is downloaded from the
+official Cloudflare release and its SHA-256 is verified. No database dump,
+model weights, source documents, local secrets or repository history are
+uploaded to Vercel; its gateway uses an explicit Build Output API routing rule.
+
+The proxy publishes only `127.0.0.1:8011`. Debugging is disabled, trusted origins
+are exact HTTPS hosts, forwarded protocol headers are overwritten, and public
+admin/hidden-file routes return 404. The local development entry point at
+<http://localhost:8000/> remains available, including local administration.
+Anonymous write traffic is bounded to six requests per minute globally, with
+a burst allowance of three. No separate scheduler or duplicate worker is added.
+
+Cloudflare documents Quick Tunnels as previews with no uptime guarantee and
+changing hostnames, a 200-request in-flight limit and no SSE support. This
+application's tested assistant form uses a regular HTTP response. Slow model
+requests can approach proxy timeouts: the recorded cited-answer request took
+111,674 ms. These limits remain; no research/provider changes were made to
+reduce inference work. [Cloudflare limitations](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/).
+
+See [PUBLIC_HOSTING.md](results/PUBLIC_HOSTING.md) for actual public tests and
+screenshots, and [the earlier cloud preflight](results/VERCEL_DEPLOYMENT.md) for
+the unprovisioned cloud-storage alternatives and local database export.
+
 ## Fresh Windows machine
 
 Install Git and Docker Desktop; enable WSL 2 and Linux containers. Restart when
 required and wait for the engine. Confirm `docker info` reports Linux and run
 `docker run --rm hello-world`. Copy/clone the code into a simple D: path. This
-repository is private: clone
-`https://github.com/Andryandurai/Pranavayu.git` using authorised GitHub access.
+repository is available at `https://github.com/Andryandurai/Pranavayu.git`.
 For a new checkout, run
 `git clone https://github.com/Andryandurai/Pranavayu.git D:\EnviroInsights-India`.
 Skip cloning if that directory already contains this project.

@@ -1,0 +1,307 @@
+{
+  "baseURL": "http://localhost:8011",
+  "started": "2026-10-17T13:28:35.083Z",
+  "layouts": [
+    {
+      "route": "/",
+      "width": 1440,
+      "status": 200,
+      "horizontal_overflow": false
+    },
+    {
+      "route": "/dashboard/",
+      "width": 1440,
+      "status": 200,
+      "horizontal_overflow": false
+    },
+    {
+      "route": "/forecasts/",
+      "width": 1440,
+      "status": 200,
+      "horizontal_overflow": false
+    },
+    {
+      "route": "/research/",
+      "width": 1440,
+      "status": 200,
+      "horizontal_overflow": false
+    },
+    {
+      "route": "/library/",
+      "width": 1440,
+      "status": 200,
+      "horizontal_overflow": false
+    },
+    {
+      "route": "/ask/",
+      "width": 1440,
+      "status": 200,
+      "horizontal_overflow": false
+    },
+    {
+      "route": "/vayusim/?view=3d",
+      "width": 1440,
+      "status": 200,
+      "horizontal_overflow": false
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "status": 200,
+      "horizontal_overflow": false
+    },
+    {
+      "route": "/dashboard/",
+      "width": 390,
+      "status": 200,
+      "horizontal_overflow": false
+    },
+    {
+      "route": "/forecasts/",
+      "width": 390,
+      "status": 200,
+      "horizontal_overflow": false
+    },
+    {
+      "route": "/research/",
+      "width": 390,
+      "status": 200,
+      "horizontal_overflow": false
+    },
+    {
+      "route": "/library/",
+      "width": 390,
+      "status": 200,
+      "horizontal_overflow": false
+    },
+    {
+      "route": "/ask/",
+      "width": 390,
+      "status": 200,
+      "horizontal_overflow": false
+    },
+    {
+      "route": "/vayusim/?view=3d",
+      "width": 390,
+      "status": 200,
+      "horizontal_overflow": false
+    }
+  ],
+  "checks": [
+    {
+      "check": "infrastructure_health",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "check": "forecast_labels",
+      "city": "delhi",
+      "methods": [
+        {
+          "horizon": 1,
+          "method": "model"
+        },
+        {
+          "horizon": 2,
+          "method": "model"
+        },
+        {
+          "horizon": 3,
+          "method": "model"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "check": "forecast_labels",
+      "city": "mumbai",
+      "methods": [
+        {
+          "horizon": 1,
+          "method": "persistence"
+        },
+        {
+          "horizon": 2,
+          "method": "persistence"
+        },
+        {
+          "horizon": 3,
+          "method": "persistence"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "check": "forecast_labels",
+      "city": "hyderabad",
+      "methods": [
+        {
+          "horizon": 1,
+          "method": "model"
+        },
+        {
+          "horizon": 2,
+          "method": "model"
+        },
+        {
+          "horizon": 3,
+          "method": "model"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "check": "forecast_labels",
+      "city": "bengaluru",
+      "methods": [
+        {
+          "horizon": 1,
+          "method": "persistence"
+        },
+        {
+          "horizon": 2,
+          "method": "model"
+        },
+        {
+          "horizon": 3,
+          "method": "persistence"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "check": "forecast_labels",
+      "city": "pune",
+      "methods": [
+        {
+          "horizon": 1,
+          "method": "persistence"
+        },
+        {
+          "horizon": 2,
+          "method": "persistence"
+        },
+        {
+          "horizon": 3,
+          "method": "persistence"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "check": "forecast_labels",
+      "city": "chennai",
+      "methods": [
+        {
+          "horizon": 1,
+          "method": "persistence"
+        },
+        {
+          "horizon": 2,
+          "method": "model"
+        },
+        {
+          "horizon": 3,
+          "method": "model"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "check": "forecast_labels",
+      "city": "kolkata",
+      "methods": [
+        {
+          "horizon": 1,
+          "method": "model"
+        },
+        {
+          "horizon": 2,
+          "method": "model"
+        },
+        {
+          "horizon": 3,
+          "method": "model"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "check": "3d_field_ready",
+      "width": 1440,
+      "state": {
+        "view": "3d",
+        "runId": 62,
+        "sourceRunId": 62,
+        "baselineRunId": null,
+        "mode": "source",
+        "shape": [
+          38,
+          100,
+          100
+        ],
+        "heightM": 1.5,
+        "displayedPoints": 16866,
+        "eligiblePoints": 16866,
+        "cacheSize": 1,
+        "sectionVisible": false,
+        "rendererReady": true,
+        "fieldReady": true,
+        "camera": [
+          3.3739981361812132,
+          5.603876257625085,
+          3.8496463009303596,
+          -2.193347215652466,
+          1.149999976158142,
+          -1.7176990509033203
+        ],
+        "zeroField": false,
+        "volumePeak": 10.941841125488281,
+        "nativeGroundPeak": 15.641839027404785
+      },
+      "pass": true
+    },
+    {
+      "check": "3d_field_ready",
+      "width": 390,
+      "state": {
+        "view": "3d",
+        "runId": 62,
+        "sourceRunId": 62,
+        "baselineRunId": null,
+        "mode": "source",
+        "shape": [
+          38,
+          100,
+          100
+        ],
+        "heightM": 1.5,
+        "displayedPoints": 16866,
+        "eligiblePoints": 16866,
+        "cacheSize": 1,
+        "sectionVisible": false,
+        "rendererReady": true,
+        "fieldReady": true,
+        "camera": [
+          4.374869210668167,
+          6.404573117214649,
+          4.850517375417313,
+          -2.193347215652466,
+          1.149999976158142,
+          -1.7176990509033203
+        ],
+        "zeroField": false,
+        "volumePeak": 10.941841125488281,
+        "nativeGroundPeak": 15.641839027404785
+      },
+      "pass": true
+    }
+  ],
+  "screenshots": [
+    "docs/results/pranavayu-public-2026-10-17T13-28-35-079Z-home-1440.png",
+    "docs/results/pranavayu-public-2026-10-17T13-28-35-079Z-simulator-1440.png",
+    "docs/results/pranavayu-public-2026-10-17T13-28-35-079Z-home-390.png",
+    "docs/results/pranavayu-public-2026-10-17T13-28-35-079Z-simulator-390.png"
+  ],
+  "errors": []
+}

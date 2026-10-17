@@ -1,0 +1,17 @@
+{
+  "origin": "https://pranavayu-gamma.vercel.app",
+  "question": "What health risks does the World Health Organization associate with PM2.5 exposure?",
+  "started": "2026-10-17T13:41:26.742Z",
+  "status": 200,
+  "elapsed_ms": 111674,
+  "provider": "Extractive",
+  "answer_length": 2267,
+  "links": [
+    "/rag/documents/3/page/28/",
+    "/rag/documents/3/page/29/",
+    "/rag/documents/12/page/3/",
+    "/rag/documents/12/page/1/"
+  ],
+  "screenshot": "docs/results/pranavayu-public-ask-2026-10-17T13-41-26-742Z.png",
+  "passed": true
+}

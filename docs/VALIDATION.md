@@ -72234,3 +72234,1507 @@ git status --short --untracked-files=no
 ```
 
 </details>
+<details>
+<summary>Vercel deployment preflight: 001-cloud-preflight (2026-10-17T18:09:12.9909146+05:30; exit 1)</summary>
+
+````powershell
+$ErrorActionPreference = 'Stop'
+$env:PATH = "$env:LOCALAPPDATA\Programs\DockerDesktop\resources\bin;$env:PATH"
+$env:npm_config_cache = Join-Path (Get-Location).Path '.tools/npm-cache'
+$env:NO_COLOR = '1'
+$env:VERCEL_TELEMETRY_DISABLED = '1'
+Get-Date -Format o
+npx.cmd --yes vercel@64.5.0 whoami --format json
+if ($LASTEXITCODE -ne 0) { throw 'Vercel identity check failed.' }
+npx.cmd --yes vercel@64.5.0 project inspect pranavayu --scope andy-bf71 --format json
+if ($LASTEXITCODE -ne 0) { throw 'Vercel project inspection failed.' }
+$productionEnvironment = npx.cmd --yes vercel@64.5.0 env ls production --scope andy-bf71 --format json | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0) { throw 'Production environment inspection failed.' }
+[pscustomobject]@{ production_environment_count = @($productionEnvironment.envs).Count; keys = @($productionEnvironment.envs | ForEach-Object { $_.key }) } | ConvertTo-Json
+$integrations = npx.cmd --yes vercel@64.5.0 integration ls --all --scope andy-bf71 --format json | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0) { throw 'Resource inspection failed.' }
+[pscustomobject]@{ connected_resource_count = @($integrations.resources).Count } | ConvertTo-Json
+$deployments = npx.cmd --yes vercel@64.5.0 list pranavayu --scope andy-bf71 --format json | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0) { throw 'Deployment inspection failed.' }
+[pscustomobject]@{ deployment_count = @($deployments.deployments).Count; deployments = @($deployments.deployments | Select-Object url,readyState) } | ConvertTo-Json
+git remote -v
+git rev-parse HEAD
+git check-ignore .env.local .vercel/project.json
+docker compose ps --format json | ConvertFrom-Json | Select-Object Service,State,Health | ConvertTo-Json
+if ($LASTEXITCODE -ne 0) { throw 'Compose status failed.' }
+docker image inspect enviroinsights-india:dev --format '{{.Size}}'
+if ($LASTEXITCODE -ne 0) { throw 'Image inspection failed.' }
+@'
+import json
+from django.db import connection
+cfg = connection.settings_dict
+print(json.dumps(dict(database_host=cfg["HOST"], database_port=cfg["PORT"])))
+with connection.cursor() as cursor:
+    cursor.execute("SELECT pg_size_pretty(pg_database_size(current_database()))")
+    print(cursor.fetchone()[0])
+    cursor.execute("SELECT extname, extversion FROM pg_extension ORDER BY extname")
+    print(json.dumps(cursor.fetchall()))
+'@ | docker compose exec -T web python manage.py shell
+if ($LASTEXITCODE -ne 0) { throw 'Database inspection failed.' }
+$health = Invoke-WebRequest -Uri 'http://localhost:8000/api/health/' -UseBasicParsing -TimeoutSec 30
+[pscustomobject]@{ url = 'http://localhost:8000/api/health/'; status = [int]$health.StatusCode; body = ($health.Content | ConvertFrom-Json) } | ConvertTo-Json -Depth 8
+foreach ($path in @('/', '/vayusim/?view=3d')) {
+    $response = Invoke-WebRequest -Uri ('http://localhost:8000' + $path) -UseBasicParsing -TimeoutSec 30
+    [pscustomobject]@{ path = $path; status = [int]$response.StatusCode }
+}
+$staticRoot = Join-Path (Get-Location).Path '.tools/vercel-deploy/static'
+$staticFiles = Get-ChildItem -LiteralPath $staticRoot -File -Recurse
+[pscustomobject]@{ static_files = @($staticFiles).Count; bytes = ($staticFiles | Measure-Object -Property Length -Sum).Sum; observatory_css = (Test-Path -LiteralPath (Join-Path $staticRoot 'dashboard/observatory.css')); volume3d = (Test-Path -LiteralPath (Join-Path $staticRoot 'vayusim/vendor/volume3d.js')) } | ConvertTo-Json
+python .tools/vayusim3d/identity.py after
+if ($LASTEXITCODE -ne 0) { throw 'Frozen identity verification failed.' }
+
+````
+
+````text
+2026-10-17T18:09:13.0878600+05:30
+{
+  "team": {
+    "id": "team_7FwMzvybZck1bHwxZBn5BnVC",
+    "slug": "andy-bf71",
+    "name": "andy",
+    "plan": "hobby"
+  },
+  "plan": "hobby",
+  "username": "comeonletse-9603",
+  "email": "comeonletse@gmail.com",
+  "name": null
+}
+{
+  "id": "prj_jWxJTA1IYmkevV9RgJD611RZRtvT",
+  "name": "pranavayu",
+  "owner": {
+    "name": "andy",
+    "slug": "andy-bf71"
+  },
+  "createdAt": 1792240174939,
+  "rootDirectory": null,
+  "nodeVersion": "24.x",
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": null,
+  "installCommand": null,
+  "sandbox": {
+    "region": "iad1",
+    "failoverRegions": []
+  }
+}
+npx.cmd : Retrieving project…
+At line:11 char:26
++ ... vironment = npx.cmd --yes vercel@64.5.0 env ls production --scope and ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Retrieving project…:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+
+
+````
+
+</details>
+
+<details>
+<summary>Vercel deployment preflight: 002-cloud-preflight (2026-10-17T18:09:57.4289950+05:30; exit 0)</summary>
+
+````powershell
+$ErrorActionPreference = 'Continue'
+$env:PATH = "$env:LOCALAPPDATA\Programs\DockerDesktop\resources\bin;$env:PATH"
+$env:npm_config_cache = Join-Path (Get-Location).Path '.tools/npm-cache'
+$env:NO_COLOR = '1'
+$env:VERCEL_TELEMETRY_DISABLED = '1'
+Get-Date -Format o
+npx.cmd --yes vercel@64.5.0 whoami --format json
+if ($LASTEXITCODE -ne 0) { throw 'Vercel identity check failed.' }
+npx.cmd --yes vercel@64.5.0 project inspect pranavayu --scope andy-bf71 --format json
+if ($LASTEXITCODE -ne 0) { throw 'Vercel project inspection failed.' }
+$productionEnvironment = npx.cmd --yes vercel@64.5.0 env ls production --scope andy-bf71 --format json | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0) { throw 'Production environment inspection failed.' }
+[pscustomobject]@{ production_environment_count = @($productionEnvironment.envs).Count; keys = @($productionEnvironment.envs | ForEach-Object { $_.key }) } | ConvertTo-Json
+$integrations = npx.cmd --yes vercel@64.5.0 integration ls --all --scope andy-bf71 --format json | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0) { throw 'Resource inspection failed.' }
+[pscustomobject]@{ connected_resource_count = @($integrations.resources).Count } | ConvertTo-Json
+$deployments = npx.cmd --yes vercel@64.5.0 list pranavayu --scope andy-bf71 --format json | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0) { throw 'Deployment inspection failed.' }
+[pscustomobject]@{ deployment_count = @($deployments.deployments).Count; deployments = @($deployments.deployments | Select-Object url,readyState) } | ConvertTo-Json
+git remote -v
+git rev-parse HEAD
+git check-ignore .env.local .vercel/project.json
+docker compose ps --format json | ConvertFrom-Json | Select-Object Service,State,Health | ConvertTo-Json
+if ($LASTEXITCODE -ne 0) { throw 'Compose status failed.' }
+docker image inspect enviroinsights-india:dev --format '{{.Size}}'
+if ($LASTEXITCODE -ne 0) { throw 'Image inspection failed.' }
+@'
+import json
+from django.db import connection
+cfg = connection.settings_dict
+print(json.dumps(dict(database_host=cfg["HOST"], database_port=cfg["PORT"])))
+with connection.cursor() as cursor:
+    cursor.execute("SELECT pg_size_pretty(pg_database_size(current_database()))")
+    print(cursor.fetchone()[0])
+    cursor.execute("SELECT extname, extversion FROM pg_extension ORDER BY extname")
+    print(json.dumps(cursor.fetchall()))
+'@ | docker compose exec -T web python manage.py shell
+if ($LASTEXITCODE -ne 0) { throw 'Database inspection failed.' }
+$health = Invoke-WebRequest -Uri 'http://localhost:8000/api/health/' -UseBasicParsing -TimeoutSec 30
+[pscustomobject]@{ url = 'http://localhost:8000/api/health/'; status = [int]$health.StatusCode; body = ($health.Content | ConvertFrom-Json) } | ConvertTo-Json -Depth 8
+foreach ($path in @('/', '/vayusim/?view=3d')) {
+    $response = Invoke-WebRequest -Uri ('http://localhost:8000' + $path) -UseBasicParsing -TimeoutSec 30
+    [pscustomobject]@{ path = $path; status = [int]$response.StatusCode }
+}
+$staticRoot = Join-Path (Get-Location).Path '.tools/vercel-deploy/static'
+$staticFiles = Get-ChildItem -LiteralPath $staticRoot -File -Recurse
+[pscustomobject]@{ static_files = @($staticFiles).Count; bytes = ($staticFiles | Measure-Object -Property Length -Sum).Sum; observatory_css = (Test-Path -LiteralPath (Join-Path $staticRoot 'dashboard/observatory.css')); volume3d = (Test-Path -LiteralPath (Join-Path $staticRoot 'vayusim/vendor/volume3d.js')) } | ConvertTo-Json
+python .tools/vayusim3d/identity.py after
+if ($LASTEXITCODE -ne 0) { throw 'Frozen identity verification failed.' }
+
+````
+
+````text
+2026-10-17T18:09:57.5311045+05:30
+{
+  "team": {
+    "id": "team_7FwMzvybZck1bHwxZBn5BnVC",
+    "slug": "andy-bf71",
+    "name": "andy",
+    "plan": "hobby"
+  },
+  "plan": "hobby",
+  "username": "comeonletse-9603",
+  "email": "comeonletse@gmail.com",
+  "name": null
+}
+{
+  "id": "prj_jWxJTA1IYmkevV9RgJD611RZRtvT",
+  "name": "pranavayu",
+  "owner": {
+    "name": "andy",
+    "slug": "andy-bf71"
+  },
+  "createdAt": 1792240174939,
+  "rootDirectory": null,
+  "nodeVersion": "24.x",
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": null,
+  "installCommand": null,
+  "sandbox": {
+    "region": "iad1",
+    "failoverRegions": []
+  }
+}
+npx.cmd : Retrieving project…
+At line:11 char:26
++ ... vironment = npx.cmd --yes vercel@64.5.0 env ls production --scope and ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Retrieving project…:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+{
+    "production_environment_count":  0,
+    "keys":  [
+
+             ]
+}
+npx.cmd : Retrieving resources…
+At line:14 char:17
++ ... egrations = npx.cmd --yes vercel@64.5.0 integration ls --all --scope  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Retrieving resources…:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+{
+    "connected_resource_count":  0
+}
+{
+    "deployment_count":  0,
+    "deployments":  [
+
+                    ]
+}
+origin	https://github.com/Andryandurai/Pranavayu.git (fetch)
+origin	https://github.com/Andryandurai/Pranavayu.git (push)
+57b557fb4f2b6c3d8156a05ce32ee631d6a1f44b
+.env.local
+.vercel/project.json
+[
+    {
+        "Service":  "beat",
+        "State":  "running",
+        "Health":  ""
+    },
+    {
+        "Service":  "db",
+        "State":  "running",
+        "Health":  "healthy"
+    },
+    {
+        "Service":  "flower",
+        "State":  "running",
+        "Health":  ""
+    },
+    {
+        "Service":  "mlflow",
+        "State":  "running",
+        "Health":  "healthy"
+    },
+    {
+        "Service":  "rag-models",
+        "State":  "running",
+        "Health":  "healthy"
+    },
+    {
+        "Service":  "rag-reranker",
+        "State":  "running",
+        "Health":  "healthy"
+    },
+    {
+        "Service":  "redis",
+        "State":  "running",
+        "Health":  "healthy"
+    },
+    {
+        "Service":  "web",
+        "State":  "running",
+        "Health":  ""
+    },
+    {
+        "Service":  "worker",
+        "State":  "running",
+        "Health":  ""
+    }
+]
+4288690960
+49 objects imported automatically (use -v 2 for details).
+
+{"database_host": "db", "database_port": 5432}
+11 GB
+[["plpgsql", "1.0"], ["postgis", "3.6.4"], ["timescaledb", "2.30.2"], ["timescaledb_toolkit", "1.26.0"], ["vector", "0.8.7"]]
+{
+    "url":  "http://localhost:8000/api/health/",
+    "status":  200,
+    "body":  {
+                 "ok":  true,
+                 "checks":  {
+                                "database":  {
+                                                 "ok":  true
+                                             },
+                                "extensions":  {
+                                                   "postgis":  {
+                                                                   "ok":  true,
+                                                                   "version":  "3.6.4"
+                                                               },
+                                                   "timescaledb":  {
+                                                                       "ok":  true,
+                                                                       "version":  "2.30.2"
+                                                                   },
+                                                   "vector":  {
+                                                                  "ok":  true,
+                                                                  "version":  "0.8.7"
+                                                              }
+                                               },
+                                "redis":  {
+                                              "ok":  true
+                                          },
+                                "celery":  {
+                                               "ok":  true
+                                           }
+                            }
+             }
+}
+
+path              status
+----              ------
+/                    200
+/vayusim/?view=3d    200
+{
+    "static_files":  186,
+    "bytes":  5091387,
+    "observatory_css":  true,
+    "volume3d":  true
+}
+{
+  "stage": "after",
+  "phase3a2": {
+    "files": 316,
+    "aggregate_sha256": "c64f5280ed274fe25dd6556028d7e924da6b5c2196c4214f1fc11d7da944c350"
+  },
+  "phase4": {
+    "files": 776,
+    "aggregate_sha256": "35ea23dbb976c1ddf5cb176c6f095d9226063e891bca23ba355087369945b8b4"
+  },
+  "phase5": {
+    "files": 4,
+    "aggregate_sha256": "51c3354d68206b082d1f2c240c76c8c230da06ffc23754c2a147e624b6ec0d23"
+  },
+  "phase4_all_artifacts": {
+    "files": 967,
+    "aggregate_sha256": "302ad61bf22f1d9e617d052a113f027c4c5ce80064d6e99c99766c8b8bc97335"
+  },
+  "existing_tests": {
+    "files": 58,
+    "aggregate_sha256": "d6a82fb3b766b6661c9092d4b753a7ad13e5d7bb28f5a4b673b74fa17a63fefa"
+  },
+  "historical_results": {
+    "files": 94,
+    "aggregate_sha256": "f801003cc8a8602871e043b2733cb444e2fcbcf1352bc7856fc3fc48ba5c374c"
+  },
+  "physics_and_presets": {
+    "files": 6,
+    "aggregate_sha256": "60f44bf7573b84522f49d5dc3fba3a2e97483b1995ccd6d2765e429deb815a0e"
+  },
+  "phase5_questions_sha256": "f9e6d1eb712a772d4fac98479a98676b54ab9e7fb05219df8a1ecf667ee960b4"
+}
+
+
+
+````
+
+</details>
+
+<details>
+<summary>Vercel deployment preflight: 003-final-diff-review (2026-10-17T18:11:24.4599500+05:30; exit 0)</summary>
+
+````powershell
+git diff --check
+if ($LASTEXITCODE -ne 0) { throw 'Whitespace validation failed.' }
+git diff --stat -- .dockerignore .gitignore docs/DEPLOYMENT.md docs/VALIDATION.md
+git status --short -- .dockerignore .gitignore .vercelignore docs/DEPLOYMENT.md docs/results/VERCEL_DEPLOYMENT.md
+$trackedSensitivePaths = @(git ls-files -- .env .env.local .vercel/project.json)
+if ($trackedSensitivePaths.Count -gt 0) { throw 'A sensitive local path is tracked.' }
+'Sensitive local environment and Vercel project state are untracked and ignored.'
+'No public application URL exists yet; the Vercel deployment list is empty.'
+````
+
+````text
+ .dockerignore      |   1 +
+ .gitignore         |   2 +
+ docs/DEPLOYMENT.md |   7 ++
+ docs/VALIDATION.md | 361 ++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 4 files changed, 370 insertions(+), 1 deletion(-)
+ M .dockerignore
+ M .gitignore
+ M docs/DEPLOYMENT.md
+?? .vercelignore
+?? docs/results/VERCEL_DEPLOYMENT.md
+Sensitive local environment and Vercel project state are untracked and ignored.
+No public application URL exists yet; the Vercel deployment list is empty.
+
+````
+
+</details>
+
+<details>
+<summary>Vercel deployment preflight: 004-prepare-full-migration (2026-10-17T18:22:05.2471258+05:30; exit 1)</summary>
+
+````powershell
+$ErrorActionPreference = 'Continue'
+$env:PATH = "$env:LOCALAPPDATA\Programs\DockerDesktop\resources\bin;$env:PATH"
+$migrationStamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+$exportFolder = Join-Path (Get-Location).Path ('.tools/vercel-deploy/export-' + $migrationStamp)
+New-Item -ItemType Directory -Path $exportFolder -Force | Out-Null
+$dumpContainerPath = '/tmp/pranavayu-' + $migrationStamp + '.dump'
+$dumpLocalPath = Join-Path $exportFolder 'pranavayu.dump'
+$dumpCommand = 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --format=custom --no-owner --no-acl --file=' + $dumpContainerPath
+docker compose exec -T db sh -c $dumpCommand
+if ($LASTEXITCODE -ne 0) { throw 'Database export failed.' }
+docker compose cp ('db:' + $dumpContainerPath) $dumpLocalPath
+if ($LASTEXITCODE -ne 0) { throw 'Database export copy failed.' }
+$dumpToc = @(docker compose exec -T db pg_restore --list $dumpContainerPath)
+if ($LASTEXITCODE -ne 0) { throw 'Database archive table-of-contents verification failed.' }
+$dumpItem = Get-Item -LiteralPath $dumpLocalPath
+$dumpInfo = [pscustomobject]@{
+    dump_path = $dumpLocalPath
+    bytes = $dumpItem.Length
+    sha256 = (Get-FileHash -LiteralPath $dumpLocalPath -Algorithm SHA256).Hash.ToLowerInvariant()
+    table_of_contents_entries = @($dumpToc | Where-Object { $_ -match '^\d+;' }).Count
+    restore_status = 'Not restored; table-of-contents readability only.'
+}
+$dumpInfo | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $exportFolder 'database-export-summary.json') -Encoding UTF8
+$dumpInfo | ConvertTo-Json
+$dumpToc | Set-Content -LiteralPath (Join-Path $exportFolder 'database-contents.txt') -Encoding UTF8
+python .tools/vercel-deploy/inventory.py $exportFolder
+if ($LASTEXITCODE -ne 0) { throw 'Artifact inventory failed.' }
+$exportFolder | Set-Content -LiteralPath .tools/vercel-deploy/latest-export-path.txt -Encoding UTF8
+'Local export and inventory prepared; nothing was uploaded and no cloud resource was created.'
+
+````
+
+````text
+docker : pg_dump: warning: there are circular foreign-key constraints on this table:
+At line:9 char:1
++ docker compose exec -T db sh -c $dumpCommand
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (pg_dump: warnin... on this table::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+pg_dump: detail: continuous_agg
+pg_dump: hint: You might not be able to restore the dump without using --disable-triggers or temporarily dropping the
+constraints.
+pg_dump: hint: Consider using a full dump instead of a --data-only dump to avoid this problem.
+docker :  enviroinsights-india-db-1 Copying enviroinsights-india-db-1:/tmp/pranavayu-20261017-182205.dump to
+D:\EnviroInsights-India\.tools\vercel-deploy\export-20261017-182205\pranavayu.dump
+At line:11 char:1
++ docker compose cp ('db:' + $dumpContainerPath) $dumpLocalPath
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( enviroinsights...\pranavayu.dump:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ enviroinsights-india-db-1 Copied enviroinsights-india-db-1:/tmp/pranavayu-20261017-182205.dump to
+D:\EnviroInsights-India\.tools\vercel-deploy\export-20261017-182205\pranavayu.dump
+{
+    "dump_path":  "D:\\EnviroInsights-India\\.tools\\vercel-deploy\\export-20261017-182205\\pranavayu.dump",
+    "bytes":  451901649,
+    "sha256":  "52e99171af60579b580543be6bf0adea01e128f7ae6eaf734e814991ee037698",
+    "table_of_contents_entries":  11299,
+    "restore_status":  "Not restored; table-of-contents readability only."
+}
+python : Traceback (most recent call last):
+At line:26 char:1
++ python .tools/vercel-deploy/inventory.py $exportFolder
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  File "D:\EnviroInsights-India\.tools\vercel-deploy\inventory.py", line 18, in <module>
+    if not path.is_file():
+           ^^^^^^^^^^^^^^
+  File "C:\Users\Andry\AppData\Local\Programs\Python\Python311\Lib\pathlib.py", line 1267, in is_file
+    return S_ISREG(self.stat().st_mode)
+                   ^^^^^^^^^^^
+  File "C:\Users\Andry\AppData\Local\Programs\Python\Python311\Lib\pathlib.py", line 1013, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 1920] The file cannot be accessed by the system: 'D:\\EnviroInsights-India\\data\\models\\huggingfac
+e\\hub\\models--BAAI--bge-m3\\snapshots\\5617a9f61b028005a4858fdac845db406aefb181\\1_Pooling\\config.json'
+Artifact inventory failed.
+At line:27 char:28
++ if ($LASTEXITCODE -ne 0) { throw 'Artifact inventory failed.' }
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Artifact inventory failed.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Artifact inventory failed.
+
+
+
+````
+
+</details>
+
+<details>
+<summary>Vercel deployment preflight: 006-free-provider-readiness (2026-10-17T18:31:18.2351941+05:30; exit 0)</summary>
+
+````powershell
+$env:PATH="$env:LOCALAPPDATA\Programs\DockerDesktop\resources\bin;$env:PATH"
+$catalog=Get-Content -LiteralPath .tools/vercel-deploy/storage-catalog.json -Raw | ConvertFrom-Json
+$catalog.products | Select-Object name,slug | ConvertTo-Json -Compress
+[pscustomobject]@{oci_config_present=(Test-Path -LiteralPath 'C:\Users\Andry\.oci\config');railway_config_present=(Test-Path -LiteralPath 'C:\Users\Andry\.railway\config.json')}
+$imageManifest=docker buildx imagetools inspect timescale/timescaledb-ha:pg16 --raw | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0) { throw 'Database image architecture inspection failed.' }
+$imageManifest.manifests | Select-Object -ExpandProperty platform | Select-Object os,architecture | ConvertTo-Json
+Get-Content -LiteralPath .tools/vercel-deploy/export-20261017-182205/database-export-summary.json -Raw
+'User selected full application, then free hosting only. User has no Oracle account and requested signup steps.'
+'No paid resources provisioned; no application deployment published.'
+git diff --check
+if ($LASTEXITCODE -ne 0) { throw 'Whitespace validation failed.' }
+````
+
+````text
+[{"name":"Mixedbread Search","slug":"mixedbread/search"},{"name":"Amazon DynamoDB","slug":"aws/aws-dynamodb"},{"name":"Amazon Aurora DSQL","slug":"aws/aws-dsql"},{"name":"Amazon Aurora PostgreSQL","slug":"aws/aws-apg"},{"name":"Amazon OpenSearch Serverless ","slug":"aws/opensearch"},{"name":"Amazon S3 - Object storage","slug":"aws/aws-s3"},{"name":"Amazon S3 Tables","slug":"aws/aws-s3-tables"},{"name":"Amazon S3 Vectors","slug":"aws/aws-s3-vectors"},{"name":"Convex","slug":"convex"},{"name":"Prisma Postgres","slug":"prisma/prisma-postgres"},{"name":"Nile","slug":"nile"},{"name":"MotherDuck","slug":"motherduck"},{"name":"Turso","slug":"tursocloud/database"},{"name":"Redis","slug":"redis"},{"name":"Supabase","slug":"supabase"},{"name":"Neon","slug":"neon"},{"name":"Upstash QStash/Workflow","slug":"upstash/upstash-qstash"},{"name":"Upstash Vector","slug":"upstash/upstash-vector"},{"name":"Upstash Search","slug":"upstash/upstash-search"},{"name":"Upstash for Redis","slug":"upstash/upstash-kv"}]
+
+oci_config_present railway_config_present
+------------------ ----------------------
+             False                  False
+[
+    {
+        "os":  "linux",
+        "architecture":  "amd64"
+    },
+    {
+        "os":  "linux",
+        "architecture":  "arm64"
+    }
+]
+{
+    "dump_path":  "D:\\EnviroInsights-India\\.tools\\vercel-deploy\\export-20261017-182205\\pranavayu.dump",
+    "bytes":  451901649,
+    "sha256":  "52e99171af60579b580543be6bf0adea01e128f7ae6eaf734e814991ee037698",
+    "table_of_contents_entries":  11299,
+    "restore_status":  "Not restored; table-of-contents readability only."
+}
+
+User selected full application, then free hosting only. User has no Oracle account and requested signup steps.
+No paid resources provisioned; no application deployment published.
+
+
+
+````
+
+</details>
+
+<details>
+<summary>Vercel deployment preflight: 005-container-artifact-inventory (2026-10-17T18:28:19.8429739+05:30; exit 1)</summary>
+
+````powershell
+$env:PATH="$env:LOCALAPPDATA\Programs\DockerDesktop\resources\bin;$env:PATH"
+docker compose exec -T web python .tools/vercel-deploy/inventory.py /app/.tools/vercel-deploy/export-20261017-182205
+if ($LASTEXITCODE -ne 0) { throw 'Container artifact inventory failed.' }
+'D:\EnviroInsights-India\.tools\vercel-deploy\export-20261017-182205' | Set-Content -LiteralPath .tools/vercel-deploy/latest-export-path.txt -Encoding UTF8
+'Artifacts inventoried inside Linux so Hugging Face relative symlinks remain intact.'
+````
+
+````text
+docker : Traceback (most recent call last):
+At line:2 char:1
++ docker compose exec -T web python .tools/vercel-deploy/inventory.py / ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  File "/app/.tools/vercel-deploy/inventory.py", line 33, in <module>
+    with path.open("rb") as stream:
+         ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/app/data/models/ollama/cache/model-recommendations.json'
+Container artifact inventory failed.
+At line:3 char:28
++ ... $LASTEXITCODE -ne 0) { throw 'Container artifact inventory failed.' }
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Container artifact inventory failed.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Container artifact inventory failed.
+
+
+
+````
+
+</details>
+
+<details>
+<summary>Vercel deployment preflight: 007-public-local-prepare (2026-10-17T18:56:05.0569728+05:30; exit 0)</summary>
+
+````powershell
+.\scripts\public.ps1 prepare
+````
+
+````text
+Collected public static assets; generated files are readable by the proxy.
+docker.exe :  Container enviroinsights-india-public-proxy-1 Running
+At D:\EnviroInsights-India\scripts\public.ps1:27 char:9
++         & docker compose -f compose.yaml -f compose.public.yaml @Argu ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container envi...roxy-1 Running :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ Container enviroinsights-india-public-web-1 Recreate
+ Container enviroinsights-india-public-web-1 Recreated
+ Container enviroinsights-india-public-web-1 Starting
+ Container enviroinsights-india-public-web-1 Started
+docker.exe :  Container enviroinsights-india-public-proxy-1 Restarting
+At D:\EnviroInsights-India\scripts\public.ps1:27 char:9
++         & docker compose -f compose.yaml -f compose.public.yaml @Argu ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container envi...y-1 Restarting :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ Container enviroinsights-india-public-proxy-1 Started
+Local production preview: http://localhost:8011/
+
+````
+
+</details>
+
+<details>
+<summary>Vercel deployment preflight: 009-public-browser-local (2026-10-17T18:58:32.4041588+05:30; exit 1)</summary>
+
+````powershell
+$env:PUBLIC_BASE_URL='http://localhost:8011'
+$env:PUBLIC_VERIFY_SCENARIO='1'
+node frontend/design/verify-public.cjs
+if ($LASTEXITCODE -ne 0) { throw 'Public hosting browser check failed.' }
+````
+
+````text
+node : node:internal/process/promises:394
+At line:3 char:1
++ node frontend/design/verify-public.cjs
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/process/promises:394:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForResponse: Timeout 90000ms exceeded while waiting for event "response"
+    at D:\EnviroInsights-India\frontend\design\verify-public.cjs:59:34 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.17.0
+Public hosting browser check failed.
+At line:4 char:28
++ ... $LASTEXITCODE -ne 0) { throw 'Public hosting browser check failed.' }
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Public hosting browser check failed.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Public hosting browser check failed.
+
+
+
+````
+
+</details>
+
+<details>
+<summary>Vercel deployment preflight: 008-public-full-suite (2026-10-17T18:58:32.4041588+05:30; exit 0)</summary>
+
+````powershell
+.\scripts\dev.ps1 test
+````
+
+````text
+System check identified no issues (0 silenced).
+No changes detected
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.1.1, pluggy-1.6.0
+cachedir: /tmp/pytest-cache
+django: version: 5.2.18, settings: enviroinsights.settings.test (from option)
+rootdir: /app
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.12.3, hypothesis-6.169.1, django-4.14.0, anyio-4.15.1, Faker-40.41.0
+collected 331 items
+
+tests/test_admin.py ..                                                   [  0%]
+tests/test_analytics.py ....                                             [  1%]
+tests/test_api.py ...                                                    [  2%]
+tests/test_database.py ......                                            [  4%]
+tests/test_deweather_diagnostics.py ...                                  [  5%]
+tests/test_forecast_operations.py ..                                     [  6%]
+tests/test_forecast_persistence_equivalence.py ..                        [  6%]
+tests/test_forecast_serving_policy.py ........................           [ 13%]
+tests/test_forecasting.py .                                              [ 14%]
+tests/test_ingest_api.py ....                                            [ 15%]
+tests/test_ingest_sources.py ...................                         [ 21%]
+tests/test_phase7_dashboard.py .                                         [ 21%]
+tests/test_rag_audit.py .                                                [ 21%]
+tests/test_rag_pipeline.py .......................                       [ 28%]
+tests/test_research_api.py .                                             [ 29%]
+tests/test_research_clocks.py ..                                         [ 29%]
+tests/test_seed.py .                                                     [ 29%]
+tests/test_vayusim_api.py ..............                                 [ 34%]
+tests/test_vayusim_frontend.py ...........                               [ 37%]
+tests/test_vayusim_volume.py .......                                     [ 39%]
+tests/test_vectors.py ..                                                 [ 40%]
+tests/test_database.py .                                                 [ 40%]
+tests/test_vayusim_api.py .                                              [ 40%]
+tests/test_worker.py .                                                   [ 41%]
+tests/test_analytics.py ...................                              [ 46%]
+tests/test_dashboard_evidence.py ..                                      [ 47%]
+tests/test_deweather_diagnostics.py ....                                 [ 48%]
+tests/test_forecast_intervals.py .                                       [ 48%]
+tests/test_forecast_operations.py ...                                    [ 49%]
+tests/test_forecast_persistence_equivalence.py ..........                [ 52%]
+tests/test_forecast_serving_policy.py ..                                 [ 53%]
+tests/test_forecasting.py .................                              [ 58%]
+tests/test_foundation.py .....................                           [ 64%]
+tests/test_ingest_sources.py ......                                      [ 66%]
+tests/test_ingest_units.py .....................                         [ 73%]
+tests/test_phase6a_audit.py .......                                      [ 75%]
+tests/test_phase6a_fix.py ...                                            [ 76%]
+tests/test_phase7_dashboard.py ............                              [ 79%]
+tests/test_rag_pipeline.py ...........                                   [ 83%]
+tests/test_rag_resident_worker.py .                                      [ 83%]
+tests/test_research_methods.py .....                                     [ 84%]
+tests/test_vayusim_api.py ....                                           [ 86%]
+tests/test_vayusim_independent_references.py ........                    [ 88%]
+tests/test_vayusim_physics.py ....................................       [ 99%]
+tests/test_vayusim_volume.py ..                                          [100%]
+
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:47
+  /usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:47: PendingDeprecationWarning: The set_bad function will be deprecated in a future version. Use cmap.with_extremes(bad=...) or Colormap(bad=...) instead.
+    red_blue.set_bad(gray_rgb.tolist(), 1.0)
+
+../usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:48
+  /usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:48: PendingDeprecationWarning: The set_over function will be deprecated in a future version. Use cmap.with_extremes(over=...) or Colormap(over=...) instead.
+    red_blue.set_over(gray_rgb.tolist(), 1.0)
+
+../usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:49
+  /usr/local/lib/python3.12/site-packages/shap/plots/colors/_colors.py:49: PendingDeprecationWarning: The set_under function will be deprecated in a future version. Use cmap.with_extremes(under=...) or Colormap(under=...) instead.
+    red_blue.set_under(gray_rgb.tolist(), 1.0)  # "under" is incorrectly used instead of "bad" in the scatter plot
+
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 16 from C header, got 96 from PyObject
+
+tests/test_forecast_operations.py: 96 warnings
+tests/test_forecasting.py: 32 warnings
+  /app/tests/test_forecasting.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    "available_by": issue_end(day.date()) - pd.Timedelta(hours=12),
+
+tests/test_forecast_operations.py::test_sarimax_state_never_assimilates_future_target_labels
+  /usr/local/lib/python3.12/site-packages/statsmodels/tsa/statespace/mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+    mlefit = super().fit(
+
+tests/test_forecasting.py::test_every_feature_available_by_issue_end_and_future_pm_has_no_effect
+  /app/tests/test_forecasting.py:91: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    bad["weather_available_by"] = cutoff + pd.Timedelta(hours=1)
+
+tests/test_forecasting.py::test_rolling_origins_and_tuning_calibration_labels_are_purged
+  /app/tests/test_forecasting.py:102: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    {"issued_for_date": dates, "target_date": dates + pd.Timedelta(days=3), "y": 20.0},
+
+tests/test_research_methods.py: 12 warnings
+  /app/tests/test_research_methods.py:84: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    first - pd.Timedelta(hours=24), first + pd.Timedelta(days=8), inclusive="left"
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================ 331 passed, 147 warnings in 125.43s (0:02:05) =================
+
+````
+
+</details>
+
+<details>
+<summary>Vercel deployment preflight: 010-publish-pc-backed-site (2026-10-17T19:01:20.6946069+05:30; exit 1)</summary>
+
+````powershell
+.\scripts\public.ps1 publish
+````
+
+````text
+Collected public static assets; generated files are readable by the proxy.
+docker.exe :  Container enviroinsights-india-public-proxy-1 Running
+At D:\EnviroInsights-India\scripts\public.ps1:27 char:9
++         & docker compose -f compose.yaml -f compose.public.yaml @Argu ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container envi...roxy-1 Running :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ Container enviroinsights-india-public-web-1 Recreate
+ Container enviroinsights-india-public-web-1 Recreated
+ Container enviroinsights-india-public-web-1 Starting
+ Container enviroinsights-india-public-web-1 Started
+docker.exe :  Container enviroinsights-india-public-proxy-1 Restarting
+At D:\EnviroInsights-India\scripts\public.ps1:27 char:9
++         & docker compose -f compose.yaml -f compose.public.yaml @Argu ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container envi...y-1 Restarting :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ Container enviroinsights-india-public-proxy-1 Started
+docker.exe :  Container enviroinsights-india-public-web-1 Recreate
+At D:\EnviroInsights-India\scripts\public.ps1:27 char:9
++         & docker compose -f compose.yaml -f compose.public.yaml @Argu ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container envi...web-1 Recreate :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ Container enviroinsights-india-public-web-1 Recreated
+ Container enviroinsights-india-public-web-1 Starting
+ Container enviroinsights-india-public-web-1 Started
+docker.exe :  Container enviroinsights-india-public-proxy-1 Restarting
+At D:\EnviroInsights-India\scripts\public.ps1:27 char:9
++         & docker compose -f compose.yaml -f compose.public.yaml @Argu ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container envi...y-1 Restarting :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ Container enviroinsights-india-public-proxy-1 Started
+npx.cmd : Deploying pranavayu
+At D:\EnviroInsights-India\scripts\public.ps1:170 char:15
++         $json=& npx.cmd --yes vercel@64.5.0 @Arguments
++               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Deploying pranavayu:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+Uploading [--------------------] (0.0B/414B)
+Uploading [====================] (414.0B/414B)
+  Inspect         https://vercel.com/andy-bf71/pranavayu/E35CNgUSr3ZdqhEjLW5fRNXKZQhn
+  Production      https://pranavayu-sxitesua9-andy-bf71.vercel.app
+Building…
+Building…
+[2K[1A[2K[G  Production      https://pranavayu-sxitesua9-andy-bf71.vercel.app
+Completing…
+▲ Aliased         https://pranavayu-gamma.vercel.app
+Vercel returned no deployment URL; inspect the ignored deployment log.
+At D:\EnviroInsights-India\scripts\public.ps1:201 char:32
++ ... ymentUrl) { throw 'Vercel returned no deployment URL; inspect the ign ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Vercel returned...deployment log.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Vercel returned no deployment URL; inspect the ignored deployment log.
+
+
+
+````
+
+</details>
+
+<details>
+<summary>Vercel deployment preflight: 011-enable-public-production (2026-10-17T19:04:09.6682346+05:30; exit 0)</summary>
+
+````powershell
+$env:npm_config_cache=Join-Path (Get-Location).Path '.tools/npm-cache'
+$env:VERCEL_TELEMETRY_DISABLED='1'
+$env:NO_COLOR='1'
+$policyFile=Join-Path (Get-Location).Path '.tools/public-hosting/public-production.json'
+[IO.File]::WriteAllText($policyFile,'{"ssoProtection":{"deploymentType":"preview"}}',[Text.UTF8Encoding]::new($false))
+$response=npx.cmd --yes vercel@64.5.0 api /v9/projects/prj_jWxJTA1IYmkevV9RgJD611RZRtvT -X PATCH --input $policyFile --scope andy-bf71 --raw | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0) { throw 'Public production configuration failed.' }
+$response | Select-Object id,name,ssoProtection | ConvertTo-Json -Depth 4
+Get-Content -LiteralPath .tools/public-hosting/gateway/vercel.json -Raw
+foreach ($base in @('https://pranavayu-gamma.vercel.app','https://pranavayu-sxitesua9-andy-bf71.vercel.app')) {
+    try {
+        $response=Invoke-WebRequest -UseBasicParsing -Uri ($base+'/api/health/') -TimeoutSec 25
+        [pscustomobject]@{url=$base;status=[int]$response.StatusCode;content_type=$response.Headers['Content-Type'];response_host=$response.BaseResponse.ResponseUri.Host;health_text=($response.Content -match '"ok":true')} | ConvertTo-Json
+    } catch {
+        [pscustomobject]@{url=$base;status=[int]$_.Exception.Response.StatusCode;vercel_error=$_.Exception.Response.Headers['x-vercel-error']} | ConvertTo-Json
+    }
+}
+````
+
+````text
+{
+    "id":  "prj_jWxJTA1IYmkevV9RgJD611RZRtvT",
+    "name":  "pranavayu",
+    "ssoProtection":  {
+                          "deploymentType":  "preview"
+                      }
+}
+{
+    "$schema":  "https://openapi.vercel.sh/vercel.json",
+    "framework":  null,
+    "buildCommand":  "",
+    "installCommand":  "",
+    "outputDirectory":  "public",
+    "rewrites":  [
+                     {
+                         "destination":  "https://vip-museum-warned-letter.trycloudflare.com/:path*",
+                         "source":  "/:path*"
+                     }
+                 ]
+}
+{
+    "url":  "https://pranavayu-gamma.vercel.app",
+    "status":  404,
+    "vercel_error":  "NOT_FOUND"
+}
+{
+    "url":  "https://pranavayu-sxitesua9-andy-bf71.vercel.app",
+    "status":  200,
+    "content_type":  "text/html; charset=utf-8",
+    "response_host":  "vercel.com",
+    "health_text":  false
+}
+
+````
+
+</details>
+
+<details>
+<summary>Vercel deployment preflight: 012-publish-with-fixed-cli-parsing (2026-10-17T19:04:49.6274849+05:30; exit 1)</summary>
+
+````powershell
+.\scripts\public.ps1 publish
+````
+
+````text
+Collected public static assets; generated files are readable by the proxy.
+docker.exe :  Container enviroinsights-india-public-proxy-1 Running
+At D:\EnviroInsights-India\scripts\public.ps1:27 char:9
++         & docker compose -f compose.yaml -f compose.public.yaml @Argu ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container envi...roxy-1 Running :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ Container enviroinsights-india-public-web-1 Running
+docker.exe :  Container enviroinsights-india-public-proxy-1 Restarting
+At D:\EnviroInsights-India\scripts\public.ps1:27 char:9
++         & docker compose -f compose.yaml -f compose.public.yaml @Argu ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container envi...y-1 Restarting :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ Container enviroinsights-india-public-proxy-1 Started
+npx.cmd : Deploying pranavayu
+At D:\EnviroInsights-India\scripts\public.ps1:170 char:15
++         $json=& npx.cmd --yes vercel@64.5.0 @Arguments
++               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Deploying pranavayu:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  Inspect         https://vercel.com/andy-bf71/pranavayu/FzTisbHxWN9QXN7RVfgdMvcp3aAs
+  Production      https://pranavayu-6pzo3fvq4-andy-bf71.vercel.app
+Building…
+Building…
+Running build in Washington, D.C., USA (East) – iad1
+Build machine configuration: 2 cores, 8 GB
+Retrieving list of deployment files...
+Previous build caches not available.
+Downloading 2 deployment files...
+[2K[1A[2K[G  Production      https://pranavayu-6pzo3fvq4-andy-bf71.vercel.app
+Completing…
+▲ Aliased         https://pranavayu-gamma.vercel.app
+docker.exe :  Container enviroinsights-india-public-web-1 Recreate
+At D:\EnviroInsights-India\scripts\public.ps1:27 char:9
++         & docker compose -f compose.yaml -f compose.public.yaml @Argu ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container envi...web-1 Recreate :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ Container enviroinsights-india-public-web-1 Recreated
+ Container enviroinsights-india-public-web-1 Starting
+ Container enviroinsights-india-public-web-1 Started
+docker.exe :  Container enviroinsights-india-public-proxy-1 Restarting
+At D:\EnviroInsights-India\scripts\public.ps1:27 char:9
++         & docker compose -f compose.yaml -f compose.public.yaml @Argu ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container envi...y-1 Restarting :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ Container enviroinsights-india-public-proxy-1 Started
+Public preview health check failed: The page could not be found
+
+NOT_FOUND
+
+bom1::bzq9h-1792244128419-d117ba297677
+
+At D:\EnviroInsights-India\scripts\public.ps1:111 char:5
++     throw "Public preview health check failed: $failure"
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Public preview ...9-d117ba297677
+:String) [], RuntimeException
+    + FullyQualifiedErrorId : Public preview health check failed: The page could not be found
+
+NOT_FOUND
+
+bom1::bzq9h-1792244128419-d117ba297677
+
+
+
+
+````
+
+</details>
+
+<details>
+<summary>Vercel deployment preflight: 014-public-lint (2026-10-17T19:06:25.5814517+05:30; exit 0)</summary>
+
+````powershell
+.\scripts\dev.ps1 lint
+````
+
+````text
+All checks passed!
+294 files already formatted
+
+````
+
+</details>
+
+<details>
+<summary>Vercel deployment preflight: 013-publish-explicit-gateway-routing (2026-10-17T19:06:15.3644919+05:30; exit 0)</summary>
+
+````powershell
+.\scripts\public.ps1 publish
+````
+
+````text
+Collected public static assets; generated files are readable by the proxy.
+docker.exe :  Container enviroinsights-india-public-web-1 Running
+At D:\EnviroInsights-India\scripts\public.ps1:27 char:9
++         & docker compose -f compose.yaml -f compose.public.yaml @Argu ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container envi...-web-1 Running :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ Container enviroinsights-india-public-proxy-1 Running
+docker.exe :  Container enviroinsights-india-public-proxy-1 Restarting
+At D:\EnviroInsights-India\scripts\public.ps1:27 char:9
++         & docker compose -f compose.yaml -f compose.public.yaml @Argu ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container envi...y-1 Restarting :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ Container enviroinsights-india-public-proxy-1 Started
+npx.cmd : Deploying pranavayu
+At D:\EnviroInsights-India\scripts\public.ps1:170 char:15
++         $json=& npx.cmd --yes vercel@64.5.0 @Arguments
++               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Deploying pranavayu:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+Uploading [--------------------] (0.0B/236B)
+Uploading [====================] (236.0B/236B)
+  Inspect         https://vercel.com/andy-bf71/pranavayu/4M8twjkiJs3FeKbStCiU2MnnrHGE
+  Production      https://pranavayu-qx0vnhf5n-andy-bf71.vercel.app
+Building…
+[2K[1A[2K[G  Production      https://pranavayu-qx0vnhf5n-andy-bf71.vercel.app
+Completing…
+▲ Aliased         https://pranavayu-gamma.vercel.app
+docker.exe :  Container enviroinsights-india-public-web-1 Recreate
+At D:\EnviroInsights-India\scripts\public.ps1:27 char:9
++         & docker compose -f compose.yaml -f compose.public.yaml @Argu ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container envi...web-1 Recreate :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ Container enviroinsights-india-public-web-1 Recreated
+ Container enviroinsights-india-public-web-1 Starting
+ Container enviroinsights-india-public-web-1 Started
+docker.exe :  Container enviroinsights-india-public-proxy-1 Restarting
+At D:\EnviroInsights-India\scripts\public.ps1:27 char:9
++         & docker compose -f compose.yaml -f compose.public.yaml @Argu ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container envi...y-1 Restarting :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ Container enviroinsights-india-public-proxy-1 Started
+Vercel: https://pranavayu-gamma.vercel.app
+Vercel: https://pranavayu-qx0vnhf5n-andy-bf71.vercel.app
+
+````
+
+</details>
+
+<details>
+<summary>Vercel deployment preflight: 015-public-browser-tunnel (2026-10-17T19:06:25.5747031+05:30; exit 1)</summary>
+
+````powershell
+$env:PUBLIC_BASE_URL='https://vip-museum-warned-letter.trycloudflare.com'
+$env:PUBLIC_VERIFY_SCENARIO='1'
+node frontend/design/verify-public.cjs
+if ($LASTEXITCODE -ne 0) { throw 'Public tunnel browser verification failed.' }
+````
+
+````text
+node : page.waitForFunction: Timeout 90000ms exceeded.
+At line:3 char:1
++ node frontend/design/verify-public.cjs
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (page.waitForFun...000ms exceeded.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+    at D:\EnviroInsights-India\frontend\design\verify-public.cjs:43:20 {
+  log: [],
+  name: 'TimeoutError'
+}
+Public tunnel browser verification failed.
+At line:4 char:28
++ ... XITCODE -ne 0) { throw 'Public tunnel browser verification failed.' }
++                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Public tunnel b...ication failed.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Public tunnel browser verification failed.
+
+
+
+````
+
+</details>
+
+<details>
+<summary>Vercel deployment preflight: 016-public-browser-vercel (2026-10-17T19:08:11.3128444+05:30; exit 0)</summary>
+
+````powershell
+$env:PUBLIC_BASE_URL='https://pranavayu-gamma.vercel.app'
+$env:PUBLIC_VERIFY_SCENARIO='1'
+node frontend/design/verify-public.cjs
+if ($LASTEXITCODE -ne 0) { throw 'Vercel public browser verification failed.' }
+````
+
+````text
+{
+  "baseURL": "https://pranavayu-gamma.vercel.app",
+  "layouts": 14,
+  "checks": 11,
+  "screenshots": [
+    "docs/results/pranavayu-public-2026-10-17T13-38-11-782Z-home-1440.png",
+    "docs/results/pranavayu-public-2026-10-17T13-38-11-782Z-simulator-1440.png",
+    "docs/results/pranavayu-public-2026-10-17T13-38-11-782Z-home-390.png",
+    "docs/results/pranavayu-public-2026-10-17T13-38-11-782Z-simulator-390.png"
+  ],
+  "passed": true,
+  "reportPath": "docs/results/pranavayu-public-2026-10-17T13-38-11-782Z.json"
+}
+
+````
+
+</details>
+
+<details>
+<summary>Vercel deployment preflight: 017-public-preservation-and-settings (2026-10-17T19:10:02.4436593+05:30; exit 0)</summary>
+
+````powershell
+$env:PATH="$env:LOCALAPPDATA\Programs\DockerDesktop\resources\bin;$env:PATH"
+docker compose -f compose.yaml -f compose.public.yaml exec -T public-web python manage.py check --deploy --settings=enviroinsights.settings.prod
+if ($LASTEXITCODE -ne 0) { throw 'Production deployment check failed.' }
+docker compose -f compose.yaml -f compose.public.yaml exec -T public-proxy nginx -t
+if ($LASTEXITCODE -ne 0) { throw 'Proxy configuration check failed.' }
+python .tools/vayusim3d/identity.py after
+if ($LASTEXITCODE -ne 0) { throw 'Frozen scientific identity check failed.' }
+docker port enviroinsights-india-public-proxy-1
+.\scripts\public.ps1 status
+git diff --check
+if ($LASTEXITCODE -ne 0) { throw 'Whitespace validation failed.' }
+````
+
+````text
+System check identified no issues (0 silenced).
+docker : nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+At line:4 char:1
++ docker compose -f compose.yaml -f compose.public.yaml exec -T public- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (nginx: the conf...nf syntax is ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+{
+  "stage": "after",
+  "phase3a2": {
+    "files": 316,
+    "aggregate_sha256": "c64f5280ed274fe25dd6556028d7e924da6b5c2196c4214f1fc11d7da944c350"
+  },
+  "phase4": {
+    "files": 776,
+    "aggregate_sha256": "35ea23dbb976c1ddf5cb176c6f095d9226063e891bca23ba355087369945b8b4"
+  },
+  "phase5": {
+    "files": 4,
+    "aggregate_sha256": "51c3354d68206b082d1f2c240c76c8c230da06ffc23754c2a147e624b6ec0d23"
+  },
+  "phase4_all_artifacts": {
+    "files": 967,
+    "aggregate_sha256": "302ad61bf22f1d9e617d052a113f027c4c5ce80064d6e99c99766c8b8bc97335"
+  },
+  "existing_tests": {
+    "files": 58,
+    "aggregate_sha256": "d6a82fb3b766b6661c9092d4b753a7ad13e5d7bb28f5a4b673b74fa17a63fefa"
+  },
+  "historical_results": {
+    "files": 94,
+    "aggregate_sha256": "f801003cc8a8602871e043b2733cb444e2fcbcf1352bc7856fc3fc48ba5c374c"
+  },
+  "physics_and_presets": {
+    "files": 6,
+    "aggregate_sha256": "60f44bf7573b84522f49d5dc3fba3a2e97483b1995ccd6d2765e429deb815a0e"
+  },
+  "phase5_questions_sha256": "f9e6d1eb712a772d4fac98479a98676b54ab9e7fb05219df8a1ecf667ee960b4"
+}
+8080/tcp -> 127.0.0.1:8011
+{
+    "tunnel_running":  true,
+    "origin":  "https://vip-museum-warned-letter.trycloudflare.com",
+    "vercel_urls":  [
+                        "https://pranavayu-gamma.vercel.app",
+                        "https://pranavayu-qx0vnhf5n-andy-bf71.vercel.app"
+                    ]
+}
+
+````
+
+</details>
+
+<details>
+<summary>Vercel deployment preflight: 018-public-assistant-form (2026-10-17T19:11:26.4280526+05:30; exit 0)</summary>
+
+````powershell
+node .tools/public-hosting/ask-smoke.cjs
+if ($LASTEXITCODE -ne 0) { throw 'Public assistant form verification failed.' }
+````
+
+````text
+{
+  "origin": "https://pranavayu-gamma.vercel.app",
+  "question": "What health risks does the World Health Organization associate with PM2.5 exposure?",
+  "started": "2026-10-17T13:41:26.742Z",
+  "status": 200,
+  "elapsed_ms": 111674,
+  "provider": "Extractive",
+  "answer_length": 2267,
+  "links": [
+    "/rag/documents/3/page/28/",
+    "/rag/documents/3/page/29/",
+    "/rag/documents/12/page/3/",
+    "/rag/documents/12/page/1/"
+  ],
+  "screenshot": "docs/results/pranavayu-public-ask-2026-10-17T13-41-26-742Z.png",
+  "passed": true,
+  "report": "docs/results/pranavayu-public-ask-2026-10-17T13-41-26-742Z.json"
+}
+
+````
+
+</details>
+
+<details>
+<summary>Vercel deployment preflight: 019-public-binary-and-route-checks (2026-10-17T19:13:15.5540696+05:30; exit 0)</summary>
+
+````powershell
+$base='https://pranavayu-gamma.vercel.app'
+foreach ($id in @(62,63,64)) {
+    $destination=Join-Path (Get-Location).Path ('.tools/public-hosting/public-volume-'+$id+'.bin')
+    Invoke-WebRequest -UseBasicParsing -Uri ($base+'/api/vayusim/runs/'+$id+'/volume.bin') -OutFile $destination -TimeoutSec 30
+    $source=Join-Path (Get-Location).Path ('data/results/vayusim/'+$id+'/volume-v1.bin')
+    $sourceHash=(Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
+    $publicHash=(Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash
+    if ($sourceHash -ne $publicHash) { throw 'Public 3D binary differs from its retained source.' }
+    [pscustomobject]@{run_id=$id;bytes=(Get-Item -LiteralPath $destination).Length;sha256=$publicHash.ToLowerInvariant();matches_retained_source=$true} | ConvertTo-Json
+}
+foreach ($path in @('/','/api/health/','/static/dashboard/observatory.css','/static/vayusim/vendor/volume3d.js','/vayusim/?view=3d','/admin/','/.env')) {
+    try {
+        $response=Invoke-WebRequest -UseBasicParsing -Uri ($base+$path) -TimeoutSec 30
+        [pscustomobject]@{path=$path;status=[int]$response.StatusCode;content_type=$response.Headers['Content-Type']} | ConvertTo-Json
+        if ($path -eq '/api/health/') { $response.Content }
+    } catch {
+        [pscustomobject]@{path=$path;status=[int]$_.Exception.Response.StatusCode} | ConvertTo-Json
+        if ($path -notin @('/admin/','/.env')) { throw }
+    }
+}
+$report=Get-Content -LiteralPath docs/results/pranavayu-public-2026-10-17T13-38-11-782Z.json -Raw | ConvertFrom-Json
+$forecasts=@($report.checks | Where-Object check -eq 'forecast_labels' | ForEach-Object { $_.methods })
+[pscustomobject]@{forecast_combinations=$forecasts.Count;persistence_combinations=@($forecasts | Where-Object method -eq 'persistence').Count;model_combinations=@($forecasts | Where-Object method -eq 'model').Count} | ConvertTo-Json
+````
+
+````text
+{
+    "run_id":  62,
+    "bytes":  1520000,
+    "sha256":  "68329339c83685c890e769f2b4d79cba1ee217b401a25b8ebca8eb0c5ceabdd1",
+    "matches_retained_source":  true
+}
+{
+    "run_id":  63,
+    "bytes":  1520000,
+    "sha256":  "4978a01fc15cf5bcc27dc8f0ae8ffd12120e3b7a6322eae0fb75e2715d958585",
+    "matches_retained_source":  true
+}
+{
+    "run_id":  64,
+    "bytes":  1520000,
+    "sha256":  "a321b1a2b00d99c98dde6f51dace6211545d97ee88e8330e4dc7bc76a750a6c9",
+    "matches_retained_source":  true
+}
+{
+    "path":  "/",
+    "status":  200,
+    "content_type":  "text/html; charset=utf-8"
+}
+{
+    "path":  "/api/health/",
+    "status":  200,
+    "content_type":  "application/json"
+}
+{"ok":true,"checks":{"database":{"ok":true},"extensions":{"postgis":{"ok":true,"version":"3.6.4"},"timescaledb":{"ok":true,"version":"2.30.2"},"vector":{"ok":true,"version":"0.8.7"}},"redis":{"ok":true},"celery":{"ok":true}}}
+{
+    "path":  "/static/dashboard/observatory.css",
+    "status":  200,
+    "content_type":  "text/css"
+}
+{
+    "path":  "/static/vayusim/vendor/volume3d.js",
+    "status":  200,
+    "content_type":  "application/javascript"
+}
+{
+    "path":  "/vayusim/?view=3d",
+    "status":  200,
+    "content_type":  "text/html; charset=utf-8"
+}
+{
+    "path":  "/admin/",
+    "status":  404
+}
+{
+    "path":  "/.env",
+    "status":  404
+}
+{
+    "forecast_combinations":  21,
+    "persistence_combinations":  9,
+    "model_combinations":  12
+}
+
+````
+
+</details>
+
+<details>
+<summary>Vercel deployment preflight: 020-public-restart-wrapper (2026-10-17T19:17:43.3447779+05:30; exit 0)</summary>
+
+````powershell
+$syntaxErrors=$null
+[Management.Automation.Language.Parser]::ParseFile((Join-Path (Get-Location).Path 'scripts/public.ps1'),[ref]$null,[ref]$syntaxErrors) | Out-Null
+if ($syntaxErrors) { $syntaxErrors | Select-Object Message; throw 'Public script syntax check failed.' }
+.\scripts\public.ps1 prepare
+$health=Invoke-RestMethod -Uri 'https://pranavayu-gamma.vercel.app/api/health/' -TimeoutSec 30
+$health | ConvertTo-Json -Depth 6
+if (-not $health.ok) { throw 'Public health failed after wrapper restart.' }
+$local=Invoke-WebRequest -UseBasicParsing -Uri 'http://localhost:8000/' -TimeoutSec 25
+[pscustomobject]@{local_development_status=[int]$local.StatusCode;public_site='https://pranavayu-gamma.vercel.app/'} | ConvertTo-Json
+````
+
+````text
+docker.exe :  Container enviroinsights-india-web-1 Running
+At D:\EnviroInsights-India\scripts\public.ps1:27 char:9
++         & docker compose -f compose.yaml -f compose.public.yaml @Argu ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container envi...-web-1 Running :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ Container enviroinsights-india-beat-1 Running
+ Container enviroinsights-india-rag-reranker-1 Running
+ Container enviroinsights-india-redis-1 Running
+ Container enviroinsights-india-mlflow-1 Running
+ Container enviroinsights-india-worker-1 Running
+ Container enviroinsights-india-db-1 Running
+ Container enviroinsights-india-rag-models-1 Running
+ Container enviroinsights-india-redis-1 Waiting
+ Container enviroinsights-india-db-1 Waiting
+ Container enviroinsights-india-redis-1 Waiting
+ Container enviroinsights-india-db-1 Waiting
+ Container enviroinsights-india-redis-1 Waiting
+ Container enviroinsights-india-redis-1 Waiting
+ Container enviroinsights-india-db-1 Waiting
+ Container enviroinsights-india-db-1 Waiting
+ Container enviroinsights-india-db-1 Waiting
+ Container enviroinsights-india-db-1 Waiting
+ Container enviroinsights-india-redis-1 Waiting
+ Container enviroinsights-india-redis-1 Waiting
+ Container enviroinsights-india-redis-1 Healthy
+ Container enviroinsights-india-redis-1 Healthy
+ Container enviroinsights-india-db-1 Healthy
+ Container enviroinsights-india-redis-1 Healthy
+ Container enviroinsights-india-db-1 Healthy
+ Container enviroinsights-india-db-1 Healthy
+ Container enviroinsights-india-db-1 Healthy
+ Container enviroinsights-india-db-1 Healthy
+ Container enviroinsights-india-redis-1 Healthy
+ Container enviroinsights-india-db-1 Healthy
+ Container enviroinsights-india-redis-1 Healthy
+ Container enviroinsights-india-redis-1 Healthy
+Collected public static assets; generated files are readable by the proxy.
+docker.exe :  Container enviroinsights-india-public-web-1 Running
+At D:\EnviroInsights-India\scripts\public.ps1:27 char:9
++         & docker compose -f compose.yaml -f compose.public.yaml @Argu ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container envi...-web-1 Running :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ Container enviroinsights-india-public-proxy-1 Running
+docker.exe :  Container enviroinsights-india-public-proxy-1 Restarting
+At D:\EnviroInsights-India\scripts\public.ps1:27 char:9
++         & docker compose -f compose.yaml -f compose.public.yaml @Argu ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container envi...y-1 Restarting :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ Container enviroinsights-india-public-proxy-1 Started
+Local production preview: http://localhost:8011/
+{
+    "ok":  true,
+    "checks":  {
+                   "database":  {
+                                    "ok":  true
+                                },
+                   "extensions":  {
+                                      "postgis":  {
+                                                      "ok":  true,
+                                                      "version":  "3.6.4"
+                                                  },
+                                      "timescaledb":  {
+                                                          "ok":  true,
+                                                          "version":  "2.30.2"
+                                                      },
+                                      "vector":  {
+                                                     "ok":  true,
+                                                     "version":  "0.8.7"
+                                                 }
+                                  },
+                   "redis":  {
+                                 "ok":  true
+                             },
+                   "celery":  {
+                                  "ok":  true
+                              }
+               }
+}
+{
+    "local_development_status":  200,
+    "public_site":  "https://pranavayu-gamma.vercel.app/"
+}
+
+````
+
+</details>
+
+<details>
+<summary>Vercel deployment preflight: 021-final-public-review (2026-10-17T19:19:45.2671793+05:30; exit 0)</summary>
+
+````powershell
+$public='https://pranavayu-gamma.vercel.app'
+$health=Invoke-RestMethod -Uri ($public+'/api/health/') -TimeoutSec 30
+if (-not $health.ok) { throw 'Final public health verification failed.' }
+$health | ConvertTo-Json -Depth 6
+.\scripts\public.ps1 status
+git check-ignore .env.local .vercel/project.json .tools/public-hosting/.env.public .tools/public-hosting/state.json .tools/public-hosting/cloudflared.exe
+$trackedSecrets=@(git ls-files -- .env .env.local .vercel/project.json .tools/public-hosting)
+if ($trackedSecrets.Count -gt 0) { throw 'Sensitive local deployment state is tracked.' }
+$syntaxErrors=$null
+[Management.Automation.Language.Parser]::ParseFile((Join-Path (Get-Location).Path 'scripts/public.ps1'),[ref]$null,[ref]$syntaxErrors) | Out-Null
+if ($syntaxErrors) { throw 'Public script syntax check failed.' }
+node --check frontend/design/verify-public.cjs
+if ($LASTEXITCODE -ne 0) { throw 'Browser harness syntax check failed.' }
+git diff --check
+if ($LASTEXITCODE -ne 0) { throw 'Final whitespace check failed.' }
+'No model, evaluation, scientific code or existing test edits; no paid resource creation; no GitHub push.'
+````
+
+````text
+{
+    "ok":  true,
+    "checks":  {
+                   "database":  {
+                                    "ok":  true
+                                },
+                   "extensions":  {
+                                      "postgis":  {
+                                                      "ok":  true,
+                                                      "version":  "3.6.4"
+                                                  },
+                                      "timescaledb":  {
+                                                          "ok":  true,
+                                                          "version":  "2.30.2"
+                                                      },
+                                      "vector":  {
+                                                     "ok":  true,
+                                                     "version":  "0.8.7"
+                                                 }
+                                  },
+                   "redis":  {
+                                 "ok":  true
+                             },
+                   "celery":  {
+                                  "ok":  true
+                              }
+               }
+}
+{
+    "tunnel_running":  true,
+    "origin":  "https://vip-museum-warned-letter.trycloudflare.com",
+    "vercel_urls":  [
+                        "https://pranavayu-gamma.vercel.app",
+                        "https://pranavayu-qx0vnhf5n-andy-bf71.vercel.app"
+                    ]
+}
+.env.local
+.vercel/project.json
+.tools/public-hosting/.env.public
+.tools/public-hosting/state.json
+.tools/public-hosting/cloudflared.exe
+No model, evaluation, scientific code or existing test edits; no paid resource creation; no GitHub push.
+
+````
+
+</details>

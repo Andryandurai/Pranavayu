@@ -24,3 +24,5 @@ data/mlflow/
 data/models/
 !data/results/**/
 !data/results/**/manifest.json
+
+.vercel/

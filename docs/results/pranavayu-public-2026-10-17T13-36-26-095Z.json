@@ -1,0 +1,188 @@
+{
+  "baseURL": "https://vip-museum-warned-letter.trycloudflare.com",
+  "started": "2026-10-17T13:36:26.095Z",
+  "layouts": [
+    {
+      "route": "/",
+      "width": 1440,
+      "status": 200,
+      "horizontal_overflow": false
+    },
+    {
+      "route": "/dashboard/",
+      "width": 1440,
+      "status": 200,
+      "horizontal_overflow": false
+    },
+    {
+      "route": "/forecasts/",
+      "width": 1440,
+      "status": 200,
+      "horizontal_overflow": false
+    },
+    {
+      "route": "/research/",
+      "width": 1440,
+      "status": 200,
+      "horizontal_overflow": false
+    },
+    {
+      "route": "/library/",
+      "width": 1440,
+      "status": 200,
+      "horizontal_overflow": false
+    },
+    {
+      "route": "/ask/",
+      "width": 1440,
+      "status": 200,
+      "horizontal_overflow": false
+    }
+  ],
+  "checks": [
+    {
+      "check": "infrastructure_health",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "check": "forecast_labels",
+      "city": "delhi",
+      "methods": [
+        {
+          "horizon": 1,
+          "method": "model"
+        },
+        {
+          "horizon": 2,
+          "method": "model"
+        },
+        {
+          "horizon": 3,
+          "method": "model"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "check": "forecast_labels",
+      "city": "mumbai",
+      "methods": [
+        {
+          "horizon": 1,
+          "method": "persistence"
+        },
+        {
+          "horizon": 2,
+          "method": "persistence"
+        },
+        {
+          "horizon": 3,
+          "method": "persistence"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "check": "forecast_labels",
+      "city": "hyderabad",
+      "methods": [
+        {
+          "horizon": 1,
+          "method": "model"
+        },
+        {
+          "horizon": 2,
+          "method": "model"
+        },
+        {
+          "horizon": 3,
+          "method": "model"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "check": "forecast_labels",
+      "city": "bengaluru",
+      "methods": [
+        {
+          "horizon": 1,
+          "method": "persistence"
+        },
+        {
+          "horizon": 2,
+          "method": "model"
+        },
+        {
+          "horizon": 3,
+          "method": "persistence"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "check": "forecast_labels",
+      "city": "pune",
+      "methods": [
+        {
+          "horizon": 1,
+          "method": "persistence"
+        },
+        {
+          "horizon": 2,
+          "method": "persistence"
+        },
+        {
+          "horizon": 3,
+          "method": "persistence"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "check": "forecast_labels",
+      "city": "chennai",
+      "methods": [
+        {
+          "horizon": 1,
+          "method": "persistence"
+        },
+        {
+          "horizon": 2,
+          "method": "model"
+        },
+        {
+          "horizon": 3,
+          "method": "model"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "check": "forecast_labels",
+      "city": "kolkata",
+      "methods": [
+        {
+          "horizon": 1,
+          "method": "model"
+        },
+        {
+          "horizon": 2,
+          "method": "model"
+        },
+        {
+          "horizon": 3,
+          "method": "model"
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "screenshots": [
+    "docs/results/pranavayu-public-2026-10-17T13-36-26-095Z-home-1440.png"
+  ],
+  "errors": [],
+  "passed": false,
+  "failure": "page.waitForFunction: Timeout 90000ms exceeded.\n    at D:\\EnviroInsights-India\\frontend\\design\\verify-public.cjs:43:20"
+}

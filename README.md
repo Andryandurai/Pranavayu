@@ -2,6 +2,13 @@
 
 **The air of life.**
 
+[Open Pranavayu](https://pranavayu-gamma.vercel.app/) ·
+[3D simulator](https://pranavayu-gamma.vercel.app/vayusim/?view=3d)
+
+This free public preview runs the full application on the project PC through
+an HTTPS tunnel and a Vercel gateway. It is available while that PC, Docker and
+the tunnel are running. [Hosting details and restart commands](docs/DEPLOYMENT.md).
+
 Pranavayu is a Django research project for inspecting Indian air-quality
 observations, weather associations, daily PM2.5 forecasts, cited documents and
 educational source-dispersion scenarios. It separates observations, fitted
@@ -98,6 +105,10 @@ Other wrapper targets: `down`, `logs`, `shell`, `superuser`, `schema`, and
 `manage <command>`. `down` preserves volumes; avoid `down -v` on retained data.
 The seed creates reference metadata, not observations or model artifacts.
 Compose runs a development server. A deployment-settings check is not hosting.
+The separate public preview uses Gunicorn with production settings and a
+loopback-bound Nginx proxy. On the configured project PC, run
+`.\scripts\public.ps1 publish` to start/reconnect the tunnel and update Vercel;
+`status` shows the links and `stop` stops only the public preview.
 
 ## VayuSim views
 
