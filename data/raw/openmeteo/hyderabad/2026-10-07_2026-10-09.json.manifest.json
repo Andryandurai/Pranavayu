@@ -1,0 +1,15 @@
+{
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=17.385&longitude=78.4867&start_date=2026-10-07&end_date=2026-10-09&hourly=temperature_2m%2Crelative_humidity_2m%2Cdew_point_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Csurface_pressure%2Ccloud_cover%2Cprecipitation%2Cshortwave_radiation%2Cboundary_layer_height&timezone=UTC&wind_speed_unit=ms&models=era5",
+  "request_sha256": "29b9ca5e17d463d515c4bcf30d491410ea2b31f973d3bcd678365190373e3ea5",
+  "path": "openmeteo/hyderabad/2026-10-07_2026-10-09.json",
+  "sha256": "906510d1e165837d371c7908dbb6120f86902d85590c77893e18c1b69bcbe788",
+  "size_bytes": 5460,
+  "retrieved_at": "2026-10-14T17:09:09.758473+00:00",
+  "content_type": "application/json; charset=utf-8",
+  "metadata": {
+    "city": "hyderabad",
+    "model": "era5",
+    "timezone": "UTC",
+    "boundary_layer_height": "ERA5 archive variable, metres; null when missing"
+  }
+}

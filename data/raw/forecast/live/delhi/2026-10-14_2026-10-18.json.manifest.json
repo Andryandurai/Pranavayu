@@ -1,0 +1,17 @@
+{
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=28.6139&longitude=77.209&start_date=2026-10-14&end_date=2026-10-18&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Cprecipitation%2Ccloud_cover%2Csurface_pressure%2Cboundary_layer_height&models=gfs_global&timezone=UTC&wind_speed_unit=ms",
+  "request_sha256": "6077b3b2f029caf0a08e8864ebfde906a80c185482e7aa6baccd0ff303f01675",
+  "path": "forecast/live/delhi/2026-10-14_2026-10-18.json",
+  "sha256": "aa6c6545d9cc8f6fe107a414c02057448444f17afeda59245b8900181e12189b",
+  "size_bytes": 7355,
+  "retrieved_at": "2026-10-14T17:09:00.981333+00:00",
+  "content_type": "application/json; charset=utf-8",
+  "metadata": {
+    "city": "delhi",
+    "model": "gfs_global",
+    "mode": "live",
+    "lead_days": [],
+    "publication_margin_hours": 12,
+    "source_docs": "https://open-meteo.com/en/docs/previous-runs-api"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=26.8467&longitude=80.9462&start_date=2026-10-03&end_date=2026-10-05&hourly=temperature_2m%2Crelative_humidity_2m%2Cdew_point_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Csurface_pressure%2Ccloud_cover%2Cprecipitation%2Cshortwave_radiation%2Cboundary_layer_height&timezone=UTC&wind_speed_unit=ms&models=era5",
+  "request_sha256": "5e42fe4fc07ee3b3998a3ab93e0e0ce0dbff2098279fd5f8de98bf4ff00b18ce",
+  "path": "openmeteo/lucknow/2026-10-03_2026-10-05.json",
+  "sha256": "8c0debd5076c59627f5641abb6b66b93290d67f21928d8c487125b26f19ed132",
+  "size_bytes": 5478,
+  "retrieved_at": "2026-10-10T10:20:39.160272+00:00",
+  "content_type": "application/json; charset=utf-8",
+  "metadata": {
+    "city": "lucknow",
+    "model": "era5",
+    "timezone": "UTC",
+    "boundary_layer_height": "ERA5 archive variable, metres; null when missing"
+  }
+}

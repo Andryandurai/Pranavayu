@@ -1,0 +1,17 @@
+{
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=18.5204&longitude=73.8567&start_date=2026-10-14&end_date=2026-10-18&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Cprecipitation%2Ccloud_cover%2Csurface_pressure%2Cboundary_layer_height&models=gfs_global&timezone=UTC&wind_speed_unit=ms",
+  "request_sha256": "810c843f3a0707b7d7d8d305c72af028d5ee0313b9fae74cdf6635df84995b83",
+  "path": "forecast/live/pune/2026-10-14_2026-10-18.json",
+  "sha256": "d7b21d3bab5c49036ef34e0f38423ba44161f2522a92e296d6437f3c733c55d0",
+  "size_bytes": 7449,
+  "retrieved_at": "2026-10-14T17:09:02.629222+00:00",
+  "content_type": "application/json; charset=utf-8",
+  "metadata": {
+    "city": "pune",
+    "model": "gfs_global",
+    "mode": "live",
+    "lead_days": [],
+    "publication_margin_hours": 12,
+    "source_docs": "https://open-meteo.com/en/docs/previous-runs-api"
+  }
+}

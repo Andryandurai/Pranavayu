@@ -1,0 +1,17 @@
+{
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=19.076&longitude=72.8777&start_date=2026-10-14&end_date=2026-10-18&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Cprecipitation%2Ccloud_cover%2Csurface_pressure%2Cboundary_layer_height&models=gfs_global&timezone=UTC&wind_speed_unit=ms",
+  "request_sha256": "7e9941d2aa03bab0e6ff55743f10542ae79f9a57b2a3353abe4d1d3876e94ce3",
+  "path": "forecast/live/mumbai/2026-10-14_2026-10-18.json",
+  "sha256": "347af465c8dad12ad594d2c0132d03e1d55445e23b12622a59b80c020b0a47ef",
+  "size_bytes": 7520,
+  "retrieved_at": "2026-10-14T17:09:02.305547+00:00",
+  "content_type": "application/json; charset=utf-8",
+  "metadata": {
+    "city": "mumbai",
+    "model": "gfs_global",
+    "mode": "live",
+    "lead_days": [],
+    "publication_margin_hours": 12,
+    "source_docs": "https://open-meteo.com/en/docs/previous-runs-api"
+  }
+}

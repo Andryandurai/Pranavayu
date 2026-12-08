@@ -1,0 +1,17 @@
+{
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=22.5726&longitude=88.3639&start_date=2026-10-14&end_date=2026-10-18&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Cprecipitation%2Ccloud_cover%2Csurface_pressure%2Cboundary_layer_height&models=gfs_global&timezone=UTC&wind_speed_unit=ms",
+  "request_sha256": "69520f788363428d423860e7c107c2dd40dce358e1c1a3ae5d87ea468c86430f",
+  "path": "forecast/live/kolkata/2026-10-14_2026-10-18.json",
+  "sha256": "e041033c80dbe675b670baee8b726d7225376acf1b17aaf28016154c15f37790",
+  "size_bytes": 7481,
+  "retrieved_at": "2026-10-14T17:09:01.789092+00:00",
+  "content_type": "application/json; charset=utf-8",
+  "metadata": {
+    "city": "kolkata",
+    "model": "gfs_global",
+    "mode": "live",
+    "lead_days": [],
+    "publication_margin_hours": 12,
+    "source_docs": "https://open-meteo.com/en/docs/previous-runs-api"
+  }
+}

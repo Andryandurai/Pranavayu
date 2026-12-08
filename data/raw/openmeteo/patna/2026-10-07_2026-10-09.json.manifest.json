@@ -1,0 +1,15 @@
+{
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=25.5941&longitude=85.1376&start_date=2026-10-07&end_date=2026-10-09&hourly=temperature_2m%2Crelative_humidity_2m%2Cdew_point_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Csurface_pressure%2Ccloud_cover%2Cprecipitation%2Cshortwave_radiation%2Cboundary_layer_height&timezone=UTC&wind_speed_unit=ms&models=era5",
+  "request_sha256": "a8d814015697088a8a16e9969f142e27f79f16c9b26a10c5ab47b21cd1f02989",
+  "path": "openmeteo/patna/2026-10-07_2026-10-09.json",
+  "sha256": "37b93afd12d15112ea3a6229670e26a3e48f2e2c36c91a864e36a865ae555822",
+  "size_bytes": 5530,
+  "retrieved_at": "2026-10-14T17:09:18.715644+00:00",
+  "content_type": "application/json; charset=utf-8",
+  "metadata": {
+    "city": "patna",
+    "model": "era5",
+    "timezone": "UTC",
+    "boundary_layer_height": "ERA5 archive variable, metres; null when missing"
+  }
+}

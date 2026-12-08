@@ -1,0 +1,17 @@
+{
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=13.0827&longitude=80.2707&start_date=2026-10-14&end_date=2026-10-18&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Cprecipitation%2Ccloud_cover%2Csurface_pressure%2Cboundary_layer_height&models=gfs_global&timezone=UTC&wind_speed_unit=ms",
+  "request_sha256": "e20fdd2a83c0bb9acead23cfb329c5a000db071420c7cf638a6b847857416a82",
+  "path": "forecast/live/chennai/2026-10-14_2026-10-18.json",
+  "sha256": "531b4f0eb910618a9f1dfa8f2f58518abbe1ce45fba11ba9b2571f619c920089",
+  "size_bytes": 7601,
+  "retrieved_at": "2026-10-14T17:09:00.579261+00:00",
+  "content_type": "application/json; charset=utf-8",
+  "metadata": {
+    "city": "chennai",
+    "model": "gfs_global",
+    "mode": "live",
+    "lead_days": [],
+    "publication_margin_hours": 12,
+    "source_docs": "https://open-meteo.com/en/docs/previous-runs-api"
+  }
+}

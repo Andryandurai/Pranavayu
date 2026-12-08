@@ -1,0 +1,17 @@
+{
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=17.385&longitude=78.4867&start_date=2026-10-14&end_date=2026-10-18&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Cprecipitation%2Ccloud_cover%2Csurface_pressure%2Cboundary_layer_height&models=gfs_global&timezone=UTC&wind_speed_unit=ms",
+  "request_sha256": "b79b843b82614c7d8fe033ca74af56c826e99d1cb09ec0d7b9cb003c5b714602",
+  "path": "forecast/live/hyderabad/2026-10-14_2026-10-18.json",
+  "sha256": "9b13fcd7a850fc34eacf8e51ca1df1aa0a46f599630b9e9ab5c55fdc80156a48",
+  "size_bytes": 7461,
+  "retrieved_at": "2026-10-14T17:09:01.369866+00:00",
+  "content_type": "application/json; charset=utf-8",
+  "metadata": {
+    "city": "hyderabad",
+    "model": "gfs_global",
+    "mode": "live",
+    "lead_days": [],
+    "publication_margin_hours": 12,
+    "source_docs": "https://open-meteo.com/en/docs/previous-runs-api"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=13.0827&longitude=80.2707&start_date=2026-10-10&end_date=2026-10-12&hourly=temperature_2m%2Crelative_humidity_2m%2Cdew_point_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Csurface_pressure%2Ccloud_cover%2Cprecipitation%2Cshortwave_radiation%2Cboundary_layer_height&timezone=UTC&wind_speed_unit=ms&models=era5",
+  "request_sha256": "1cdf5ede929a0aa7e0adbdfed119014aab4b3d16d8c84a315e97a2b99573a0a5",
+  "path": "openmeteo/chennai/2026-10-10_2026-10-12.json",
+  "sha256": "c1a4e28543bced038a748b010813425deb3be0ca639c1aa217db1be47666243e",
+  "size_bytes": 5545,
+  "retrieved_at": "2026-10-17T12:20:14.273270+00:00",
+  "content_type": "application/json; charset=utf-8",
+  "metadata": {
+    "city": "chennai",
+    "model": "era5",
+    "timezone": "UTC",
+    "boundary_layer_height": "ERA5 archive variable, metres; null when missing"
+  }
+}

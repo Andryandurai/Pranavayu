@@ -1,0 +1,15 @@
+{
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=19.076&longitude=72.8777&start_date=2026-10-07&end_date=2026-10-09&hourly=temperature_2m%2Crelative_humidity_2m%2Cdew_point_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Csurface_pressure%2Ccloud_cover%2Cprecipitation%2Cshortwave_radiation%2Cboundary_layer_height&timezone=UTC&wind_speed_unit=ms&models=era5",
+  "request_sha256": "d223b487c6fa13790bd6cc1eaabba76abef2dd30a034d956065dfa33e5ae0938",
+  "path": "openmeteo/mumbai/2026-10-07_2026-10-09.json",
+  "sha256": "acd9cdb22e41b2ed22e24e0a40e295d394eb538631302e87cc72dba96c4c90be",
+  "size_bytes": 5517,
+  "retrieved_at": "2026-10-14T17:09:17.226869+00:00",
+  "content_type": "application/json; charset=utf-8",
+  "metadata": {
+    "city": "mumbai",
+    "model": "era5",
+    "timezone": "UTC",
+    "boundary_layer_height": "ERA5 archive variable, metres; null when missing"
+  }
+}

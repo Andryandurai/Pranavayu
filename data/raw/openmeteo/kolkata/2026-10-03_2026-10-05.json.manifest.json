@@ -1,0 +1,15 @@
+{
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=22.5726&longitude=88.3639&start_date=2026-10-03&end_date=2026-10-05&hourly=temperature_2m%2Crelative_humidity_2m%2Cdew_point_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Csurface_pressure%2Ccloud_cover%2Cprecipitation%2Cshortwave_radiation%2Cboundary_layer_height&timezone=UTC&wind_speed_unit=ms&models=era5",
+  "request_sha256": "abe9cd5e3c0f6fa8e84621b7fe6da69eb28ef1cf4df0777e674c745ee5d40919",
+  "path": "openmeteo/kolkata/2026-10-03_2026-10-05.json",
+  "sha256": "6e2d3d6e84b9964468ec689860dd1820e02a3210586bfd37036c5e47fa1f3eba",
+  "size_bytes": 5559,
+  "retrieved_at": "2026-10-10T10:20:37.819334+00:00",
+  "content_type": "application/json; charset=utf-8",
+  "metadata": {
+    "city": "kolkata",
+    "model": "era5",
+    "timezone": "UTC",
+    "boundary_layer_height": "ERA5 archive variable, metres; null when missing"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=26.9124&longitude=75.7873&start_date=2026-10-08&end_date=2026-10-10&hourly=temperature_2m%2Crelative_humidity_2m%2Cdew_point_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Csurface_pressure%2Ccloud_cover%2Cprecipitation%2Cshortwave_radiation%2Cboundary_layer_height&timezone=UTC&wind_speed_unit=ms&models=era5",
+  "request_sha256": "c39c27250d0f9be5753d8d6de858b946f551778443c857e56c644ace6b5b9674",
+  "path": "openmeteo/jaipur/2026-10-08_2026-10-10.json",
+  "sha256": "fbdd65532ebbf45b9e0208d71ac3f564a4753f7b729eb13e1408748e3c27704c",
+  "size_bytes": 5484,
+  "retrieved_at": "2026-10-15T17:08:49.599630+00:00",
+  "content_type": "application/json; charset=utf-8",
+  "metadata": {
+    "city": "jaipur",
+    "model": "era5",
+    "timezone": "UTC",
+    "boundary_layer_height": "ERA5 archive variable, metres; null when missing"
+  }
+}

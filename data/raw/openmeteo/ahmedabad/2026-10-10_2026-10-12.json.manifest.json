@@ -1,0 +1,15 @@
+{
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=23.0225&longitude=72.5714&start_date=2026-10-10&end_date=2026-10-12&hourly=temperature_2m%2Crelative_humidity_2m%2Cdew_point_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Csurface_pressure%2Ccloud_cover%2Cprecipitation%2Cshortwave_radiation%2Cboundary_layer_height&timezone=UTC&wind_speed_unit=ms&models=era5",
+  "request_sha256": "a3f110ae1143f1d64f6e889acda112277326a03dbb7bdaccae22d4ae16dfb5a1",
+  "path": "openmeteo/ahmedabad/2026-10-10_2026-10-12.json",
+  "sha256": "8ce3a9fe5fa59ca5219d71ee0e5e0867d7d19eae89907e05a51e60d5b94a5eb0",
+  "size_bytes": 5512,
+  "retrieved_at": "2026-10-17T12:20:11.468475+00:00",
+  "content_type": "application/json; charset=utf-8",
+  "metadata": {
+    "city": "ahmedabad",
+    "model": "era5",
+    "timezone": "UTC",
+    "boundary_layer_height": "ERA5 archive variable, metres; null when missing"
+  }
+}

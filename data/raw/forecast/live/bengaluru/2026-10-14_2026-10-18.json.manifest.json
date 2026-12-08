@@ -1,0 +1,17 @@
+{
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=12.9716&longitude=77.5946&start_date=2026-10-14&end_date=2026-10-18&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Cprecipitation%2Ccloud_cover%2Csurface_pressure%2Cboundary_layer_height&models=gfs_global&timezone=UTC&wind_speed_unit=ms",
+  "request_sha256": "fce78e56c7a0694f80f886e5724ff3d68ecde43b6945643b40d490cca29f1df3",
+  "path": "forecast/live/bengaluru/2026-10-14_2026-10-18.json",
+  "sha256": "409ccd2392e7e5b0d6bd0ab8831bcff09fd02b45b6698382973428ae9db32692",
+  "size_bytes": 7474,
+  "retrieved_at": "2026-10-14T17:08:59.767186+00:00",
+  "content_type": "application/json; charset=utf-8",
+  "metadata": {
+    "city": "bengaluru",
+    "model": "gfs_global",
+    "mode": "live",
+    "lead_days": [],
+    "publication_margin_hours": 12,
+    "source_docs": "https://open-meteo.com/en/docs/previous-runs-api"
+  }
+}

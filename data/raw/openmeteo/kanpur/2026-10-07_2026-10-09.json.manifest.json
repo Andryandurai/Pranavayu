@@ -1,0 +1,15 @@
+{
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=26.4499&longitude=80.3319&start_date=2026-10-07&end_date=2026-10-09&hourly=temperature_2m%2Crelative_humidity_2m%2Cdew_point_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Csurface_pressure%2Ccloud_cover%2Cprecipitation%2Cshortwave_radiation%2Cboundary_layer_height&timezone=UTC&wind_speed_unit=ms&models=era5",
+  "request_sha256": "e339ef4c91d192387926ecb968c9feabea84b0028bcdba23b224d98308e71c5e",
+  "path": "openmeteo/kanpur/2026-10-07_2026-10-09.json",
+  "sha256": "4160673c1fbc31914646a8c727e72dba8235752f9cc921e5a5432bd46acc1ac6",
+  "size_bytes": 5495,
+  "retrieved_at": "2026-10-14T17:09:12.859876+00:00",
+  "content_type": "application/json; charset=utf-8",
+  "metadata": {
+    "city": "kanpur",
+    "model": "era5",
+    "timezone": "UTC",
+    "boundary_layer_height": "ERA5 archive variable, metres; null when missing"
+  }
+}

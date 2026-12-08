@@ -73738,3 +73738,73 @@ No model, evaluation, scientific code or existing test edits; no paid resource c
 ````
 
 </details>
+
+<details>
+<summary>Vercel deployment preflight: 022-requested-server-shutdown (2026-10-17T21:17:22.5735439+05:30; exit 0)</summary>
+
+````powershell
+.\scripts\public.ps1 stop
+if ($LASTEXITCODE -ne 0) { throw 'Public preview shutdown failed.' }
+docker compose -f compose.yaml -f compose.public.yaml --profile ollama stop
+if ($LASTEXITCODE -ne 0) { throw 'Project shutdown failed.' }
+.\scripts\public.ps1 status
+docker compose -f compose.yaml -f compose.public.yaml --profile ollama ps
+$listeners = @(Get-NetTCPConnection -State Listen -LocalPort 8000,8011 -ErrorAction SilentlyContinue)
+if ($listeners.Count -gt 0) { $listeners | Select-Object LocalAddress,LocalPort,OwningProcess; throw 'A server is still listening on a Pranavayu port.' }
+Write-Output 'Verified: no listeners on localhost ports 8000 or 8011; all Pranavayu services stopped; data volumes retained.'
+````
+
+````text
+docker.exe :  Container enviroinsights-india-public-proxy-1 Stopping
+At D:\EnviroInsights-India\scripts\public.ps1:27 char:9
++         & docker compose -f compose.yaml -f compose.public.yaml @Argu ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container envi...oxy-1 Stopping :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ Container enviroinsights-india-public-proxy-1 Stopped
+ Container enviroinsights-india-public-web-1 Stopping
+ Container enviroinsights-india-public-web-1 Stopped
+Stopped only the public preview. The existing local development stack remains running.
+docker :  Container enviroinsights-india-beat-1 Stopping
+At line:3 char:1
++ docker compose -f compose.yaml -f compose.public.yaml --profile ollam ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container envi...eat-1 Stopping :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ Container enviroinsights-india-mlflow-1 Stopping
+ Container enviroinsights-india-rag-reranker-1 Stopping
+ Container enviroinsights-india-rag-models-1 Stopping
+ Container enviroinsights-india-worker-1 Stopping
+ Container enviroinsights-india-public-proxy-1 Stopping
+ Container enviroinsights-india-web-1 Stopping
+ Container enviroinsights-india-flower-1 Stopping
+ Container enviroinsights-india-rag-models-1 Stopped
+ Container enviroinsights-india-rag-reranker-1 Stopped
+ Container enviroinsights-india-beat-1 Stopped
+ Container enviroinsights-india-mlflow-1 Stopped
+ Container enviroinsights-india-public-proxy-1 Stopped
+ Container enviroinsights-india-worker-1 Stopped
+ Container enviroinsights-india-public-web-1 Stopping
+ Container enviroinsights-india-flower-1 Stopped
+ Container enviroinsights-india-public-web-1 Stopped
+ Container enviroinsights-india-web-1 Stopped
+ Container enviroinsights-india-redis-1 Stopping
+ Container enviroinsights-india-db-1 Stopping
+ Container enviroinsights-india-redis-1 Stopped
+ Container enviroinsights-india-db-1 Stopped
+{
+    "tunnel_running":  false,
+    "origin":  "https://vip-museum-warned-letter.trycloudflare.com",
+    "vercel_urls":  [
+                        "https://pranavayu-gamma.vercel.app",
+                        "https://pranavayu-qx0vnhf5n-andy-bf71.vercel.app"
+                    ]
+}
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+Verified: no listeners on localhost ports 8000 or 8011; all Pranavayu services stopped; data volumes retained.
+
+````
+
+</details>

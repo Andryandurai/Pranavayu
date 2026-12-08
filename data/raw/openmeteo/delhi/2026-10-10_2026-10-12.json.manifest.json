@@ -1,0 +1,15 @@
+{
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.6139&longitude=77.209&start_date=2026-10-10&end_date=2026-10-12&hourly=temperature_2m%2Crelative_humidity_2m%2Cdew_point_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Csurface_pressure%2Ccloud_cover%2Cprecipitation%2Cshortwave_radiation%2Cboundary_layer_height&timezone=UTC&wind_speed_unit=ms&models=era5",
+  "request_sha256": "8e41d1ac55232a4fe59f38f02b90be1679e2f1bf2ab96819d84b6254a2b15e0e",
+  "path": "openmeteo/delhi/2026-10-10_2026-10-12.json",
+  "sha256": "c9a41871cfef273efb6afd419a5f0ff027c92340d9e4c400cc652397a76a808b",
+  "size_bytes": 5510,
+  "retrieved_at": "2026-10-17T12:20:15.632340+00:00",
+  "content_type": "application/json; charset=utf-8",
+  "metadata": {
+    "city": "delhi",
+    "model": "era5",
+    "timezone": "UTC",
+    "boundary_layer_height": "ERA5 archive variable, metres; null when missing"
+  }
+}
